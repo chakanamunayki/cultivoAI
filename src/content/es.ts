@@ -35,7 +35,7 @@ export const es: SiteContent = {
     tagline: "TECNOLOGÍA PARA BUENOS PROYECTOS",
     line1: "Construyo la tecnología para proyectos que cuidan la tierra y a su gente.",
     subheadline:
-      "Notas de campo desde WhatsApp, datos de sensores y satélite, y los registros que piden tus financiadores, todo en un solo lugar. Antes cofundé dos empresas de tecnología. Hoy vivo y trabajo en Colombia.",
+      "Supervivencia de las plantas, suelo, cosechas y notas de campo desde WhatsApp, en un solo registro que tu equipo y tus financiadores pueden usar.",
     audience: [],
     audienceLabel: "Para:",
     audienceChips: [
@@ -52,15 +52,41 @@ export const es: SiteContent = {
     field: {
       sampleLabel: "Ejemplo",
       plot: "Lote 4, 2,3 ha",
-      satellite: "Cobertura verde: +12% desde marzo",
-      sensor: "Humedad del suelo 31%",
       chatName: "Equipo de campo",
-      noteFrom: "Ana",
-      note: "Listo el lote 4. Dos surcos junto al canal no pegaron, el resto va bien",
-      noteTime: "10:42",
-      reply: "Guardado en el lote 4. ¿Pongo los dos surcos en la resiembra del jueves?",
-      replyTime: "10:42",
-      ariaLabel: "Ejemplo: una trabajadora de campo envía un mensaje de WhatsApp sobre el lote 4 y queda guardado en el registro del lote.",
+      stories: [
+        {
+          plotLines: ["186 de 200 plantas vivas (93%)", "Cobertura verde: +12% desde marzo"],
+          phoneLine: "Lote 4 (ejemplo): 186 de 200 plantas vivas",
+          noteFrom: "Ana",
+          note: "Dos surcos junto al canal no pegaron",
+          reply: "Guardado. ¿Los sumo a la resiembra del jueves?",
+          time: "10:42",
+          ariaLabel:
+            "Ejemplo: alguien del equipo de campo avisa por WhatsApp que dos surcos junto al canal no pegaron. Queda guardado y la respuesta ofrece sumarlos a la resiembra del jueves.",
+        },
+        {
+          plotLines: ["Materia orgánica 3,1%, antes 2,4%"],
+          spot: { at: "middle", text: "Humedad del suelo 31%" },
+          phoneLine: "Lote 4 (ejemplo): materia orgánica 3,1%",
+          noteFrom: "Julián",
+          note: "Las muestras de suelo del lote 4 ya están en el laboratorio",
+          reply: "Anotado. Agrego los resultados cuando lleguen",
+          time: "08:15",
+          ariaLabel:
+            "Ejemplo: alguien del equipo de campo avisa por WhatsApp que las muestras de suelo están en el laboratorio. La respuesta dice que los resultados se agregan cuando lleguen.",
+        },
+        {
+          plotLines: ["Cosecha: 1.240 kg, 8% más que la anterior"],
+          spot: { at: "north", text: "Crecimiento débil, esquina norte" },
+          phoneLine: "Lote 4 (ejemplo): cosecha de 1.240 kg",
+          noteFrom: "Ana",
+          note: "Hojas amarillas en la esquina norte, va la foto",
+          reply: "Guardado con la foto. ¿Le aviso al agrónomo?",
+          time: "15:20",
+          ariaLabel:
+            "Ejemplo: alguien del equipo de campo envía por WhatsApp una foto de hojas amarillas. Queda guardada y la respuesta ofrece avisar al agrónomo.",
+        },
+      ],
     },
   },
 

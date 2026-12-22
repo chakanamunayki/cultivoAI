@@ -31,19 +31,27 @@ export interface NavItem {
   href: string;
 }
 
+/** One invented field story. The hero shows a different one each time its video loops. */
+export interface HeroFieldStory {
+  /** Figures about the whole plot, drawn under its name. */
+  plotLines: string[];
+  /** A reading from one place in the plot. */
+  spot?: { at: "middle" | "north"; text: string };
+  /** The one figure shown above the chat where the outline is hidden. */
+  phoneLine: string;
+  noteFrom: string;
+  note: string;
+  reply: string;
+  time: string;
+  /** Read by screen readers in place of the mock chat. */
+  ariaLabel: string;
+}
+
 export interface HeroFieldExample {
   sampleLabel: string;
   plot: string;
-  satellite: string;
-  sensor: string;
   chatName: string;
-  noteFrom: string;
-  note: string;
-  noteTime: string;
-  reply: string;
-  replyTime: string;
-  /** Read by screen readers in place of the mock chat. */
-  ariaLabel: string;
+  stories: [HeroFieldStory, ...HeroFieldStory[]];
 }
 
 export interface HeroCopy {

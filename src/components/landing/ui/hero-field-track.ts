@@ -44,3 +44,21 @@ export function fieldAt(seconds: number): number[] {
   const blend = position % 1;
   return from.map((value, index) => value + (to[index]! - value) * blend);
 }
+
+/** Where a reading sits inside the field: at the tracked middle point, or up by the far corner. */
+export function spotAt(points: readonly number[], place: "middle" | "north"): [number, number] {
+  const middle: [number, number] = [points[10]!, points[11]!];
+  if (place === "middle") return middle;
+  return [(points[0]! + middle[0]) / 2, (points[1]! + middle[1]) / 2];
+}
+
+/** Looping video never fires "ended", so a loop shows up as the clock jumping back. */
+export function hasLooped(previousSeconds: number, seconds: number): boolean {
+  return seconds < previousSeconds - 1;
+}
+
+/** The last video pixel in view on the right, when the 1280x720 video covers a box and is centred. */
+export function visibleRightEdge(boxWidth: number, boxHeight: number): number {
+  const scale = Math.max(boxWidth / 1280, boxHeight / 720);
+  return 640 + boxWidth / 2 / scale;
+}

@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDownRight, MessageCircle } from "lucide-react";
 import { HeroFieldChat } from "@/components/landing/ui/hero-field-chat";
 import { HeroFieldOverlay } from "@/components/landing/ui/hero-field-overlay";
+import { hasLooped } from "@/components/landing/ui/hero-field-track";
 import { useLocale } from "@/hooks/use-locale";
 
 interface HeroSectionProps {
@@ -22,6 +23,21 @@ export function HeroSection({ onPrimaryCta, onSecondaryCta, onTertiaryCta }: Her
   const { hero } = content;
   const videoRef = useRef<HTMLVideoElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
+  const [loops, setLoops] = useState(0);
+  const story = hero.field?.stories[loops % hero.field.stories.length];
+
+  // Each pass of the video tells the next field story. Paused video stays on the first.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    let previous = video.currentTime;
+    const onTimeUpdate = () => {
+      if (hasLooped(previous, video.currentTime)) setLoops((count) => count + 1);
+      previous = video.currentTime;
+    };
+    video.addEventListener("timeupdate", onTimeUpdate);
+    return () => video.removeEventListener("timeupdate", onTimeUpdate);
+  }, []);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -67,7 +83,9 @@ export function HeroSection({ onPrimaryCta, onSecondaryCta, onTertiaryCta }: Her
         </video>
 
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(20,28,22,0.45),rgba(20,28,22,0.8))] lg:bg-[linear-gradient(to_right,rgba(20,28,22,0.86)_0%,rgba(20,28,22,0.7)_42%,rgba(20,28,22,0.08)_72%)]" />
-        {hero.field && <HeroFieldOverlay videoRef={videoRef} field={hero.field} />}
+        {hero.field && story && (
+          <HeroFieldOverlay videoRef={videoRef} field={hero.field} story={story} />
+        )}
       </div>
 
       <div className="relative z-10 mx-auto flex min-h-[620px] w-full max-w-[1600px] flex-col justify-end gap-10 px-6 pt-28 pb-14 md:min-h-[max(760px,min(100svh,940px))] md:px-10 md:pb-24 lg:flex-row lg:items-end lg:justify-between lg:px-16">
@@ -109,9 +127,10 @@ export function HeroSection({ onPrimaryCta, onSecondaryCta, onTertiaryCta }: Her
           </div>
         </div>
 
-        {hero.field && (
+        {hero.field && story && (
           <HeroFieldChat
             field={hero.field}
+            story={story}
             className="w-full max-w-[340px] shrink-0 lg:w-[320px]"
           />
         )}

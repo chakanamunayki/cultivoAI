@@ -35,7 +35,7 @@ export const en: SiteContent = {
     tagline: "TECH FOR GOOD PROJECTS",
     line1: "I build the tech for projects that look after land and people.",
     subheadline:
-      "Field notes from WhatsApp, sensor and satellite data, and the records your funders ask for, all in one place. I co-founded two tech companies before this. Now I live and work in Colombia.",
+      "Plant survival, soil, harvests and field notes from WhatsApp, in one record your team and your funders can use.",
     audience: [],
     audienceLabel: "Built for:",
     audienceChips: [
@@ -52,15 +52,41 @@ export const en: SiteContent = {
     field: {
       sampleLabel: "Example",
       plot: "Plot 4, 2.3 ha",
-      satellite: "Green cover up 12% since March",
-      sensor: "Soil moisture 31%",
       chatName: "Field team",
-      noteFrom: "Ana",
-      note: "Plot 4 done. Two rows by the canal didn't take, the rest looks good",
-      noteTime: "10:42",
-      reply: "Saved to plot 4. Shall I put the two rows on Thursday's replanting list?",
-      replyTime: "10:42",
-      ariaLabel: "Example: a field worker sends a WhatsApp message about plot 4 and it is saved to the plot's record.",
+      stories: [
+        {
+          plotLines: ["186 of 200 plants alive (93%)", "Green cover up 12% since March"],
+          phoneLine: "Plot 4 (example): 186 of 200 plants alive",
+          noteFrom: "Ana",
+          note: "Two rows by the canal didn't take",
+          reply: "Saved. Add them to Thursday's replanting?",
+          time: "10:42",
+          ariaLabel:
+            "Example: a field worker reports on WhatsApp that two rows by the canal didn't take. It is saved, and the reply offers to add them to Thursday's replanting.",
+        },
+        {
+          plotLines: ["Organic matter 3.1%, was 2.4%"],
+          spot: { at: "middle", text: "Soil moisture 31%" },
+          phoneLine: "Plot 4 (example): organic matter 3.1%",
+          noteFrom: "Julián",
+          note: "Soil samples from plot 4 are at the lab",
+          reply: "Noted. I'll add the results when they arrive",
+          time: "08:15",
+          ariaLabel:
+            "Example: a field worker reports on WhatsApp that the soil samples are at the lab. The reply says the results will be added when they arrive.",
+        },
+        {
+          plotLines: ["Harvest 1,240 kg, up 8% on last season"],
+          spot: { at: "north", text: "Weak growth, north corner" },
+          phoneLine: "Plot 4 (example): harvest 1,240 kg",
+          noteFrom: "Ana",
+          note: "Yellow leaves in the north corner, photo attached",
+          reply: "Saved with the photo. Shall I tell the agronomist?",
+          time: "15:20",
+          ariaLabel:
+            "Example: a field worker sends a photo of yellow leaves on WhatsApp. It is saved, and the reply offers to tell the agronomist.",
+        },
+      ],
     },
   },
 
