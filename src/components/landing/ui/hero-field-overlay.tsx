@@ -4,6 +4,7 @@ import { useEffect, useRef, type RefObject } from "react";
 import type { HeroFieldExample, HeroFieldStory } from "@/content/types";
 import {
   FIELD_SHOWN,
+  LABEL_FADE_SECONDS,
   ROWS_LABEL_SHOWN,
   ROWS_SHOWN,
   SPOT_SHOWN,
@@ -20,9 +21,10 @@ interface HeroFieldOverlayProps {
   story: HeroFieldStory;
 }
 
-/** Gap kept between a label and the right edge of the screen, and between a dot and its text. */
+/** Gap kept between a label and the right edge of the screen. */
 const EDGE_GAP = 16;
-const DOT_GAP = 10;
+/** Distance between a label's two lines of text. */
+const LINE_GAP = 18;
 
 const OUTLINE = {
   fill: "rgba(255,255,255,0.1)",
@@ -33,11 +35,14 @@ const OUTLINE = {
 
 const LABEL = {
   fill: "#fff",
-  stroke: "rgba(12,20,14,0.75)",
-  strokeWidth: 3,
+  stroke: "rgba(12,20,14,0.85)",
+  strokeWidth: 3.5,
   paintOrder: "stroke",
   strokeLinejoin: "round",
 } as const;
+
+const NAME = { ...LABEL, fontSize: 14, fontWeight: 700 } as const;
+const FIGURE = { ...LABEL, y: LINE_GAP, fontSize: 14, fontWeight: 600 } as const;
 
 /** Keeps a label at its plot's corner, or pulls it left so its end stays on screen. */
 function placeLabel(label: SVGGElement | null, x: number, y: number, rightEdge: number) {
@@ -59,10 +64,7 @@ export function HeroFieldOverlay({ videoRef, field, story }: HeroFieldOverlayPro
   const fieldRef = useRef<SVGGElement>(null);
   const fieldOutlineRef = useRef<SVGPolygonElement>(null);
   const fieldLabelRef = useRef<SVGGElement>(null);
-  const spotRef = useRef<SVGGElement>(null);
-  const spotTextRef = useRef<SVGTextElement>(null);
-  const spotPlace = story.spot?.at;
-  const fieldLabelLift = story.fieldFigure ? 30 : 13;
+  const spotRef = useRef<SVGCircleElement>(null);
   const sample = `(${field.sampleLabel.toLowerCase()})`;
 
   useEffect(() => {
@@ -88,29 +90,20 @@ export function HeroFieldOverlay({ videoRef, field, story }: HeroFieldOverlayPro
         rowsOutlineRef.current?.setAttribute("points", corners.join(" "));
         // Below the plot: above it, the label would slide under the menu bar.
         const label = rowsLabelRef.current;
-        placeLabel(label, corners[6]!, corners[7]! + 17, rightEdge);
-        if (label) label.style.opacity = String(opacityAt(time, ROWS_LABEL_SHOWN));
+        placeLabel(label, corners[6]!, corners[7]! + 15, rightEdge);
+        if (label) {
+          label.style.opacity = String(opacityAt(time, ROWS_LABEL_SHOWN, LABEL_FADE_SECONDS));
+        }
       }
 
       if (fieldOpacity === 0) return;
       const points = fieldAt(time);
       fieldOutlineRef.current?.setAttribute("points", points.slice(0, 10).join(" "));
-      placeLabel(fieldLabelRef.current, points[0]!, points[1]! - fieldLabelLift, rightEdge);
-      if (spotPlace) {
-        const [x, y] = spotAt(points, spotPlace);
-        const spot = spotRef.current;
-        if (spot) {
-          spot.setAttribute("transform", `translate(${x} ${y})`);
-          spot.style.opacity = String(opacityAt(time, SPOT_SHOWN[spotPlace]));
-        }
-        // The dot starts furthest right, so choosing the side from there keeps it from flipping.
-        const text = spotTextRef.current;
-        if (text) {
-          const [startX] = spotAt(fieldAt(SPOT_SHOWN[spotPlace].from), spotPlace);
-          const fits = startX + DOT_GAP + text.getComputedTextLength() <= rightEdge;
-          text.setAttribute("x", String(fits ? DOT_GAP : -DOT_GAP));
-          text.setAttribute("text-anchor", fits ? "start" : "end");
-        }
+      placeLabel(fieldLabelRef.current, points[0]!, points[1]! - 13 - LINE_GAP, rightEdge);
+      const spot = spotRef.current;
+      if (spot) {
+        spot.setAttribute("transform", `translate(${spotAt(points).join(" ")})`);
+        spot.style.opacity = String(opacityAt(time, SPOT_SHOWN));
       }
     };
     const loop = () => {
@@ -129,7 +122,7 @@ export function HeroFieldOverlay({ videoRef, field, story }: HeroFieldOverlayPro
       observer.disconnect();
       stop();
     };
-  }, [videoRef, spotPlace, fieldLabelLift]);
+  }, [videoRef]);
 
   return (
     <svg
@@ -142,33 +135,29 @@ export function HeroFieldOverlay({ videoRef, field, story }: HeroFieldOverlayPro
       <g ref={rowsRef} style={{ opacity: 0 }}>
         <polygon ref={rowsOutlineRef} {...OUTLINE} />
         <g ref={rowsLabelRef}>
-          <text {...LABEL} fontSize={14} fontWeight={700}>
+          <text {...NAME}>
             {field.plots.rows} {sample}
           </text>
-          <text {...LABEL} y={17} fontSize={12.5}>
-            {story.rowsFigure}
-          </text>
+          <text {...FIGURE}>{story.rowsFigure}</text>
         </g>
       </g>
       <g ref={fieldRef} style={{ opacity: 0 }}>
         <polygon ref={fieldOutlineRef} {...OUTLINE} />
         <g ref={fieldLabelRef}>
-          <text {...LABEL} fontSize={14} fontWeight={700}>
+          <text {...NAME}>
             {field.plots.field} {sample}
           </text>
-          {story.fieldFigure && (
-            <text {...LABEL} y={17} fontSize={12.5}>
-              {story.fieldFigure}
-            </text>
-          )}
+          <text {...FIGURE}>{story.fieldFigure}</text>
         </g>
-        {story.spot && (
-          <g ref={spotRef} style={{ opacity: 0 }}>
-            <circle r={4} fill="#fff" stroke="rgba(12,20,14,0.75)" strokeWidth={1.5} />
-            <text ref={spotTextRef} {...LABEL} y={4} fontSize={12.5}>
-              {story.spot.text}
-            </text>
-          </g>
+        {story.fieldSpot && (
+          <circle
+            ref={spotRef}
+            r={4.5}
+            fill="#fff"
+            stroke="rgba(12,20,14,0.75)"
+            strokeWidth={1.5}
+            style={{ opacity: 0 }}
+          />
         )}
       </g>
     </svg>

@@ -35,7 +35,7 @@ export const es: SiteContent = {
     tagline: "TECNOLOGÍA PARA BUENOS PROYECTOS",
     line1: "Construyo la tecnología para proyectos que cuidan la tierra y a su gente.",
     subheadline:
-      "Supervivencia de las plantas, suelo, cosechas y notas de campo desde WhatsApp, en un solo registro que tu equipo y tus financiadores pueden usar.",
+      "Notas de campo, laboratorio, satélite, sensores de suelo y drones, unidos en un cerebro del proyecto que sugiere el siguiente paso por WhatsApp.",
     audience: [],
     audienceLabel: "Para:",
     audienceChips: [
@@ -61,25 +61,27 @@ export const es: SiteContent = {
           phoneLine: "Conteo, lote 2 (ejemplo): 186 de 200 vivas",
           noteFrom: "Ana",
           note: "Dos surcos junto al canal no pegaron",
-          reply: "Van 14 perdidas de 200, casi todas junto al canal. ¿Las sumo a la resiembra del jueves?",
+          reply: "El conteo da 14 perdidas de 200, casi todas junto al canal. ¿Las sumo a la resiembra del jueves?",
           time: "10:42",
           ariaLabel:
-            "Ejemplo: alguien del equipo de campo avisa por WhatsApp que dos surcos junto al canal no pegaron. El cerebro del proyecto responde que van 14 perdidas de 200, casi todas junto al canal, y ofrece sumarlas a la resiembra del jueves.",
+            "Ejemplo: alguien del equipo de campo avisa por WhatsApp que dos surcos junto al canal no pegaron. El cerebro del proyecto responde que el conteo da 14 perdidas de 200, casi todas junto al canal, y ofrece sumarlas a la resiembra del jueves.",
         },
         {
           rowsFigure: "Laboratorio: materia orgánica 3,1%, antes 2,4%",
-          spot: { at: "middle", text: "Sensor de suelo: humedad 31%" },
+          fieldFigure: "Sensor de suelo: humedad 31%",
+          fieldSpot: true,
           phoneLine: "Lab, lote 2 (ejemplo): materia orgánica 3,1%",
           noteFrom: "Julián",
-          note: "Las muestras de suelo del lote 2 ya están en el laboratorio",
-          reply: "El último análisis dio 3,1%, antes 2,4%. Comparo cuando lleguen los nuevos",
+          note: "Nos sobró compost del lote 2",
+          reply: "Allá la materia orgánica subió a 3,1%. ¿Usamos el resto en el lote\u00a04? El sensor marca suelo húmedo, 31%",
           time: "08:15",
           ariaLabel:
-            "Ejemplo: alguien del equipo de campo avisa por WhatsApp que las muestras de suelo del lote 2 ya están en el laboratorio. El cerebro del proyecto responde que el último análisis dio 3,1%, antes 2,4%, y que compara cuando lleguen los nuevos.",
+            "Ejemplo: alguien del equipo de campo avisa por WhatsApp que sobró compost del lote 2. El cerebro del proyecto responde que allá la materia orgánica subió a 3,1% y propone usar el resto en el lote 4, donde el sensor marca suelo húmedo, 31%.",
         },
         {
           rowsFigure: "Equipo de campo: cosecha 1.240 kg, +8%",
-          spot: { at: "north", text: "Dron: crecimiento débil, esquina norte" },
+          fieldFigure: "Dron: crecimiento débil, esquina norte",
+          fieldSpot: true,
           phoneLine: "Equipo, lote 2 (ejemplo): cosecha 1.240 kg",
           noteFrom: "Ana",
           note: "Hojas amarillas en la esquina norte, va la foto",

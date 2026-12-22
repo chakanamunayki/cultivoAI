@@ -39,9 +39,9 @@ export interface HeroFieldStory {
   /** Shown first, under the name of the planted rows. */
   rowsFigure: string;
   /** Shown second, under the name of the green field. */
-  fieldFigure?: string;
-  /** Shown second, as a reading from one place in the green field. */
-  spot?: { at: "middle" | "north"; text: string };
+  fieldFigure: string;
+  /** Marks the field figure as taken at one place, with a dot near the north corner. */
+  fieldSpot?: boolean;
   /** The one figure shown above the chat where the outline is hidden. */
   phoneLine: string;
   noteFrom: string;

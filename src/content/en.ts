@@ -35,7 +35,7 @@ export const en: SiteContent = {
     tagline: "TECH FOR GOOD PROJECTS",
     line1: "I build the tech for projects that look after land and people.",
     subheadline:
-      "Plant survival, soil, harvests and field notes from WhatsApp, in one record your team and your funders can use.",
+      "Field notes, lab results, satellite, soil sensors and drones, joined in one project brain that suggests the next step on WhatsApp.",
     audience: [],
     audienceLabel: "Built for:",
     audienceChips: [
@@ -61,25 +61,27 @@ export const en: SiteContent = {
           phoneLine: "Count, plot 2 (example): 186 of 200 alive",
           noteFrom: "Ana",
           note: "Two rows by the canal didn't take",
-          reply: "That makes 14 lost of 200, most by the canal. Add them to Thursday's replanting?",
+          reply: "The count shows 14 lost of 200, most by the canal. Add them to Thursday's replanting?",
           time: "10:42",
           ariaLabel:
-            "Example: a field worker reports on WhatsApp that two rows by the canal didn't take. The project brain replies that this makes 14 lost of 200, most by the canal, and offers to add them to Thursday's replanting.",
+            "Example: a field worker reports on WhatsApp that two rows by the canal didn't take. The project brain replies that the count shows 14 lost of 200, most by the canal, and offers to add them to Thursday's replanting.",
         },
         {
           rowsFigure: "Lab: organic matter 3.1%, was 2.4%",
-          spot: { at: "middle", text: "Soil sensor: moisture 31%" },
+          fieldFigure: "Soil sensor: moisture 31%",
+          fieldSpot: true,
           phoneLine: "Lab, plot 2 (example): organic matter 3.1%",
           noteFrom: "Julián",
-          note: "Soil samples from plot 2 are at the lab",
-          reply: "Last test was 3.1%, up from 2.4%. I'll compare when the new results arrive",
+          note: "Compost left over from plot 2",
+          reply: "Organic matter there rose to 3.1%. Use the rest on plot\u00a04? The sensor shows moist soil, 31%",
           time: "08:15",
           ariaLabel:
-            "Example: a field worker reports on WhatsApp that the soil samples from plot 2 are at the lab. The project brain replies that the last test was 3.1%, up from 2.4%, and that it will compare when the new results arrive.",
+            "Example: a field worker reports on WhatsApp that there is compost left over from plot 2. The project brain replies that organic matter there rose to 3.1%, and suggests using the rest on plot 4, where the sensor shows moist soil at 31%.",
         },
         {
           rowsFigure: "Field team: harvest 1,240 kg, up 8%",
-          spot: { at: "north", text: "Drone: weak growth, north corner" },
+          fieldFigure: "Drone: weak growth, north corner",
+          fieldSpot: true,
           phoneLine: "Team, plot 2 (example): harvest 1,240 kg",
           noteFrom: "Ana",
           note: "Yellow leaves in the north corner, photo attached",

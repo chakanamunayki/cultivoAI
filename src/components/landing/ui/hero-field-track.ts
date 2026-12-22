@@ -12,24 +12,27 @@ export interface ShownBetween {
 }
 
 const FADE_SECONDS = 0.6;
+/** A label has little time to be read, so it arrives faster than its outline. */
+export const LABEL_FADE_SECONDS = 0.3;
 /** The planted rows are in view from the first frame and reach the menu bar just after 4 s. */
 export const ROWS_SHOWN: ShownBetween = { from: 0.3, until: 4 };
 /**
  * The rows' label sits below them, so it waits until it has risen clear of the chat card.
  * It leaves with the outline, so it has no end of its own.
  */
-export const ROWS_LABEL_SHOWN: ShownBetween = { from: 1.2, until: Infinity };
+export const ROWS_LABEL_SHOWN: ShownBetween = { from: 1.1, until: Infinity };
 /** The green field comes into view as the rows leave, and fades before the clip loops. */
 export const FIELD_SHOWN: ShownBetween = { from: 4.6, until: 9.9 };
-/** Each reading waits until its dot has risen clear of the chat card, on every screen size. */
-export const SPOT_SHOWN: Record<"middle" | "north", ShownBetween> = {
-  north: { from: 5.6, until: Infinity },
-  middle: { from: 6.8, until: Infinity },
-};
+/** The dot waits until it has risen clear of the chat card, on every screen size. */
+export const SPOT_SHOWN: ShownBetween = { from: 5.6, until: Infinity };
 
-/** How solid a plot's outline is at a moment in the video, from 0 to 1. */
-export function opacityAt(seconds: number, { from, until }: ShownBetween): number {
-  const fade = Math.min(seconds - from, until - seconds) / FADE_SECONDS;
+/** How solid something drawn on the video is at a moment, from 0 to 1. */
+export function opacityAt(
+  seconds: number,
+  { from, until }: ShownBetween,
+  fadeSeconds = FADE_SECONDS
+): number {
+  const fade = Math.min(seconds - from, until - seconds) / fadeSeconds;
   return Math.min(Math.max(fade, 0), 1);
 }
 
@@ -97,11 +100,9 @@ function pointsAt(track: readonly (readonly number[])[], seconds: number): numbe
   return from.map((value, index) => value + (to[index]! - value) * blend);
 }
 
-/** Where a reading sits inside the field: at the tracked middle point, or up by the far corner. */
-export function spotAt(points: readonly number[], place: "middle" | "north"): [number, number] {
-  const middle: [number, number] = [points[10]!, points[11]!];
-  if (place === "middle") return middle;
-  return [(points[0]! + middle[0]) / 2, (points[1]! + middle[1]) / 2];
+/** Where a reading was taken: halfway from the field's north corner to its tracked middle point. */
+export function spotAt(points: readonly number[]): [number, number] {
+  return [(points[0]! + points[10]!) / 2, (points[1]! + points[11]!) / 2];
 }
 
 /** Looping video never fires "ended", so a loop shows up as the clock jumping back. */

@@ -340,9 +340,15 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-message {
-    animation: hero-message-in 0.35s ease-out 0.9s backwards;
+    animation: hero-message-in 0.35s ease-out 0.3s backwards;
   }
   .hero-message--reply {
-    animation-delay: 2.4s;
+    animation-delay: 2s;
+  }
+  /* With the outline on screen (xl), the reply waits until the planted rows' figure has been read. */
+  @media (min-width: 80rem) {
+    .hero-message--reply {
+      animation-delay: 3.5s;
+    }
   }
 }

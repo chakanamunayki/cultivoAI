@@ -3,6 +3,7 @@ import { test } from "node:test";
 import {
   FIELD_SHOWN,
   FIELD_TRACK,
+  LABEL_FADE_SECONDS,
   ROWS_LABEL_SHOWN,
   ROWS_SHOWN,
   ROWS_TRACK,
@@ -47,17 +48,23 @@ test("the rows are gone before their top edge slides under the menu bar", () => 
   assert.ok(rowsAt(ROWS_SHOWN.until)[1] >= 80);
 });
 
-test("a reading only appears once its dot is above the chat card", () => {
-  for (const place of ["north", "middle"]) {
-    const { from } = SPOT_SHOWN[place];
-    assert.ok(from >= FIELD_SHOWN.from);
-    assert.ok(spotAt(fieldAt(from), place)[1] <= 373);
-  }
+test("the dot only appears once it is above the chat card", () => {
+  assert.ok(SPOT_SHOWN.from >= FIELD_SHOWN.from);
+  assert.ok(spotAt(fieldAt(SPOT_SHOWN.from))[1] <= 373);
 });
 
 test("the rows' label only appears once it is above the chat card", () => {
-  // Two lines of text end 38 below the corner; the tallest card starts at about 381.
-  assert.ok(rowsAt(ROWS_LABEL_SHOWN.from)[7] + 38 <= 381);
+  // Two lines of text end 37 below the corner; the tallest card starts at about 381.
+  assert.ok(rowsAt(ROWS_LABEL_SHOWN.from)[7] + 37 <= 381);
+});
+
+test("the rows' figure stays fully solid for about two seconds, long enough to read", () => {
+  let solid = 0;
+  for (let time = 0; time <= 5; time += 0.02) {
+    const label = opacityAt(time, ROWS_LABEL_SHOWN, LABEL_FADE_SECONDS);
+    if (Math.min(label, opacityAt(time, ROWS_SHOWN)) === 1) solid += 0.02;
+  }
+  assert.ok(solid >= 1.9, `${solid}`);
 });
 
 test("a video loop is the clock jumping back, not normal playback or a small correction", () => {
@@ -67,10 +74,9 @@ test("a video loop is the clock jumping back, not normal playback or a small cor
   assert.equal(hasLooped(0, 8), false);
 });
 
-test("the north reading sits between the far corner and the middle of the field", () => {
+test("the dot sits between the far corner and the middle of the field", () => {
   const points = fieldAt(8);
-  assert.deepEqual(spotAt(points, "middle"), [points[10], points[11]]);
-  const [, y] = spotAt(points, "north");
+  const [, y] = spotAt(points);
   assert.ok(y > points[1] && y < points[11]);
 });
 
