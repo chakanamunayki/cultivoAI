@@ -11,6 +11,12 @@ export const enUi: UiLabels = {
     panelHeadline: "Let's build something useful together",
   },
   directContact: "Direct contact",
+  privacy: {
+    link: "Privacy policy",
+    formNote: "By sending this, you allow Paul to use your details to reply to you.",
+    chatNote: "An AI answers here. Your messages go through outside providers.",
+    back: "Back to the site",
+  },
   talk: {
     title: "Let's talk",
     subtitle: "Pick whichever suits you. WhatsApp and the form both reach me, Paul.",

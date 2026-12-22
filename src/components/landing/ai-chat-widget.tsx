@@ -26,6 +26,7 @@ import {
 } from "./ai-chat-quick-questions";
 import { ChatInlineContactForm } from "./chat-inline-contact-form";
 import { ChatLauncher } from "./ui/chat-launcher";
+import { PrivacyNote } from "./ui/privacy-note";
 import { WhatsAppIcon } from "./ui/whatsapp-icon";
 import { VoiceConversationMode } from "./voice-conversation-mode";
 
@@ -924,6 +925,7 @@ export function AIChatWidget({
               <Send size={20} />
             </button>
           </div>
+          <PrivacyNote kind="chat" className="mt-2 text-center text-[#52525b]" />
         </div>
       </div>
     </div>

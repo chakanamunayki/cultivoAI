@@ -3,6 +3,7 @@
 import { useId, type FormEventHandler } from "react";
 import { Loader2 } from "lucide-react";
 import type { Locale } from "@/content/types";
+import { PrivacyNote } from "./ui/privacy-note";
 
 interface ContactFormData {
   name: string;
@@ -94,6 +95,7 @@ export function ChatInlineContactForm({
         />
       </div>
       {formError && <p role="alert" className="text-xs font-bold text-[#b91c1c]">{formError}</p>}
+      <PrivacyNote kind="form" className="text-[#52525b]" />
       <button
         type="submit"
         disabled={isSubmitting}

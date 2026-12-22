@@ -376,6 +376,12 @@ export interface UiLabels {
     panelHeadline: string;
   };
   directContact: string;
+  privacy: {
+    link: string;
+    formNote: string;
+    chatNote: string;
+    back: string;
+  };
   /** The "Let's talk" panel. */
   talk: {
     title: string;

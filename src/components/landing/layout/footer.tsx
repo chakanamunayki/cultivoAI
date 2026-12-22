@@ -20,7 +20,7 @@ const socialIcons: Record<SocialLink["platform"], React.ReactNode> = {
 };
 
 export function Footer({ onContactClick, onScrollTo }: FooterProps) {
-  const { content } = useLocale();
+  const { content, ui } = useLocale();
 
   return (
     <footer className="bg-black text-white border-t border-white/10">
@@ -158,6 +158,12 @@ export function Footer({ onContactClick, onScrollTo }: FooterProps) {
           <p className="text-neutral-400 text-xs md:text-sm font-bold uppercase">
             {content.footer.copyright}
           </p>
+          <a
+            href="/privacy"
+            className="text-xs font-bold whitespace-nowrap text-neutral-300 underline underline-offset-4 transition-colors hover:text-primary md:text-sm"
+          >
+            {ui.privacy.link}
+          </a>
         </div>
       </div>
     </footer>

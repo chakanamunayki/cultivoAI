@@ -46,16 +46,16 @@ export const enServicesContent: Pick<
       title: "Data, knowledge and AI systems",
       eng: "Data, knowledge and AI systems",
       description:
-        "One shared brain for your project: your know-how, your business and market knowledge, your data and your decisions. Protocols protected, field and lab data structured, AI used where it actually helps.",
+        "One project brain: your know-how, your business and market knowledge, your data and your decisions. Protocols protected, field and lab data structured, AI used where it actually helps.",
       details: [
-        "One shared brain with access by role: each person sees their part, whoever runs the project sees the whole picture.",
+        "One project brain with access by role: each person sees their part, whoever runs the project sees the whole picture.",
         "Field, lab and sensor data structured into views you can decide from.",
         "Talk to it on WhatsApp or Telegram: ask, log field notes and get the next step.",
       ],
       animationKey: "company-brain",
       modal: {
         whatItMeans:
-          "A protected, shared brain built on what your project really knows: protocols and processes, field and lab data, business and market knowledge, history. On top of it, the dashboards, automations and assistants that turn it into daily decisions.",
+          "A protected project brain, built on what your project really knows: protocols and processes, field and lab data, business and market knowledge, history. On top of it, the dashboards, automations and assistants that turn it into daily decisions.",
         whyItMatters:
           "Your know-how is often your most valuable asset, and today it lives in PDFs, in people's heads and in WhatsApp. When someone leaves, it leaves with them. And most people won't open another dashboard, so the brain comes to the chat app they already use. I built exactly this layer for a biotech and vertical farming project, and it keeps getting more useful every day the team uses it.",
         whatsIncluded: [

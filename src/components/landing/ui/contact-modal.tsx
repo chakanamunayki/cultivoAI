@@ -5,6 +5,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Loader2, MessageSquare } from "lucide-react";
 import { landingPrimaryBlueButtonClass } from "@/components/landing/ui/landing-card-styles";
 import { useModal } from "@/components/landing/ui/modal-provider";
+import { PrivacyNote } from "@/components/landing/ui/privacy-note";
 import { WhatsAppIcon } from "@/components/landing/ui/whatsapp-icon";
 import { useLocale } from "@/hooks/use-locale";
 import { createLead } from "@/lib/leads/client";
@@ -242,6 +243,7 @@ export function ContactModal({ onChatClick }: ContactModalProps) {
             {submitError}
           </p>
         )}
+        <PrivacyNote kind="form" className="text-white/80" />
         <button
           type="submit"
           disabled={isSubmitting}

@@ -45,13 +45,13 @@ const COPY: Record<
   }
 > = {
   es: {
-    aria: "Animación de ejemplo: el conteo de supervivencia llega del campo parcela por parcela, una parcela con baja supervivencia queda marcada para resiembra y la visita queda registrada con quién, cuándo, GPS y foto.",
+    aria: "Animación de ejemplo: el conteo de supervivencia llega del campo lote por lote, un lote con baja supervivencia queda marcado para resiembra y la visita queda registrada con quién, cuándo, GPS y foto.",
     visit: "Visita 014",
     waiting: "Esperando el conteo",
     of: "de",
     alive: "vivos",
     replant: "Resiembra",
-    summary: "6 parcelas · 1 a resiembra",
+    summary: "6 lotes · 1 a resiembra",
     stamp: "Registrado",
     checks: ["Quién", "Cuándo", "GPS", "Foto"],
   },
