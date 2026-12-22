@@ -28,7 +28,7 @@ export function ChatLauncher({
   whatsapp,
 }: ChatLauncherProps) {
   return (
-    <div className="font-grotesk fixed right-4 bottom-4 z-[60] flex flex-col items-end md:right-6 md:bottom-6 [[data-menu-open]_&]:hidden">
+    <div className="font-grotesk fixed right-4 bottom-4 z-[60] flex flex-col items-end md:right-6 md:bottom-6 [[data-menu-open]_&]:hidden [[data-hero-cta]_&]:hidden">
       <div className="flex items-center gap-2">
         {"href" in whatsapp ? (
           <a

@@ -10,12 +10,12 @@ import type { SiteContent } from "./types";
 
 export const es: SiteContent = {
   nav: [
-    { label: "Quiénes somos", href: "#about" },
     { label: "Qué construimos", href: "#services" },
+    { label: "Proyectos", href: "#projects" },
     { label: "Con quién trabajamos", href: "#who-we-help" },
     { label: "Semillero", href: "#semillero" },
-    { label: "Proyectos", href: "#projects" },
     { label: "Cómo empezar", href: "#partnerships" },
+    { label: "Nuestra familia", href: "/family" },
   ],
 
   marquee: [
@@ -33,10 +33,9 @@ export const es: SiteContent = {
 
   hero: {
     tagline: "TECNOLOGÍA PARA BUENOS PROYECTOS",
-    line1:
-      "Tu socio tecnológico para proyectos que cuidan la tierra, las personas y las comunidades.",
+    line1: "Construyo la tecnología para proyectos que cuidan la tierra y a su gente.",
     subheadline:
-      "He cofundado y construido startups. Ahora ayudo a buenos proyectos de regeneración, vida autosuficiente, salud holística y naturaleza a construir su tecnología, encontrar las innovaciones adecuadas y prepararse para la inversión.",
+      "Notas de campo desde WhatsApp, datos de sensores y satélite, y los registros que piden tus financiadores, todo en un solo lugar. Antes cofundé dos empresas de tecnología. Hoy vivo y trabajo en Colombia.",
     audience: [],
     audienceLabel: "Para:",
     audienceChips: [
@@ -50,6 +49,19 @@ export const es: SiteContent = {
     cta: "Hablemos",
     secondaryCta: "Ver proyectos",
     noDramaText: "Alcance claro. Primera versión rápida. Iteración directa.",
+    field: {
+      sampleLabel: "Ejemplo",
+      plot: "Lote 4, 2,3 ha",
+      satellite: "Cobertura verde: +12% desde marzo",
+      sensor: "Humedad del suelo 31%",
+      chatName: "Equipo de campo",
+      noteFrom: "Ana",
+      note: "Listo el lote 4. Dos surcos junto al canal no pegaron, el resto va bien",
+      noteTime: "10:42",
+      reply: "Guardado en el lote 4. ¿Pongo los dos surcos en la resiembra del jueves?",
+      replyTime: "10:42",
+      ariaLabel: "Ejemplo: una trabajadora de campo envía un mensaje de WhatsApp sobre el lote 4 y queda guardado en el registro del lote.",
+    },
   },
 
   about: esAbout,

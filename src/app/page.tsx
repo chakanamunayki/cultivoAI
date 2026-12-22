@@ -54,10 +54,10 @@ const ProjectsSection = dynamic(
   { ssr: true }
 );
 
-const AboutSection = dynamic(
+const FounderSection = dynamic(
   () =>
-    import("@/components/landing/sections/about-section").then((m) => ({
-      default: m.AboutSection,
+    import("@/components/landing/sections/founder-section").then((m) => ({
+      default: m.FounderSection,
     })),
   { ssr: true }
 );
@@ -276,18 +276,17 @@ export default function Home() {
         onTertiaryCta={handleScrollToServices}
       />
 
-      {/* Section 2: Who we are. Sits right under the hero: its white background is
-          what the hero's curved corner transition is drawn to blend into. */}
-      <LazySection className="min-h-[400px]">
-        <AboutSection />
-      </LazySection>
-
-      {/* Section 3: What I build */}
+      {/* Section 2: What I build */}
       <LazySection className="min-h-[600px]">
         <ServicesSection onOpenChatBooking={handleOpenChatBooking} />
       </LazySection>
 
-      {/* Section 3: Who I work with */}
+      {/* Section 3: Projects */}
+      <LazySection className="min-h-[600px]">
+        <ProjectsSection />
+      </LazySection>
+
+      {/* Section 4: Who I work with */}
       <LazySection className="min-h-[400px]">
         <WhoWeHelpSection
           onOpenChatQualification={handleOpenChatQualification}
@@ -295,7 +294,12 @@ export default function Home() {
         />
       </LazySection>
 
-      {/* Section 4: Semillero teaser (full network page is phase 2) */}
+      {/* Section 5: Paul, with a link to the family page */}
+      <LazySection className="min-h-[400px]">
+        <FounderSection />
+      </LazySection>
+
+      {/* Section 6: Semillero teaser (full network page is phase 2) */}
       <LazySection className="min-h-[300px]">
         <SemilleroSection
           onOpenChatProject={handleOpenChatPartnership}
@@ -303,12 +307,7 @@ export default function Home() {
         />
       </LazySection>
 
-      {/* Section 5: Projects */}
-      <LazySection className="min-h-[600px]">
-        <ProjectsSection />
-      </LazySection>
-
-      {/* Section 7: How I work (merges How We Work, Why Us, Values, Mission) */}
+      {/* Section 7: How I work */}
       <LazySection className="min-h-[400px]">
         <ValuesSection />
       </LazySection>

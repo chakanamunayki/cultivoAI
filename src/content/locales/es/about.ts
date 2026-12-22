@@ -7,6 +7,17 @@ export const esAbout: AboutCopy = {
       "Somos una familia que trabaja unida en lo que ama: los negocios, la tecnología y la salud holística, al servicio de personas y proyectos que cuidan la tierra y la comunidad. Distintas edades, distintos oficios, los mismos valores. Sumamos lo que sabemos para que ese buen trabajo eche raíces y crezca.",
     viewMoreLabel: "Ver más",
     footerNote: "**Para proyectos más grandes sumo especialistas de confianza de mi red.**",
+    founder: {
+      title: "Quién lo construye",
+      body: "Soy Paul. Diseño el software, lo programo y voy al terreno a ver cómo se usa. Sin gestores de cuenta ni equipo junior de por medio.",
+      facts: [
+        { name: "NBN23", text: "Cofundador. Datos deportivos con FIBA, en más de 70 países." },
+        { name: "Nagi", text: "Cofundador. Seguridad acuática en colegios y piscinas." },
+        { name: "Biotecnología y agricultura vertical, Colombia", text: "Construí toda la plataforma yo solo." },
+      ],
+      familyLink: "Conoce a la familia",
+      backLink: "Volver al inicio",
+    },
     teamMembers: [
       {
         id: "paul",

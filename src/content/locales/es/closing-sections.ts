@@ -94,7 +94,7 @@ export const esClosingSectionsContent: Pick<
       { label: "Con quién trabajamos", href: "#who-we-help" },
       { label: "Semillero", href: "#semillero" },
       { label: "Proyectos", href: "#projects" },
-      { label: "Quiénes somos", href: "#about" },
+      { label: "Nuestra familia", href: "/family" },
       { label: "Cómo empezar", href: "#partnerships" },
     ],
     quickLinksTitle: "Navegación",

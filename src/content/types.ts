@@ -31,6 +31,21 @@ export interface NavItem {
   href: string;
 }
 
+export interface HeroFieldExample {
+  sampleLabel: string;
+  plot: string;
+  satellite: string;
+  sensor: string;
+  chatName: string;
+  noteFrom: string;
+  note: string;
+  noteTime: string;
+  reply: string;
+  replyTime: string;
+  /** Read by screen readers in place of the mock chat. */
+  ariaLabel: string;
+}
+
 export interface HeroCopy {
   tagline: string;
   line1: string;
@@ -43,6 +58,8 @@ export interface HeroCopy {
   cta: string;
   secondaryCta: string;
   noDramaText: string;
+  /** Example field data drawn over the hero video. Omitted in the hidden Portuguese content. */
+  field?: HeroFieldExample;
 }
 
 export interface TeamMemberBio {
@@ -75,6 +92,14 @@ export interface AboutCopy {
   subtitle: string;
   /** Short paragraph between the header and the team photos. */
   intro: string;
+  /** Home page strip about Paul. Omitted in the hidden Portuguese content. */
+  founder?: {
+    title: string;
+    body: string;
+    facts: { name: string; text: string }[];
+    familyLink: string;
+    backLink: string;
+  };
   teamMembers: TeamMember[];
   footerNote: string;
   viewMoreLabel: string;

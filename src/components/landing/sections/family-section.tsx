@@ -9,10 +9,9 @@ import { SectionHeader } from "@/components/landing/ui/section-header";
 import type { TeamMember } from "@/content/types";
 import { useLocale } from "@/hooks/use-locale";
 
-export function AboutSection() {
+export function FamilySection() {
   const { content, ui } = useLocale();
   const { openTeamMemberModal } = useModal();
-  const noteLabel = ui.aboutNote;
   const carousel = ui.aboutCarousel;
   const members = content.about.teamMembers;
   const trackRef = useRef<HTMLDivElement>(null);
@@ -76,12 +75,13 @@ export function AboutSection() {
 
   return (
     <section
-      id="about"
-      className="relative overflow-hidden border-b border-black/10 bg-white px-6 pt-[calc(clamp(5rem,7vw,8rem)+0.75rem)] pb-6 md:px-12 md:pt-[calc(clamp(5rem,7vw,8rem)+1rem)] md:pb-12 lg:px-24 lg:pt-[calc(clamp(5rem,7vw,8rem)+1.25rem)] lg:pb-24"
+      id="family"
+      className="relative overflow-hidden bg-white px-6 pt-28 pb-6 md:px-12 md:pt-36 md:pb-12 lg:px-24 lg:pb-16"
     >
       <div className="mx-auto max-w-[1600px]">
         <Reveal>
           <SectionHeader
+            as="h1"
             title={content.about.title}
             subtitle={content.about.subtitle}
             className="mb-6 md:mb-8"
@@ -226,20 +226,6 @@ export function AboutSection() {
                   />
                 </button>
               ))}
-            </div>
-          </div>
-        </Reveal>
-
-        {/* Footer Note */}
-        <Reveal delay={400}>
-          <div className="mt-12 text-center md:mt-16">
-            <div className="inline-block overflow-hidden rounded-[18px] border border-[#00BCD4] bg-[#00BCD4] px-0 py-0 shadow-[0_16px_30px_rgba(15,23,42,0.22)]">
-              <div className="border-b border-white/10 bg-[#1f1f1f] px-6 py-2 text-xs font-semibold tracking-[0.08em] text-[#FFFFFF] uppercase md:px-8">
-                {noteLabel}
-              </div>
-              <p className="px-6 py-4 text-base font-semibold text-[#18181b] md:px-8 md:py-6 md:text-lg">
-                {content.about.footerNote.replace(/\*\*/g, "")}
-              </p>
             </div>
           </div>
         </Reveal>

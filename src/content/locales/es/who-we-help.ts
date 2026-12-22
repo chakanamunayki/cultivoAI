@@ -17,7 +17,7 @@ export const esWhoWeHelpContent: Pick<SiteContent, "whoWeHelp"> = {
         description:
           "Restauración, agricultura regenerativa, biochar y carbono, cierre de minas. Proyectos que tienen que demostrar que la tierra se está recuperando.",
         icon: "Sprout",
-        imageUrl: "/landing/photos/sectors/sustainability-regenerative.jpg",
+        imageUrl: "/landing/photos/sectors/reforestation-seedlings.jpg",
         chatButtonLabel: "Hablemos",
       },
       {

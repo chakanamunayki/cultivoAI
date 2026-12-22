@@ -10,12 +10,12 @@ import type { SiteContent } from "./types";
 
 export const en: SiteContent = {
   nav: [
-    { label: "Who we are", href: "#about" },
     { label: "What we build", href: "#services" },
+    { label: "Projects", href: "#projects" },
     { label: "Who we work with", href: "#who-we-help" },
     { label: "Semillero", href: "#semillero" },
-    { label: "Projects", href: "#projects" },
     { label: "How to start", href: "#partnerships" },
+    { label: "Our family", href: "/family" },
   ],
 
   marquee: [
@@ -33,9 +33,9 @@ export const en: SiteContent = {
 
   hero: {
     tagline: "TECH FOR GOOD PROJECTS",
-    line1: "Your hands-on tech partner for projects that care for land, people and communities.",
+    line1: "I build the tech for projects that look after land and people.",
     subheadline:
-      "I've co-founded and built startups. Now I help good projects in regeneration, self-sufficient living, holistic health and nature build their tech, find the right innovations and get ready for investment.",
+      "Field notes from WhatsApp, sensor and satellite data, and the records your funders ask for, all in one place. I co-founded two tech companies before this. Now I live and work in Colombia.",
     audience: [],
     audienceLabel: "Built for:",
     audienceChips: [
@@ -49,6 +49,19 @@ export const en: SiteContent = {
     cta: "Let's talk",
     secondaryCta: "See projects",
     noDramaText: "Clear scope. Fast version one. Direct iteration.",
+    field: {
+      sampleLabel: "Example",
+      plot: "Plot 4, 2.3 ha",
+      satellite: "Green cover up 12% since March",
+      sensor: "Soil moisture 31%",
+      chatName: "Field team",
+      noteFrom: "Ana",
+      note: "Plot 4 done. Two rows by the canal didn't take, the rest looks good",
+      noteTime: "10:42",
+      reply: "Saved to plot 4. Shall I put the two rows on Thursday's replanting list?",
+      replyTime: "10:42",
+      ariaLabel: "Example: a field worker sends a WhatsApp message about plot 4 and it is saved to the plot's record.",
+    },
   },
 
   about: enAbout,

@@ -72,6 +72,9 @@ const COPY = {
   },
 } as const;
 
+/** Shown when the link is shared. Logo only, so one picture works in both languages. */
+const SHARE_IMAGE = { url: "/brand/share.jpg", width: 1200, height: 630, alt: "Cultivo Labs" };
+
 /** Page metadata in the visitor's language. Portuguese is hidden and stale, so it uses Spanish. */
 export function buildSiteMetadata(locale: Locale) {
   const copy = locale === "en" ? COPY.en : COPY.es;
@@ -91,11 +94,13 @@ export function buildSiteMetadata(locale: Locale) {
       locale: copy.ogLocale,
       alternateLocale: [copy.ogAlternate],
       siteName: "Cultivo Labs",
+      images: [SHARE_IMAGE],
       title: copy.title,
       description: copy.description,
     },
     twitter: {
       card: "summary_large_image",
+      images: [SHARE_IMAGE.url],
       title: copy.title,
       description: copy.description,
     },
@@ -103,5 +108,27 @@ export function buildSiteMetadata(locale: Locale) {
       index: true,
       follow: true,
     },
+  } satisfies Metadata;
+}
+
+/** Metadata for /family. */
+export function buildFamilyMetadata(locale: Locale) {
+  const site = buildSiteMetadata(locale);
+  const { title, description } =
+    locale === "en"
+      ? {
+          title: "Our family",
+          description: "Paul, Marta and Rocky Ronayne: the family behind Cultivo Labs, in Colombia.",
+        }
+      : {
+          title: "Nuestra familia",
+          description: "Paul, Marta y Rocky Ronayne: la familia detrás de Cultivo Labs, en Colombia.",
+        };
+  const shareTitle = `${title} | Cultivo Labs`;
+  return {
+    title,
+    description,
+    openGraph: { ...site.openGraph, url: "/family", title: shareTitle, description },
+    twitter: { ...site.twitter, title: shareTitle, description },
   } satisfies Metadata;
 }

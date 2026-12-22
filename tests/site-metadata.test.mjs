@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { test } from "node:test";
-import { buildSiteMetadata, localeFromAcceptLanguage, SITE_URL } from "../src/lib/site-metadata.ts";
+import { buildFamilyMetadata, buildSiteMetadata, localeFromAcceptLanguage, SITE_URL } from "../src/lib/site-metadata.ts";
 
 test("English browsers get English title, description and share tags", () => {
   const meta = buildSiteMetadata("en");
@@ -44,4 +45,18 @@ test("Accept-Language picks the highest-ranked language", () => {
   assert.equal(localeFromAcceptLanguage(""), "en");
   assert.equal(localeFromAcceptLanguage("pt-BR,pt;q=0.9", false), "es");
   assert.equal(localeFromAcceptLanguage("pt-BR,pt;q=0.9", true), "pt");
+});
+
+test("shared links carry a preview picture that exists", () => {
+  for (const meta of [buildSiteMetadata("es"), buildFamilyMetadata("en")]) {
+    const image = meta.openGraph.images[0];
+    assert.ok(existsSync(new URL(`../public${image.url}`, import.meta.url)));
+    assert.deepEqual(meta.twitter.images, [image.url]);
+  }
+});
+
+test("the family page has its own title in each language", () => {
+  assert.equal(buildFamilyMetadata("en").title, "Our family");
+  assert.equal(buildFamilyMetadata("es").title, "Nuestra familia");
+  assert.equal(buildFamilyMetadata("es").openGraph.url, "/family");
 });

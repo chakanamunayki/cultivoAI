@@ -53,10 +53,6 @@ const jsonLd = {
       "@type": "Person",
       name: "Paul Ronayne",
     },
-    {
-      "@type": "Person",
-      name: "Rocky Ronayne",
-    },
   ],
   areaServed: "Worldwide",
   knowsLanguage: [...ENABLED_LOCALES],

@@ -16,7 +16,7 @@ export const enWhoWeHelpContent: Pick<SiteContent, "whoWeHelp"> = {
         description:
           "Restoration, regenerative farming, biochar and carbon, mine closure. Projects that have to prove the land is coming back.",
         icon: "Sprout",
-        imageUrl: "/landing/photos/sectors/sustainability-regenerative.jpg",
+        imageUrl: "/landing/photos/sectors/reforestation-seedlings.jpg",
         chatButtonLabel: "Let's talk",
       },
       {

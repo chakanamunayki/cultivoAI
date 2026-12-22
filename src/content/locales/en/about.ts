@@ -7,6 +7,17 @@ export const enAbout: AboutCopy = {
       "We're a family doing what we love together: business, tech and holistic health, for people and projects that care for land and community. Different ages, different skills, the same values. We combine what we know to help that good work take root and grow.",
     viewMoreLabel: "View more",
     footerNote: "**For bigger projects I bring in trusted specialists from my network.**",
+    founder: {
+      title: "Who builds it",
+      body: "I'm Paul. I design the software, write it and come out to the field to see it used. There's no account manager and no junior team in between.",
+      facts: [
+        { name: "NBN23", text: "Co-founder. Sports data with FIBA, used in 70+ countries." },
+        { name: "Nagi", text: "Co-founder. Water-safety tech used in schools and pools." },
+        { name: "Biotech and vertical farming, Colombia", text: "Built the whole platform on my own." },
+      ],
+      familyLink: "Meet the family",
+      backLink: "Back to the home page",
+    },
     teamMembers: [
       {
         id: "paul",
