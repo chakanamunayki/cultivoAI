@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { User, LogOut, LayoutDashboard, Shield } from "lucide-react";
+import { User, LogOut, LayoutDashboard } from "lucide-react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -71,12 +71,6 @@ export function UserProfile() {
           <Link href="/dashboard" className="flex items-center">
             <LayoutDashboard className="mr-2 h-4 w-4" />
             Dashboard
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href="/admin" className="flex items-center">
-            <Shield className="mr-2 h-4 w-4" />
-            Admin
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>

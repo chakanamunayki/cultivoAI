@@ -1,6 +1,6 @@
 # CultivoAI
 
-CultivoAI is a bilingual marketing site and MVP platform for an AI and automation consultancy. The repository currently includes the public landing page, lead capture flows, a Gemini-powered website assistant, voice conversation experiments, authenticated app pages, and an internal admin surface for reviewing leads and conversations.
+CultivoAI is a bilingual marketing site and MVP platform for an AI and automation consultancy. The repository currently includes the public landing page, lead capture flows, a Gemini-powered website assistant, voice conversation experiments, and authenticated app pages.
 
 ## Current Focus
 
@@ -22,9 +22,8 @@ This cleanup pass is focused on frontend and repo quality. Database and backend 
 ## Main Areas
 
 - `/` public landing page with bilingual content, modals, chat widget, and voice UI
-- `/admin` internal dashboard for leads, conversations, and exports
 - `/chat`, `/dashboard`, `/profile` authenticated app routes from the starter base
-- `/api/*` app APIs for chat, voice, leads, auth, diagnostics, and admin data
+- `/api/*` app APIs for chat, voice, leads, auth, and diagnostics (login needed)
 
 ## Repo Map
 
