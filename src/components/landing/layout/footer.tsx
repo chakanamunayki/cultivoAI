@@ -22,17 +22,6 @@ const socialIcons: Record<SocialLink["platform"], React.ReactNode> = {
 export function Footer({ onContactClick, onScrollTo }: FooterProps) {
   const { content } = useLocale();
 
-  const scrollTo = (href: string) => {
-    if (onScrollTo) {
-      onScrollTo(href);
-    } else {
-      const el = document.getElementById(href.replace("#", ""));
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-  };
-
   return (
     <footer className="bg-black text-white border-t border-white/10">
       {/* CTA Section */}
@@ -85,10 +74,12 @@ export function Footer({ onContactClick, onScrollTo }: FooterProps) {
                 {content.footer.quickLinks.map((link) => (
                   <li key={link.href}>
                     <a
-                      href={link.href}
+                      href={link.href.startsWith("#") ? `/${link.href}` : link.href}
                       onClick={(event) => {
+                        // On the home page scroll smoothly; anywhere else follow the link.
+                        if (!onScrollTo || !link.href.startsWith("#")) return;
                         event.preventDefault();
-                        scrollTo(link.href);
+                        onScrollTo(link.href);
                       }}
                       className="text-neutral-300 hover:text-primary hover:pl-2 transition-all font-bold uppercase text-sm"
                     >

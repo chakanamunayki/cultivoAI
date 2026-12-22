@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 import { BrandMark } from "@/components/landing/ui/brand-mark";
 import { isEnabledLocale } from "@/content/enabled-locales";
@@ -85,7 +86,10 @@ const VALID_SECTION_IDS = new Set([
 export function Nav({ onScrollTo, onOpenChat }: NavProps) {
   const { locale, setLocale, content, ui } = useLocale();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isOverHero, setIsOverHero] = useState(true);
+  const router = useRouter();
+  // Only the home page has a hero for the header to blend into.
+  const isHome = usePathname() === "/";
+  const [isOverHero, setIsOverHero] = useState(isHome);
 
   const ctaLabel = ui.nav.cta;
 
@@ -99,34 +103,18 @@ export function Nav({ onScrollTo, onOpenChat }: NavProps) {
     if (href.startsWith("#")) {
       return VALID_SECTION_IDS.has(href.slice(1));
     }
-    return false;
+    return href.startsWith("/");
   });
 
+  // See-through only at the very top of the home page. Once the hero's text and chat
+  // start passing underneath, the header turns solid so it stays readable.
   useEffect(() => {
-    const hero = document.getElementById("hero");
-    if (!hero) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const firstEntry = entries[0];
-        if (!firstEntry) {
-          return;
-        }
-        setIsOverHero(firstEntry.isIntersecting);
-      },
-      {
-        threshold: 0.1,
-      }
-    );
-
-    observer.observe(hero);
-
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
+    if (!isHome) return;
+    const update = () => setIsOverHero(window.scrollY < 24);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [isHome]);
 
   useEffect(() => {
     if (!isMobileMenuOpen) {
@@ -145,7 +133,11 @@ export function Nav({ onScrollTo, onOpenChat }: NavProps) {
   }, [isMobileMenuOpen]);
 
   const scrollTo = (id: string) => {
-    if (onScrollTo) {
+    if (id.startsWith("/")) {
+      router.push(id);
+    } else if (!isHome) {
+      router.push(id.replace("#", "") === "hero" ? "/" : `/#${id.replace("#", "")}`);
+    } else if (onScrollTo) {
       onScrollTo(id);
     } else {
       const el = document.getElementById(id.replace("#", ""));

@@ -31,6 +31,37 @@ export interface NavItem {
   href: string;
 }
 
+/**
+ * One invented field story. Every figure starts with its source (lab, satellite, sensor...),
+ * and the reply connects the field note to what other sources already know. The hero shows a different one each time its video loops.
+ */
+export interface HeroFieldStory {
+  /** Shown first, under the name of the planted rows. */
+  rowsFigure: string;
+  /** Shown second, under the name of the green field. */
+  fieldFigure: string;
+  /** Marks the field figure as taken at one place, with a dot near the north corner. */
+  fieldSpot?: boolean;
+  /** The one figure shown above the chat where the outline is hidden. */
+  phoneLine: string;
+  noteFrom: string;
+  note: string;
+  reply: string;
+  time: string;
+  /** Read by screen readers in place of the mock chat. */
+  ariaLabel: string;
+}
+
+export interface HeroFieldExample {
+  sampleLabel: string;
+  /** The two plots marked in the video, in the order they appear. */
+  plots: { rows: string; field: string };
+  chatName: string;
+  /** Who answers the field team: the project's own knowledge system. */
+  brainName: string;
+  stories: [HeroFieldStory, ...HeroFieldStory[]];
+}
+
 export interface HeroCopy {
   tagline: string;
   line1: string;
@@ -43,6 +74,8 @@ export interface HeroCopy {
   cta: string;
   secondaryCta: string;
   noDramaText: string;
+  /** Example field data drawn over the hero video. Omitted in the hidden Portuguese content. */
+  field?: HeroFieldExample;
 }
 
 export interface TeamMemberBio {
@@ -75,6 +108,14 @@ export interface AboutCopy {
   subtitle: string;
   /** Short paragraph between the header and the team photos. */
   intro: string;
+  /** Home page strip about Paul. Omitted in the hidden Portuguese content. */
+  founder?: {
+    title: string;
+    body: string;
+    facts: { name: string; text: string }[];
+    familyLink: string;
+    backLink: string;
+  };
   teamMembers: TeamMember[];
   footerNote: string;
   viewMoreLabel: string;

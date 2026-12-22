@@ -1,6 +1,8 @@
 import { cn } from "@/lib/utils";
 
 interface SectionHeaderProps {
+  /** Use h1 when this is the page's main title. */
+  as?: "h1" | "h2";
   title: string;
   subtitle?: string;
   headingId?: string;
@@ -10,6 +12,7 @@ interface SectionHeaderProps {
 }
 
 export function SectionHeader({
+  as: Heading = "h2",
   title,
   subtitle,
   headingId,
@@ -22,7 +25,7 @@ export function SectionHeader({
   return (
     <div className={cn("mb-12 md:mb-16", className)}>
       <div className="flex flex-col items-start gap-4 md:flex-row md:items-start md:justify-between md:gap-6">
-        <h2
+        <Heading
           id={headingId}
           className={cn(
             "inline-block rounded-[14px] border px-4 py-2 text-4xl leading-none font-black tracking-tight uppercase shadow-[0_14px_30px_rgba(15,23,42,0.2)] md:text-5xl lg:text-6xl",
@@ -32,7 +35,7 @@ export function SectionHeader({
           )}
         >
           {title}
-        </h2>
+        </Heading>
         {subtitle ? (
           <p
             className={cn(

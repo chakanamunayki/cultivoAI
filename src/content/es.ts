@@ -10,12 +10,12 @@ import type { SiteContent } from "./types";
 
 export const es: SiteContent = {
   nav: [
-    { label: "Quiénes somos", href: "#about" },
     { label: "Qué construimos", href: "#services" },
+    { label: "Proyectos", href: "#projects" },
     { label: "Con quién trabajamos", href: "#who-we-help" },
     { label: "Semillero", href: "#semillero" },
-    { label: "Proyectos", href: "#projects" },
     { label: "Cómo empezar", href: "#partnerships" },
+    { label: "Nuestra familia", href: "/family" },
   ],
 
   marquee: [
@@ -33,10 +33,9 @@ export const es: SiteContent = {
 
   hero: {
     tagline: "TECNOLOGÍA PARA BUENOS PROYECTOS",
-    line1:
-      "Tu socio tecnológico para proyectos que cuidan la tierra, las personas y las comunidades.",
+    line1: "Construyo la tecnología para proyectos que cuidan la tierra y a su gente.",
     subheadline:
-      "He cofundado y construido startups. Ahora ayudo a buenos proyectos de regeneración, vida autosuficiente, salud holística y naturaleza a construir su tecnología, encontrar las innovaciones adecuadas y prepararse para la inversión.",
+      "Notas de campo, laboratorio, satélite, sensores de suelo y drones, unidos en un cerebro del proyecto que sugiere el siguiente paso por WhatsApp.",
     audience: [],
     audienceLabel: "Para:",
     audienceChips: [
@@ -50,6 +49,49 @@ export const es: SiteContent = {
     cta: "Hablemos",
     secondaryCta: "Ver proyectos",
     noDramaText: "Alcance claro. Primera versión rápida. Iteración directa.",
+    field: {
+      sampleLabel: "Ejemplo",
+      plots: { rows: "Lote 2, 1,1 ha", field: "Lote 4, 2,3 ha" },
+      chatName: "Equipo de campo",
+      brainName: "Cerebro del proyecto",
+      stories: [
+        {
+          rowsFigure: "Conteo en campo: 186 de 200 plantas vivas",
+          fieldFigure: "Satélite: cobertura verde +12% desde marzo",
+          phoneLine: "Conteo, lote 2 (ejemplo): 186 de 200 vivas",
+          noteFrom: "Ana",
+          note: "Dos surcos junto al canal no pegaron",
+          reply: "El conteo da 14 perdidas de 200, casi todas junto al canal. ¿Las sumo a la resiembra del jueves?",
+          time: "10:42",
+          ariaLabel:
+            "Ejemplo: alguien del equipo de campo avisa por WhatsApp que dos surcos junto al canal no pegaron. El cerebro del proyecto responde que el conteo da 14 perdidas de 200, casi todas junto al canal, y ofrece sumarlas a la resiembra del jueves.",
+        },
+        {
+          rowsFigure: "Laboratorio: materia orgánica 3,1%, antes 2,4%",
+          fieldFigure: "Sensor de suelo: humedad 31%",
+          fieldSpot: true,
+          phoneLine: "Lab, lote 2 (ejemplo): materia orgánica 3,1%",
+          noteFrom: "Julián",
+          note: "Nos sobró compost del lote 2",
+          reply: "Allá la materia orgánica subió a 3,1%. ¿Usamos el resto en el lote\u00a04? El sensor marca suelo húmedo, 31%",
+          time: "08:15",
+          ariaLabel:
+            "Ejemplo: alguien del equipo de campo avisa por WhatsApp que sobró compost del lote 2. El cerebro del proyecto responde que allá la materia orgánica subió a 3,1% y propone usar el resto en el lote 4, donde el sensor marca suelo húmedo, 31%.",
+        },
+        {
+          rowsFigure: "Equipo de campo: cosecha 1.240 kg, +8%",
+          fieldFigure: "Dron: crecimiento débil, esquina norte",
+          fieldSpot: true,
+          phoneLine: "Equipo, lote 2 (ejemplo): cosecha 1.240 kg",
+          noteFrom: "Ana",
+          note: "Hojas amarillas en la esquina norte, va la foto",
+          reply: "El dron también ve crecimiento débil ahí. ¿Le aviso al agrónomo?",
+          time: "15:20",
+          ariaLabel:
+            "Ejemplo: alguien del equipo de campo envía por WhatsApp una foto de hojas amarillas en la esquina norte. El cerebro del proyecto responde que el dron también ve crecimiento débil ahí y ofrece avisar al agrónomo.",
+        },
+      ],
+    },
   },
 
   about: esAbout,

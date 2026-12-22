@@ -1,7 +1,10 @@
 "use client";
 
-import { useMemo } from "react";
-import { ArrowDownRight, MessageCircle, Telescope } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowDownRight, MessageCircle } from "lucide-react";
+import { HeroFieldChat } from "@/components/landing/ui/hero-field-chat";
+import { HeroFieldOverlay } from "@/components/landing/ui/hero-field-overlay";
+import { hasLooped } from "@/components/landing/ui/hero-field-track";
 import { useLocale } from "@/hooks/use-locale";
 
 interface HeroSectionProps {
@@ -12,96 +15,126 @@ interface HeroSectionProps {
 
 const HERO_VIDEO_URL = "/landing/hero-bg-v3-10s.mp4";
 const HERO_VIDEO_POSTER_URL = "/landing/hero-bg-v3-10s.jpg";
+/** Still shown to visitors who ask for less motion: the planted rows and their figure show here. */
+const REDUCED_MOTION_SECOND = 2.5;
 
 export function HeroSection({ onPrimaryCta, onSecondaryCta, onTertiaryCta }: HeroSectionProps) {
   const { content } = useLocale();
+  const { hero } = content;
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const ctaRef = useRef<HTMLDivElement>(null);
+  const [loops, setLoops] = useState(0);
+  const story = hero.field?.stories[loops % hero.field.stories.length];
 
-  const audienceChips = useMemo(() => {
-    return Array.from(new Set(content.hero.audienceChips.map((item) => item.trim()).filter(Boolean))).slice(0, 6);
-  }, [content.hero.audienceChips]);
+  // Each pass of the video tells the next field story. Paused video stays on the first.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    let previous = video.currentTime;
+    const onTimeUpdate = () => {
+      if (hasLooped(previous, video.currentTime)) setLoops((count) => count + 1);
+      previous = video.currentTime;
+    };
+    video.addEventListener("timeupdate", onTimeUpdate);
+    return () => video.removeEventListener("timeupdate", onTimeUpdate);
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    video.pause();
+    video.currentTime = REDUCED_MOTION_SECOND;
+  }, []);
+
+  // The floating WhatsApp + chat buttons would sit on top of the hero on small screens, so
+  // they stay hidden (see ChatLauncher) while the hero's own buttons are in view.
+  useEffect(() => {
+    const cta = ctaRef.current;
+    if (!cta) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) document.body.dataset.heroCta = "true";
+      else delete document.body.dataset.heroCta;
+    });
+    observer.observe(cta);
+    return () => {
+      observer.disconnect();
+      delete document.body.dataset.heroCta;
+    };
+  }, []);
 
   return (
     <section
       id="hero"
       data-custom-cursor-region
-      className="relative z-10 isolate min-h-[620px] overflow-visible rounded-br-[15vw] bg-white text-[#efefef] md:min-h-[760px]"
+      className="relative z-10 isolate min-h-[620px] bg-[#212121] text-white md:min-h-[max(760px,min(100svh,940px))]"
     >
-      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-br-[15vw] bg-[#212121]">
-        <div className="absolute inset-0 overflow-hidden rounded-br-[15vw]">
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster={HERO_VIDEO_POSTER_URL}
-            className="h-full w-full object-cover object-center [object-position:50%_28%] md:[object-position:50%_20%]"
-          >
-            <source src={HERO_VIDEO_URL} type="video/mp4" />
-          </video>
-        </div>
+      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-br-[15vw]">
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster={HERO_VIDEO_POSTER_URL}
+          className="h-full w-full object-cover object-top"
+        >
+          <source src={HERO_VIDEO_URL} type="video/mp4" />
+        </video>
 
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(33,33,33,0.18)_12%,rgba(33,33,33,0.85)_72%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(20,28,22,0.45),rgba(20,28,22,0.8))] lg:bg-[linear-gradient(to_right,rgba(20,28,22,0.86)_0%,rgba(20,28,22,0.7)_42%,rgba(20,28,22,0.08)_72%)]" />
+        {hero.field && story && (
+          <HeroFieldOverlay videoRef={videoRef} field={hero.field} story={story} />
+        )}
       </div>
 
-      <div className="relative z-10 mx-auto flex min-h-[620px] w-full max-w-[1600px] items-end px-6 pt-32 pb-24 md:min-h-[760px] md:px-10 md:pb-28 lg:px-16">
-        <div className="max-w-[1120px]">
-          <p className="mb-4 inline-flex rounded-full border border-white/20 bg-black/25 px-3 py-1 text-xs font-semibold tracking-[0.12em] uppercase md:mb-6 md:text-sm">
-            {content.hero.tagline}
-          </p>
-
-          <h1 className="text-[clamp(2.35rem,6.6vw,5.75rem)] leading-[0.88] font-black tracking-[-0.04em] text-white mix-blend-difference">
-            {content.hero.line1}
+      <div className="relative z-10 mx-auto flex min-h-[620px] w-full max-w-[1600px] flex-col justify-end gap-10 px-6 pt-28 pb-14 md:min-h-[max(760px,min(100svh,940px))] md:px-10 md:pb-24 lg:flex-row lg:items-end lg:justify-between lg:px-16">
+        <div className="max-w-[760px] lg:w-[56%]">
+          <h1 className="text-[clamp(2.4rem,4.9vw,4.75rem)] leading-[0.98] font-bold tracking-[-0.035em] text-balance">
+            {hero.line1}
           </h1>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/[0.86] md:mt-7 md:text-xl">
-            {content.hero.subheadline}
+          <p className="mt-5 max-w-[34rem] text-base leading-relaxed text-white/90 md:mt-6 md:text-lg">
+            {hero.subheadline}
           </p>
 
-          <div className="mt-7 flex flex-wrap gap-2.5 md:mt-8">
-            {audienceChips.map((chip) => (
-              <span
-                key={chip}
-                className="inline-flex items-center rounded-full border border-white/30 bg-black/30 px-3.5 py-1.5 text-xs font-semibold text-white/90 md:text-sm"
-              >
-                {chip}
-              </span>
-            ))}
-          </div>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3 md:mt-10">
+          <div ref={ctaRef} className="mt-7 flex flex-wrap items-center gap-3 md:mt-9">
             <button
               type="button"
               onClick={onPrimaryCta}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#00BCD4] px-5 py-3 text-sm font-bold tracking-[0.07em] text-[#111111] uppercase transition-colors hover:bg-[#00BCD4] md:text-base"
+              className="inline-flex items-center gap-2 rounded-[12px] bg-[#00BCD4] px-5 py-3 text-base font-bold text-[#111111] transition-colors hover:bg-[#26cbe0]"
             >
-              <MessageCircle size={18} />
-              {content.hero.cta}
+              <MessageCircle size={18} aria-hidden="true" />
+              {hero.cta}
             </button>
 
             <button
               type="button"
               onClick={onSecondaryCta}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/35 bg-black/25 px-5 py-3 text-sm font-bold tracking-[0.07em] text-white uppercase transition-colors hover:bg-black/40 md:text-base"
+              className="inline-flex items-center rounded-[12px] border border-white/40 bg-black/25 px-5 py-3 text-base font-bold text-white transition-colors hover:bg-black/45"
             >
-              <Telescope size={18} />
-              {content.hero.secondaryCta}
+              {hero.secondaryCta}
             </button>
 
             <button
               type="button"
               onClick={onTertiaryCta}
-              className="inline-flex items-center gap-2 rounded-full border border-transparent px-2 py-2 text-sm font-semibold text-white/90 underline decoration-white/60 underline-offset-4 transition-colors hover:text-white md:text-base"
+              className="hidden items-center gap-2 px-2 py-2 text-base font-semibold text-white underline decoration-white/60 underline-offset-4 hover:decoration-white md:inline-flex"
             >
-              {content.hero.tertiaryCta}
-              <ArrowDownRight size={17} />
+              {hero.tertiaryCta}
+              <ArrowDownRight size={17} aria-hidden="true" />
             </button>
           </div>
         </div>
-      </div>
 
-      <div className="pointer-events-none absolute top-full left-0 z-20 h-[clamp(5rem,7vw,8rem)] w-[clamp(5rem,7vw,8rem)] bg-[#212121]" />
-      <div className="pointer-events-none absolute top-full left-0 z-30 h-[clamp(5rem,7vw,8rem)] w-[clamp(5rem,7vw,8rem)] rounded-tl-[clamp(5rem,7vw,8rem)] bg-white" />
+        {hero.field && story && (
+          <HeroFieldChat
+            field={hero.field}
+            story={story}
+            className="w-full max-w-[340px] shrink-0 lg:w-[320px]"
+          />
+        )}
+      </div>
     </section>
   );
 }
