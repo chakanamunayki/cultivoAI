@@ -13,8 +13,8 @@ interface HeroFieldChatProps {
 export function HeroFieldChat({ field, story, className }: HeroFieldChatProps) {
   return (
     <div className={className}>
-      {/* The outline over the video carries the figures from xl up. */}
-      <p className="mb-2.5 text-[14px] leading-snug min-[390px]:text-[15px] font-semibold text-white xl:hidden">
+      {/* Below lg the strip carries the figures, and from xl up the outline over the video does. */}
+      <p className="mb-2.5 hidden text-[15px] leading-snug font-semibold text-white lg:block xl:hidden">
         {story.phoneLine}
       </p>
       <div

@@ -26,6 +26,19 @@ export const FIELD_SHOWN: ShownBetween = { from: 4.6, until: 9.9 };
 /** The dot waits until it has risen clear of the chat card, on every screen size. */
 export const SPOT_SHOWN: ShownBetween = { from: 5.6, until: Infinity };
 
+/**
+ * The small-screen strip has no card or menu over it, so each plot gets more time there.
+ * The rows are already outlined on the first frame, which also covers phones that block autoplay.
+ */
+export const STRIP_ROWS_SHOWN: ShownBetween = { from: -FADE_SECONDS, until: 4.2 };
+export const STRIP_FIELD_SHOWN: ShownBetween = { from: 4.6, until: 9.9 };
+export const STRIP_SPOT_SHOWN: ShownBetween = { from: 4.8, until: Infinity };
+/** While neither plot is outlined, the strip glides from the rows down to the field. */
+const STRIP_GLIDE = { from: 3.9, until: 4.9 };
+/** How much of the video the strip shows across, and the room it leaves above a plot. */
+const STRIP_WIDTH = 440;
+const STRIP_HEADROOM = 36;
+
 /** How solid something drawn on the video is at a moment, from 0 to 1. */
 export function opacityAt(
   seconds: number,
@@ -103,6 +116,41 @@ function pointsAt(track: readonly (readonly number[])[], seconds: number): numbe
 /** Where a reading was taken: halfway from the field's north corner to its tracked middle point. */
 export function spotAt(points: readonly number[]): [number, number] {
   return [(points[0]! + points[10]!) / 2, (points[1]! + points[11]!) / 2];
+}
+
+export interface VideoWindow {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/** The part of the video the small-screen strip shows, following whichever plot is outlined. */
+export function stripViewAt(seconds: number, aspect: number): VideoWindow {
+  const width = STRIP_WIDTH;
+  const height = width / aspect;
+  const rows = windowOver(rowsAt(seconds), width, height);
+  const field = windowOver(fieldAt(seconds).slice(0, 10), width, height);
+  const linear = (seconds - STRIP_GLIDE.from) / (STRIP_GLIDE.until - STRIP_GLIDE.from);
+  const progress = Math.min(Math.max(linear, 0), 1);
+  const eased = progress * progress * (3 - 2 * progress);
+  return {
+    x: rows.x + (field.x - rows.x) * eased,
+    y: rows.y + (field.y - rows.y) * eased,
+    width,
+    height,
+  };
+}
+
+/** Centres a plot across the window, with its top edge near the top, without leaving the video. */
+function windowOver(corners: readonly number[], width: number, height: number) {
+  const xs = corners.filter((_, index) => index % 2 === 0);
+  const ys = corners.filter((_, index) => index % 2 === 1);
+  const middle = (Math.min(...xs) + Math.max(...xs)) / 2;
+  return {
+    x: Math.min(Math.max(middle - width / 2, 0), 1280 - width),
+    y: Math.min(Math.max(Math.min(...ys) - STRIP_HEADROOM, 0), 720 - height),
+  };
 }
 
 /** Looping video never fires "ended", so a loop shows up as the clock jumping back. */

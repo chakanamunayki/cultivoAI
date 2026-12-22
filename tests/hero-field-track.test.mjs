@@ -8,11 +8,14 @@ import {
   ROWS_SHOWN,
   ROWS_TRACK,
   SPOT_SHOWN,
+  STRIP_FIELD_SHOWN,
+  STRIP_ROWS_SHOWN,
   fieldAt,
   hasLooped,
   opacityAt,
   rowsAt,
   spotAt,
+  stripViewAt,
   visibleRightEdge,
 } from "../src/components/landing/ui/hero-field-track.ts";
 
@@ -83,4 +86,31 @@ test("the dot sits between the far corner and the middle of the field", () => {
 test("a tall hero crops the sides of the video, a wide one does not", () => {
   assert.equal(visibleRightEdge(1920, 940), 1280);
   assert.equal(visibleRightEdge(720, 720), 1000);
+});
+
+test("the phone strip stays inside the video and shows one plot at a time", () => {
+  for (const aspect of [297 / 200, 340 / 200]) {
+    for (let time = 0; time <= 10; time += 0.05) {
+      const view = stripViewAt(time, aspect);
+      assert.ok(view.x >= 0 && view.x + view.width <= 1280, `${time}`);
+      assert.ok(view.y >= 0 && view.y + view.height <= 720, `${time}`);
+      const shown = [STRIP_ROWS_SHOWN, STRIP_FIELD_SHOWN].filter((s) => opacityAt(time, s) > 0);
+      assert.ok(shown.length <= 1, `${time}`);
+    }
+  }
+});
+
+test("the phone strip keeps the outlined plot's top corners in view", () => {
+  for (let time = 0; time <= 9.9; time += 0.05) {
+    const rows = opacityAt(time, STRIP_ROWS_SHOWN) > 0.5;
+    if (!rows && opacityAt(time, STRIP_FIELD_SHOWN) <= 0.5) continue;
+    const [x, y] = rows ? rowsAt(time) : fieldAt(time);
+    const view = stripViewAt(time, 297 / 200);
+    assert.ok(x > view.x && x < view.x + view.width, `${time}`);
+    assert.ok(y > view.y && y < view.y + view.height / 2, `${time}`);
+  }
+});
+
+test("the planted rows are outlined from the very first frame of the phone strip", () => {
+  assert.equal(opacityAt(0, STRIP_ROWS_SHOWN), 1);
 });
