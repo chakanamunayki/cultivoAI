@@ -21,6 +21,8 @@ interface AIChatQuickQuestionsProps {
   contextType?: ChatContextType;
   onQuestionClick: (question: QuickQuestion) => void;
   isLoading?: boolean;
+  /** Once a conversation is going, keep only the ways to reach Paul. */
+  contactOnly?: boolean;
 }
 
 const ENTRY_CONTEXT_TO_SET: Record<ChatContextType, QuickQuestionSet> = {
@@ -537,19 +539,22 @@ export function AIChatQuickQuestions({
   contextType = "general",
   onQuestionClick,
   isLoading = false,
+  contactOnly = false,
 }: AIChatQuickQuestionsProps) {
   const contextSet = ENTRY_CONTEXT_TO_SET[contextType] ?? "general";
-  const questions = QUICK_QUESTIONS[locale][contextSet];
+  const questions = QUICK_QUESTIONS[locale][contextSet].filter(
+    (question) => !contactOnly || question.action !== "send"
+  );
 
   return (
-    <div className="border-black/20 bg-white px-3 py-3 border-t-2">
+    <div className="border-t border-black/10 bg-white px-3 py-3">
       <div className="flex flex-wrap justify-center gap-2">
         {questions.map((question) => (
           <button
             key={question.id}
             onClick={() => onQuestionClick(question)}
             disabled={isLoading}
-            className="bg-muted hover:bg-primary hover:text-primary-foreground border-2 border-black px-3 py-1.5 text-center text-xs font-bold transition-all hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-muted disabled:hover:text-current disabled:hover:shadow-none"
+            className="rounded-full border border-black/15 bg-white px-3 py-1.5 text-center text-xs font-semibold text-[#18181b] transition-colors hover:border-[#00BCD4] hover:bg-[#00BCD4]/15 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {question.text}
           </button>

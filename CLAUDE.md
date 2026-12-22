@@ -38,13 +38,12 @@ pnpm update next@latest
 
 ## Project Overview
 
-CultivoAI is a bilingual (Spanish/English) AI and automation consultancy website for a father-son duo (Paul & Rocky) based in Colombia. The site began as a Neo-Brutalist design and has since moved to a **soft dark-card look** (rounded corners, soft shadows) in cyan, near-black and white, with an integrated Gemini AI chat assistant.
+CultivoAI is a bilingual (Spanish/English) AI and automation consultancy website for a father-son duo (Paul & Rocky) based in Colombia. The site began as a Neo-Brutalist design and has since moved to a **soft dark-card look** (rounded corners, soft shadows) in cyan, near-black and white, with an integrated AI chat assistant.
 
 ### Tech Stack
 
 - **Framework**: Next.js 16 with App Router, React 19, TypeScript
-- **AI Integration (Chat Widget)**: Google Gemini AI (`@google/genai`) with function calling
-- **AI Integration (Backend)**: Vercel AI SDK 5 + OpenRouter (for other AI features)
+- **AI Integration (Chat Widget)**: Vercel AI SDK 5 + OpenRouter, with tool calls
 - **Authentication**: BetterAuth with Google OAuth
 - **Database**: PostgreSQL with Drizzle ORM
 - **UI**: Custom landing components (NO shadcn theming - preserve the existing design)
@@ -63,7 +62,7 @@ CultivoAI is a bilingual (Spanish/English) AI and automation consultancy website
 uses rounded corners, soft blurred shadows and no hard black borders or zero-blur offset
 shadows. The palette (cyan, near-black, white) and Space Grotesk stay. Take the look from
 `src/components/landing/ui/landing-card-styles.ts` and the live sections. Hard offset shadows
-survive only in older pieces (chat widget, voice mode, `demos/`); leave those as they are and
+survive only in older pieces (voice mode, `demos/`); leave those as they are and
 do not copy them into new work.
 
 Historical note: older docs referenced `docs/template/App.tsx` as the visual source of truth, but that file is **not present** in this repo anymore.
@@ -74,7 +73,7 @@ The **current landing implementation** in `src/app/page.tsx` and `src/components
 2. **Preserve ALL effects** - hover states, transitions, scroll animations, marquee
 3. **One theme only** - No theme switcher, no Rocket/Playful theme
 4. **NO dark mode toggle** - Single theme, no light/dark switching
-5. **Preserve the AI chat widget** - Gemini integration with function calling
+5. **Preserve the AI chat widget** - OpenRouter integration with tool calls
 6. **Split into components** but keep visual parity with what is already there
 
 ### Design Characteristics (as built, checked 2026-11-11)
@@ -91,7 +90,7 @@ components for the truth; this summary is a guide only.
 - Rounded corners everywhere: rounded-full, rounded-2xl, rounded-[16px], rounded-[20px]
 - High contrast, bold typography, uppercase labels and title bands
 - Hover effects: small translate + shadow change
-- Legacy only (chat widget, voice mode, demos/): border-2 / border-4 border-black and
+- Legacy only (voice mode, demos/): border-2 / border-4 border-black and
   hard offset shadows like shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]
 ```
 
@@ -220,14 +219,22 @@ All text content must have Spanish and English versions:
 
 ---
 
-## AI Chat Widget (Gemini)
+## AI Chat Widget (OpenRouter)
 
 ### Implementation Details
 
-- Package: `@google/genai`
-- Model: `gemini-2.5-flash`
+- Route: `src/app/api/chat/openrouter/route.ts`, using the Vercel AI SDK and OpenRouter
+- Model: `google/gemini-2.5-flash-lite`, falling back to `qwen/qwen3.8-flash`. `OPENROUTER_MODEL` overrides it
+- The old Gemini route (`/api/chat/gemini`) has been removed
 - Styling: see `src/components/landing/ai-chat-widget.tsx`
-- Position: Fixed bottom-right (`fixed bottom-6 right-6 z-[60]`)
+- Position: fixed bottom-right, 420px wide on desktop, a bottom sheet on phones
+
+### Contact must not depend on the AI
+
+- "Let's talk" (nav, hero, footer, floating button) opens `ui/talk-modal.tsx`: WhatsApp, then the
+  form, then the assistant. Buttons about one service, project or sector open the chat directly.
+- When a message fails, `src/lib/chat/chat-failure.ts` decides what the visitor sees: the WhatsApp
+  button and the contact form, never only an error.
 
 ### Function Calling
 
@@ -247,15 +254,13 @@ show_service_details(service_title: string)
 
 ### Chat Widget Styling
 
-The widget still carries the earlier brutalist styling: black borders and hard black offset
-shadows, with cyan accents. The yellow (`#FFC805`) and purple (`#A855F7`) values that used to
-be listed here are no longer in the code. Read `ai-chat-widget.tsx` for the exact classes, and
-do not restyle it unless Paul asks.
+The widget uses the soft look (restyled December 2026): `#212121` header, rounded corners, soft
+shadows, near-black text on cyan. Never put white text on cyan, it is too hard to read.
 
 ### Environment Variable
 
 ```env
-GEMINI_API_KEY=your-gemini-api-key
+OPENROUTER_API_KEY=sk-or-v1-your-key
 ```
 
 ---
@@ -269,7 +274,7 @@ src/
 │   │   ├── auth/[...all]/        # Better Auth
 │   │   ├── chat/                 # Chat API routes
 │   │   │   ├── route.ts          # Backend AI (OpenRouter)
-│   │   │   ├── gemini/route.ts   # Gemini chat endpoint
+│   │   │   ├── openrouter/route.ts # Landing chat widget endpoint
 │   │   │   └── conversations/    # Conversation logging
 │   │   ├── leads/route.ts        # Lead capture API
 │   │   └── admin/                # Admin API routes
@@ -293,7 +298,7 @@ src/
 │   │   ├── sections/             # Page sections
 │   │   ├── demos/                # AI demo visualizations
 │   │   ├── ui/                   # Modals, Reveal, etc.
-│   │   └── ai-chat-widget.tsx    # Gemini chat (Client Component)
+│   │   └── ai-chat-widget.tsx    # Chat widget (Client Component)
 │   ├── auth/                     # Auth components (SignIn, UserProfile)
 │   ├── providers/                # Context providers
 │   └── ui/                       # shadcn/ui components
@@ -313,7 +318,7 @@ src/
     ├── db.ts                     # Drizzle database
     ├── schema.ts                 # Database schema
     └── chat/                     # Chat utilities
-        └── system-prompt.ts      # Gemini system prompt & qualification
+        └── system-prompt.ts      # Chat system prompt & qualification
 ```
 
 ---
@@ -331,7 +336,7 @@ BETTER_AUTH_SECRET=32-char-random-string
 GOOGLE_CLIENT_ID=your-google-client-id
 GOOGLE_CLIENT_SECRET=your-google-client-secret
 
-# Gemini AI (Chat Widget)
+# Gemini AI (voice mode only, switched off)
 GEMINI_API_KEY=your-gemini-api-key
 
 # OpenRouter (Backend AI)
@@ -386,9 +391,8 @@ pnpm db:studio    # Open Drizzle Studio
    - All user-facing text must support Spanish and English
    - Use content files in `src/content/`
 
-6. **Gemini for chat widget, OpenRouter for backend**
-   - Chat widget: `@google/genai` with function calling
-   - Other AI features: `@openrouter/ai-sdk-provider`
+6. **OpenRouter for the chat widget and other AI features**
+   - `@openrouter/ai-sdk-provider` with the Vercel AI SDK, tools declared in the chat route
 
 ### Current Landing Reference
 

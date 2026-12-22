@@ -20,9 +20,18 @@ export const esUi: UiLabels = {
     thinking: "Pensando...",
   },
   directContact: "Contacto directo",
+  talk: {
+    title: "Hablemos",
+    subtitle: "Elige lo que te quede mejor. WhatsApp y el formulario me llegan a mí, Paul.",
+    whatsappTitle: "Escríbeme por WhatsApp",
+    whatsappDetail: "La forma más directa de hablar conmigo.",
+    formTitle: "Déjame tus datos",
+    formDetail: "Cuéntame qué tienes en mente y te respondo.",
+    assistantTitle: "Pregúntale al asistente",
+    assistantDetail: "Una IA que responde preguntas sobre mi trabajo. Puede equivocarse.",
+  },
   closeModalAria: "Cerrar",
   openWhatsAppAria: "Abrir WhatsApp",
-  openChatAria: "Abrir el chat",
   closeChatAria: "Cerrar el chat",
   detail: {
     whatItMeans: "Qué significa",
@@ -58,6 +67,6 @@ export const esUi: UiLabels = {
     errorName: "Por favor ingresa tu nombre.",
     errorEmail: "Por favor ingresa un email válido.",
     errorProjectType: "Por favor selecciona un tipo de proyecto.",
-    errorGeneric: "Hubo un error enviando el formulario. Intenta de nuevo.",
+    errorGeneric: "Hubo un error enviando el formulario. Intenta de nuevo o escríbeme por WhatsApp.",
   },
 };

@@ -14,6 +14,7 @@ import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 import { generateText, stepCountIs, tool, type ModelMessage } from "ai";
 import { z } from "zod";
 import type { ChatContextType, Locale } from "@/content/types";
+import { UNAVAILABLE_TEXT } from "@/lib/chat/chat-failure";
 import { withContactTools } from "@/lib/chat/contact-intent";
 import { pickReplyLocale } from "@/lib/chat/detect-message-locale";
 import {
@@ -166,11 +167,8 @@ export async function POST(request: Request) {
     if (!apiKey) {
       console.error("OPENROUTER_API_KEY is not configured");
       return NextResponse.json(
-        {
-          error: "AI service not configured",
-          text: "Lo siento, el servicio de IA no está configurado.",
-        },
-        { status: 500 }
+        { error: "AI service not configured" },
+        { status: 503 }
       );
     }
 
@@ -330,21 +328,24 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ text, functionCalls });
   } catch (error) {
-    const status = getErrorStatus(error);
+    const upstreamStatus = getErrorStatus(error);
+    // A rejected key or an empty balance is our problem, not the visitor's.
+    const isAccountProblem = [401, 402, 403].includes(upstreamStatus);
+    if (isAccountProblem) {
+      console.error(
+        `OpenRouter refused the request (${upstreamStatus}). Check OPENROUTER_API_KEY and the balance.`
+      );
+    }
+    const status = isAccountProblem ? 503 : upstreamStatus;
     const isQuota = status === 429;
     const quotaText = {
       es: "El servicio de IA está muy ocupado ahora mismo. Intenta de nuevo en unos segundos o usa WhatsApp.",
       en: "The AI service is busy right now. Please try again in a few seconds or use WhatsApp.",
       pt: "O serviço de IA está muito ocupado agora. Tente de novo em alguns segundos ou use o WhatsApp.",
     }[requestLocale];
-    const genericText = {
-      es: "Lo siento, hubo un error procesando tu mensaje. Por favor intenta de nuevo.",
-      en: "Sorry, there was an error processing your message. Please try again.",
-      pt: "Desculpe, houve um erro ao processar a sua mensagem. Por favor, tente de novo.",
-    }[requestLocale];
-    const userText = isQuota ? quotaText : genericText;
+    const userText = isQuota ? quotaText : UNAVAILABLE_TEXT[requestLocale];
 
-    console.error("OpenRouter API error:", { status, error });
+    console.error("OpenRouter API error:", { status: upstreamStatus, error });
 
     return NextResponse.json(
       { error: "Failed to process message", text: userText },

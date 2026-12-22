@@ -13,6 +13,7 @@ import {
 import type { ChatContext, ChatContextType } from "@/content/types";
 import { useAudioPlayer } from "@/hooks/use-audio-player";
 import { useLocale } from "@/hooks/use-locale";
+import { describeChatFailure, type ChatFailure } from "@/lib/chat/chat-failure";
 import { chatGreeting } from "@/lib/chat/chat-greeting";
 import {
   buildWhatsAppMessage,
@@ -42,6 +43,7 @@ interface Message {
   text: string;
   showContactForm?: boolean; // Show inline contact form after this message
   showWhatsAppCta?: boolean; // Show inline "Continue on WhatsApp" button after this message
+  isFailure?: boolean; // The assistant didn't answer; never sent back to the model as a turn
 }
 
 interface FunctionCall {
@@ -70,6 +72,9 @@ interface ToolCallEffects {
   whatsAppCta?: boolean;
 }
 
+// Long enough for a slow model, short enough that nobody waits on a dead one.
+const REPLY_TIMEOUT_MS = 25_000;
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 interface VoiceUserInfo {
@@ -86,6 +91,8 @@ interface AIChatWidgetProps {
   onOpenServiceModal: (serviceTitle: string) => void;
   context?: ChatContext | null;
   onOpenForm?: () => void;
+  /** Opens the "Let's talk" panel from the closed chat. */
+  onLetsTalk: () => void;
 }
 
 // ============================================
@@ -106,6 +113,7 @@ export function AIChatWidget({
   onOpenServiceModal,
   context,
   onOpenForm,
+  onLetsTalk,
 }: AIChatWidgetProps) {
   const { content, locale, ui } = useLocale();
   // Pick a string for the active locale. Portuguese falls back to English only if
@@ -551,6 +559,29 @@ export function AIChatWidget({
     ]
   );
 
+  // The assistant didn't answer: give the visitor WhatsApp and the form instead.
+  const showFailure = useCallback(
+    (failure: ChatFailure, userMessage: string) => {
+      const { text, offerContact } = failure;
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "model",
+          text,
+          isFailure: true,
+          ...(offerContact ? { showWhatsAppCta: true, showContactForm: true } : {}),
+        },
+      ]);
+      if (offerContact) {
+        // Carry their question into WhatsApp so they don't have to type it twice.
+        setWhatsAppContext(userMessage.slice(0, 300));
+        setShowContactForm(true);
+      }
+      logMessage("model", text);
+    },
+    [logMessage]
+  );
+
   // Core function to send message to API (reusable for voice and text)
   const sendMessageToAPI = useCallback(async (userMessage: string) => {
     setIsLoading(true);
@@ -565,27 +596,25 @@ export function AIChatWidget({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message: userMessage,
-          history: messages.map(({ role, text }) => ({ role, text })),
+          history: messages.filter((m) => !m.isFailure).map(({ role, text }) => ({ role, text })),
           locale,
           entryContext: context?.type as ChatContextType | undefined,
           sessionId,
           timezone,
           pageUrl: typeof window !== "undefined" ? window.location.href : undefined,
         }),
+        signal: AbortSignal.timeout(REPLY_TIMEOUT_MS),
       });
 
       const data: ChatResponse = await response.json();
 
       if (!response.ok) {
-        const apiError =
-          data.text ||
-          data.error ||
-          (locale === "es"
-            ? "Lo siento, hubo un error. Por favor intenta de nuevo."
-            : locale === "pt"
-            ? "Desculpe, houve um erro. Por favor, tente de novo."
-            : "Sorry, there was an error. Please try again.");
-        throw new Error(apiError);
+        console.error("Chat error:", response.status, data.error);
+        showFailure(
+          describeChatFailure({ status: response.status, serverText: data.text, locale }),
+          userMessage
+        );
+        return;
       }
 
       // Run tool calls, collecting what they want shown in the chat
@@ -618,26 +647,13 @@ export function AIChatWidget({
         latencyMs,
       });
     } catch (error) {
+      // No answer at all: offline, timed out, or something that wasn't JSON.
       console.error("Chat error:", error);
-      const fallbackMessage =
-        locale === "es"
-          ? "Lo siento, hubo un error. Por favor intenta de nuevo."
-          : locale === "pt"
-          ? "Desculpe, houve um erro. Por favor, tente de novo."
-          : "Sorry, there was an error. Please try again.";
-      const hasTechnicalError =
-        error instanceof Error &&
-        /(Unexpected token|JSON|NetworkError|Failed to fetch|Load failed)/i.test(error.message);
-      const errorMessage =
-        error instanceof Error && error.message && !hasTechnicalError
-          ? error.message
-          : fallbackMessage;
-      setMessages((prev) => [...prev, { role: "model", text: errorMessage }]);
-      logMessage("model", errorMessage);
+      showFailure(describeChatFailure({ status: null, locale }), userMessage);
     } finally {
       setIsLoading(false);
     }
-  }, [messages, locale, context, sessionId, executeFunctionCall, triggerContactForm, logMessage]);
+  }, [messages, locale, context, sessionId, executeFunctionCall, triggerContactForm, logMessage, showFailure]);
 
   const handleSend = useCallback(async () => {
     if (!input.trim() || isLoading) return;
@@ -712,13 +728,14 @@ export function AIChatWidget({
 
   // Collapsed state - show toggle button
   if (!isOpen) {
+    // Someone who minimised a conversation goes back to it, not to the panel.
+    const hasConversation = messages.some((m) => m.role === "user");
     return (
       <ChatLauncher
-        onChat={() => onToggle(true)}
+        onChat={hasConversation ? () => onToggle(true) : onLetsTalk}
         whatsapp={{ onClick: () => openWhatsApp() }}
         chatLabel={content.footer.ctaButton}
         whatsappAriaLabel={ui.openWhatsAppAria}
-        chatAriaLabel={ui.openChatAria}
       />
     );
   }
@@ -727,12 +744,18 @@ export function AIChatWidget({
   return (
     <>
     <div className="fixed bottom-0 left-0 right-0 md:bottom-6 md:right-6 md:left-auto z-[60] flex flex-col items-end font-grotesk">
-      <div className="bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] w-full md:w-[600px] lg:w-[700px] xl:w-[800px] flex flex-col transition-all duration-300 origin-bottom-right h-[85vh] md:h-[600px] md:max-h-[80vh] md:mb-4">
+      <div
+        role="dialog"
+        aria-label={content.chat.title}
+        className="flex h-[85dvh] w-full flex-col overflow-hidden rounded-t-[24px] border border-black/10 bg-white shadow-[0_24px_70px_rgba(15,23,42,0.35)] md:h-[640px] md:max-h-[calc(100dvh-7rem)] md:w-[420px] md:rounded-[24px]"
+      >
         {/* Header */}
-        <div className="bg-white border-b-4 border-black p-4 flex justify-between items-center">
+        <div className="flex items-center justify-between gap-3 bg-[#212121] px-4 py-3.5 text-white">
           <div className="flex items-center gap-2">
-            <Bot size={24} className="text-black" />
-            <span className="font-bold text-black uppercase">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#00BCD4] text-[#18181b]">
+              <Bot size={20} aria-hidden="true" />
+            </span>
+            <span className="text-sm leading-tight font-bold">
               {content.chat.title}
             </span>
           </div>
@@ -752,7 +775,7 @@ export function AIChatWidget({
             {/* WhatsApp button */}
             <button
               onClick={() => openWhatsApp()}
-              className="text-[#25D366] hover:scale-110 transition-transform"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-[#25D366] transition-colors hover:bg-white/10"
               aria-label="WhatsApp"
               title={ui.chatWidget.whatsappTitle}
             >
@@ -761,7 +784,7 @@ export function AIChatWidget({
             {onOpenForm && (
               <button
                 onClick={onOpenForm}
-                className="px-2 py-1.5 bg-white text-black border-2 border-black hover:bg-muted transition-all font-bold text-[11px] uppercase inline-flex items-center gap-1"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/25 px-3 text-xs font-bold whitespace-nowrap text-white transition-colors hover:bg-white/10"
                 aria-label={fifteenMinTitle}
                 title={fifteenMinTitle}
               >
@@ -771,7 +794,7 @@ export function AIChatWidget({
             )}
             <button
               onClick={() => onToggle(false)}
-              className="text-black hover:scale-110 transition-transform"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10"
               aria-label={ui.closeChatAria}
             >
               <Minimize2 size={20} />
@@ -780,7 +803,7 @@ export function AIChatWidget({
         </div>
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-muted">
+        <div role="log" className="flex-1 space-y-4 overflow-y-auto bg-[#f4f4f5] p-4">
           {messages.map((msg, idx) => {
             const isLastBotMessage = msg.role === "model" && idx === messages.length - 1;
             const showSpeakerIcon = isLastBotMessage && (isPlayingAudio || isLoadingAudio);
@@ -797,14 +820,11 @@ export function AIChatWidget({
                   }`}
                 >
                   <div
-                    className="max-w-[85%] p-3 text-sm border-2 font-medium"
-                    style={{
-                      backgroundColor: msg.role === "user" ? "#000000" : "#00BCD4",
-                      color: "#FFFFFF",
-                      borderColor: msg.role === "user" ? "transparent" : "#000000",
-                      boxShadow: msg.role === "user" ? "none" : "4px 4px 0px 0px rgba(0,0,0,1)",
-                      fontWeight: msg.role === "user" ? 700 : 500,
-                    }}
+                    className={`max-w-[85%] rounded-[18px] px-4 py-3 text-sm leading-relaxed font-medium shadow-[0_6px_16px_rgba(15,23,42,0.1)] ${
+                      msg.role === "user"
+                        ? "rounded-br-[6px] bg-[#212121] text-white"
+                        : "rounded-bl-[6px] bg-[#00BCD4] text-[#18181b]"
+                    }`}
                   >
                     <div className="flex items-start gap-2">
                       <span className="flex-1 whitespace-pre-line">{msg.text}</span>
@@ -821,6 +841,19 @@ export function AIChatWidget({
                   </div>
                 </div>
 
+                {/* Inline "Continue on WhatsApp" CTA after lead capture */}
+                {msg.showWhatsAppCta && (
+                  <div className="flex justify-start">
+                    <button
+                      onClick={() => openWhatsApp()}
+                      className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-bold text-[#0b2d1f] shadow-[0_10px_20px_rgba(15,23,42,0.18)] transition-all hover:-translate-y-0.5 hover:bg-[#34e073]"
+                    >
+                      <WhatsAppIcon size={18} />
+                      {msg.isFailure ? ui.contactForm.whatsappCta : ui.chatWidget.arrangeCall}
+                    </button>
+                  </div>
+                )}
+
                 {/* Inline Contact Form */}
                 {shouldShowForm && (
                   <div className="flex justify-start">
@@ -834,25 +867,12 @@ export function AIChatWidget({
                     />
                   </div>
                 )}
-
-                {/* Inline "Continue on WhatsApp" CTA after lead capture */}
-                {msg.showWhatsAppCta && (
-                  <div className="flex justify-start">
-                    <button
-                      onClick={() => openWhatsApp()}
-                      className="inline-flex items-center gap-2 bg-[#25D366] text-white font-bold uppercase text-sm px-4 py-2.5 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all"
-                    >
-                      <WhatsAppIcon size={18} />
-                      {ui.chatWidget.arrangeCall}
-                    </button>
-                  </div>
-                )}
               </div>
             );
           })}
           {isLoading && (
             <div className="flex justify-start">
-              <div className="bg-secondary text-secondary-foreground border-2 border-black p-3 flex items-center gap-2">
+              <div className="flex items-center gap-2 rounded-[18px] rounded-bl-[6px] bg-white px-4 py-3 text-[#18181b] shadow-[0_6px_16px_rgba(15,23,42,0.1)]">
                 <Loader2 size={16} className="animate-spin" />
                 <span className="text-sm font-bold">
                   {ui.chatWidget.thinking}
@@ -869,10 +889,11 @@ export function AIChatWidget({
           contextType={context?.type ?? "general"}
           onQuestionClick={handleQuickQuestion}
           isLoading={isLoading}
+          contactOnly={messages.some((m) => m.role === "user")}
         />
 
         {/* Input */}
-        <div className="p-3 bg-white border-t-4 border-black">
+        <div className="bg-white px-3 pt-1 pb-3">
           <div className="flex gap-2 items-center">
             {/* Voice Mode Button */}
             {VOICE_ENABLED && (
@@ -891,15 +912,16 @@ export function AIChatWidget({
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder={content.chat.placeholder}
-              className="flex-1 p-3 outline-none bg-muted border-2 border-black focus:shadow-[2px_2px_0px_0px_var(--primary)] font-bold text-base"
+              aria-label={content.chat.placeholder}
+              className="min-w-0 flex-1 rounded-full border border-black/15 bg-[#f4f4f5] px-4 py-3 text-base font-medium text-[#18181b] transition-all outline-none placeholder:text-[#5f5f66] focus:border-[#00BCD4] focus:ring-2 focus:ring-[#00BCD4]/30"
             />
             <button
               onClick={handleSend}
               disabled={isLoading || !input.trim()}
-              className="p-3 bg-primary text-primary-foreground border-2 border-black hover:bg-primary/90 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:shadow-none transition-all"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#00BCD4] text-[#18181b] transition-all hover:bg-[#26cbe0] disabled:opacity-50"
               aria-label={content.chat.sendButton}
             >
-              <Send size={22} />
+              <Send size={20} />
             </button>
           </div>
         </div>

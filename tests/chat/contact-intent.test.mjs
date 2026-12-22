@@ -38,3 +38,21 @@ test("asking to be taken to a section always scrolls there", () => {
   // Mentioning a section without asking to go there does nothing.
   assert.deepEqual(withContactTools("What is Semillero?", []), []);
 });
+
+test("asking to open a named service or project always opens it", () => {
+  const cases = [
+    ["Muéstrame el servicio de pruebas y registros", "show_service_details", "service_title"],
+    ["Abre el servicio Software y plataformas", "show_service_details", "service_title"],
+    ["Show me the proof and records service", "show_service_details", "service_title"],
+    ["Muéstrame el proyecto de biotecnología", "show_project_details", "project_title"],
+    ["Open the protected knowledge platform project", "show_project_details", "project_title"],
+  ];
+  for (const [message, name, arg] of cases) {
+    assert.deepEqual(withContactTools(message, []), [{ name, args: { [arg]: message } }], message);
+  }
+  // Already opened by the model, no name given, or only a question: leave it alone.
+  const opened = [{ name: "show_service_details", args: { service_title: "Proof and records" } }];
+  assert.deepEqual(withContactTools("Show me the proof and records service", opened), opened);
+  assert.deepEqual(withContactTools("Show me a service", []), []);
+  assert.deepEqual(withContactTools("What does the proof and records service include?", []), []);
+});

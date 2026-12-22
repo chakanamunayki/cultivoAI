@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import type { Partnership, Project, Service, TeamMember } from "@/content/types";
 
-type ModalType = "project" | "service" | "partnership" | "contact" | "teamMember" | null;
+type ModalType = "project" | "service" | "partnership" | "contact" | "talk" | "teamMember" | null;
 
 interface ModalData {
   type: ModalType;
@@ -16,6 +16,7 @@ interface ModalContextValue {
   openServiceModal: (service: Service) => void;
   openPartnershipModal: (partnership: Partnership) => void;
   openContactModal: () => void;
+  openTalkModal: () => void;
   openTeamMemberModal: (member: TeamMember) => void;
   closeModal: () => void;
   isOpen: boolean;
@@ -49,6 +50,10 @@ export function ModalProvider({ children }: ModalProviderProps) {
     setModalData({ type: "contact", data: null });
   }, []);
 
+  const openTalkModal = useCallback(() => {
+    setModalData({ type: "talk", data: null });
+  }, []);
+
   const openTeamMemberModal = useCallback((member: TeamMember) => {
     setModalData({ type: "teamMember", data: member });
   }, []);
@@ -66,6 +71,7 @@ export function ModalProvider({ children }: ModalProviderProps) {
       openServiceModal,
       openPartnershipModal,
       openContactModal,
+      openTalkModal,
       openTeamMemberModal,
       closeModal,
       isOpen,
@@ -76,6 +82,7 @@ export function ModalProvider({ children }: ModalProviderProps) {
       openServiceModal,
       openPartnershipModal,
       openContactModal,
+      openTalkModal,
       openTeamMemberModal,
       closeModal,
       isOpen,

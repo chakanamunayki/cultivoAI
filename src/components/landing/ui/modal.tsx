@@ -8,7 +8,7 @@ interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   children: React.ReactNode;
-  size?: "default" | "wide";
+  size?: "default" | "wide" | "narrow";
   variant?: "soft" | "softDark";
 }
 
@@ -20,7 +20,7 @@ export function Modal({
   variant = "soft",
 }: ModalProps) {
   const { ui } = useLocale();
-  const maxWidthClass = size === "wide" ? "max-w-6xl" : "max-w-4xl";
+  const maxWidthClass = size === "wide" ? "max-w-6xl" : size === "narrow" ? "max-w-xl" : "max-w-4xl";
   const isSoft = variant === "soft";
   const contentClass = isSoft
     ? "overflow-hidden bg-[#f7f7f7] border border-white/80 rounded-[28px] shadow-[0_24px_70px_rgba(15,23,42,0.24),inset_0_0_0_1px_rgba(255,255,255,0.9)] ring-1 ring-black/5 p-0"
