@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDownRight, MessageCircle } from "lucide-react";
 import { HeroFieldChat } from "@/components/landing/ui/hero-field-chat";
 import { HeroFieldOverlay } from "@/components/landing/ui/hero-field-overlay";
+import { HeroFieldStrip } from "@/components/landing/ui/hero-field-strip";
 import { hasLooped } from "@/components/landing/ui/hero-field-track";
 import { useLocale } from "@/hooks/use-locale";
 
@@ -128,11 +129,15 @@ export function HeroSection({ onPrimaryCta, onSecondaryCta, onTertiaryCta }: Her
         </div>
 
         {hero.field && story && (
-          <HeroFieldChat
-            field={hero.field}
-            story={story}
-            className="w-full max-w-[340px] shrink-0 lg:w-[320px]"
-          />
+          <div className="w-full max-w-[340px] shrink-0 lg:w-[320px]">
+            <HeroFieldStrip
+              videoRef={videoRef}
+              posterUrl={HERO_VIDEO_POSTER_URL}
+              field={hero.field}
+              story={story}
+            />
+            <HeroFieldChat field={hero.field} story={story} />
+          </div>
         )}
       </div>
     </section>

@@ -42,7 +42,7 @@ export interface HeroFieldStory {
   fieldFigure: string;
   /** Marks the field figure as taken at one place, with a dot near the north corner. */
   fieldSpot?: boolean;
-  /** The one figure shown above the chat where the outline is hidden. */
+  /** The one figure shown above the chat on small laptops, where neither outline shows. */
   phoneLine: string;
   noteFrom: string;
   note: string;
