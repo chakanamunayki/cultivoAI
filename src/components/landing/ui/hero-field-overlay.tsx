@@ -4,6 +4,7 @@ import { useEffect, useRef, type RefObject } from "react";
 import type { HeroFieldExample, HeroFieldStory } from "@/content/types";
 import {
   FIELD_SHOWN,
+  ROWS_LABEL_SHOWN,
   ROWS_SHOWN,
   SPOT_SHOWN,
   fieldAt,
@@ -86,7 +87,9 @@ export function HeroFieldOverlay({ videoRef, field, story }: HeroFieldOverlayPro
         const corners = rowsAt(time);
         rowsOutlineRef.current?.setAttribute("points", corners.join(" "));
         // Below the plot: above it, the label would slide under the menu bar.
-        placeLabel(rowsLabelRef.current, corners[6]!, corners[7]! + 17, rightEdge);
+        const label = rowsLabelRef.current;
+        placeLabel(label, corners[6]!, corners[7]! + 17, rightEdge);
+        if (label) label.style.opacity = String(opacityAt(time, ROWS_LABEL_SHOWN));
       }
 
       if (fieldOpacity === 0) return;

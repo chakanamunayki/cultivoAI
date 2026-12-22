@@ -14,12 +14,17 @@ export interface ShownBetween {
 const FADE_SECONDS = 0.6;
 /** The planted rows are in view from the first frame and reach the menu bar just after 4 s. */
 export const ROWS_SHOWN: ShownBetween = { from: 0.3, until: 4 };
+/**
+ * The rows' label sits below them, so it waits until it has risen clear of the chat card.
+ * It leaves with the outline, so it has no end of its own.
+ */
+export const ROWS_LABEL_SHOWN: ShownBetween = { from: 1.2, until: Infinity };
 /** The green field comes into view as the rows leave, and fades before the clip loops. */
 export const FIELD_SHOWN: ShownBetween = { from: 4.6, until: 9.9 };
 /** Each reading waits until its dot has risen clear of the chat card, on every screen size. */
 export const SPOT_SHOWN: Record<"middle" | "north", ShownBetween> = {
-  north: { from: 5.2, until: FIELD_SHOWN.until },
-  middle: { from: 6.3, until: FIELD_SHOWN.until },
+  north: { from: 5.6, until: Infinity },
+  middle: { from: 6.8, until: Infinity },
 };
 
 /** How solid a plot's outline is at a moment in the video, from 0 to 1. */

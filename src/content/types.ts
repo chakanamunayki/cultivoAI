@@ -31,7 +31,10 @@ export interface NavItem {
   href: string;
 }
 
-/** One invented field story. The hero shows a different one each time its video loops. */
+/**
+ * One invented field story. Every figure starts with its source (lab, satellite, sensor...),
+ * and the reply connects the field note to what other sources already know. The hero shows a different one each time its video loops.
+ */
 export interface HeroFieldStory {
   /** Shown first, under the name of the planted rows. */
   rowsFigure: string;
@@ -54,6 +57,8 @@ export interface HeroFieldExample {
   /** The two plots marked in the video, in the order they appear. */
   plots: { rows: string; field: string };
   chatName: string;
+  /** Who answers the field team: the project's own knowledge system. */
+  brainName: string;
   stories: [HeroFieldStory, ...HeroFieldStory[]];
 }
 

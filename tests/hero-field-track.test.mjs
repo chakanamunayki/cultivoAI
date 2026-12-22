@@ -3,6 +3,7 @@ import { test } from "node:test";
 import {
   FIELD_SHOWN,
   FIELD_TRACK,
+  ROWS_LABEL_SHOWN,
   ROWS_SHOWN,
   ROWS_TRACK,
   SPOT_SHOWN,
@@ -50,8 +51,13 @@ test("a reading only appears once its dot is above the chat card", () => {
   for (const place of ["north", "middle"]) {
     const { from } = SPOT_SHOWN[place];
     assert.ok(from >= FIELD_SHOWN.from);
-    assert.ok(spotAt(fieldAt(from), place)[1] <= 400);
+    assert.ok(spotAt(fieldAt(from), place)[1] <= 373);
   }
+});
+
+test("the rows' label only appears once it is above the chat card", () => {
+  // Two lines of text end 38 below the corner; the tallest card starts at about 381.
+  assert.ok(rowsAt(ROWS_LABEL_SHOWN.from)[7] + 38 <= 381);
 });
 
 test("a video loop is the clock jumping back, not normal playback or a small correction", () => {

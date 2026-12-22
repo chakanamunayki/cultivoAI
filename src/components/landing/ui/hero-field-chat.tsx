@@ -33,7 +33,12 @@ export function HeroFieldChat({ field, story, className }: HeroFieldChatProps) {
           {/* Every story is laid out in the same cell, so the card is always as tall as the longest. */}
           <div className="grid p-3">
             {field.stories.map((item) => (
-              <Messages key={item.note} story={item} active={item === story} />
+              <Messages
+                key={item.note}
+                story={item}
+                brainName={field.brainName}
+                active={item === story}
+              />
             ))}
           </div>
         </div>
@@ -42,7 +47,13 @@ export function HeroFieldChat({ field, story, className }: HeroFieldChatProps) {
   );
 }
 
-function Messages({ story, active }: { story: HeroFieldStory; active: boolean }) {
+interface MessagesProps {
+  story: HeroFieldStory;
+  brainName: string;
+  active: boolean;
+}
+
+function Messages({ story, brainName, active }: MessagesProps) {
   return (
     <div className={cn("col-start-1 row-start-1 space-y-2", !active && "invisible")}>
       <div
@@ -61,6 +72,7 @@ function Messages({ story, active }: { story: HeroFieldStory; active: boolean })
           active && "hero-message hero-message--reply"
         )}
       >
+        <p className="text-[13px] font-semibold text-[#00695c]">{brainName}</p>
         <p>{story.reply}</p>
         <p className="flex items-center justify-end gap-1 text-[11px] text-[#667781]">
           {story.time}
