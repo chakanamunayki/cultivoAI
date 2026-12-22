@@ -15,8 +15,8 @@ interface HeroSectionProps {
 
 const HERO_VIDEO_URL = "/landing/hero-bg-v3-10s.mp4";
 const HERO_VIDEO_POSTER_URL = "/landing/hero-bg-v3-10s.jpg";
-/** Still shown to visitors who ask for less motion: the field is in full view here. */
-const REDUCED_MOTION_SECOND = 8;
+/** Still shown to visitors who ask for less motion: the planted rows and their figure show here. */
+const REDUCED_MOTION_SECOND = 2.5;
 
 export function HeroSection({ onPrimaryCta, onSecondaryCta, onTertiaryCta }: HeroSectionProps) {
   const { content } = useLocale();

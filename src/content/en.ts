@@ -51,12 +51,13 @@ export const en: SiteContent = {
     noDramaText: "Clear scope. Fast version one. Direct iteration.",
     field: {
       sampleLabel: "Example",
-      plot: "Plot 4, 2.3 ha",
+      plots: { rows: "Plot 2, 1.1 ha", field: "Plot 4, 2.3 ha" },
       chatName: "Field team",
       stories: [
         {
-          plotLines: ["186 of 200 plants alive (93%)", "Green cover up 12% since March"],
-          phoneLine: "Plot 4 (example): 186 of 200 plants alive",
+          rowsFigure: "186 of 200 plants alive (93%)",
+          fieldFigure: "Green cover up 12% since March",
+          phoneLine: "Plot 2 (example): 186 of 200 plants alive",
           noteFrom: "Ana",
           note: "Two rows by the canal didn't take",
           reply: "Saved. Add them to Thursday's replanting?",
@@ -65,20 +66,20 @@ export const en: SiteContent = {
             "Example: a field worker reports on WhatsApp that two rows by the canal didn't take. It is saved, and the reply offers to add them to Thursday's replanting.",
         },
         {
-          plotLines: ["Organic matter 3.1%, was 2.4%"],
+          rowsFigure: "Organic matter 3.1%, was 2.4%",
           spot: { at: "middle", text: "Soil moisture 31%" },
-          phoneLine: "Plot 4 (example): organic matter 3.1%",
+          phoneLine: "Plot 2 (example): organic matter 3.1%",
           noteFrom: "Julián",
-          note: "Soil samples from plot 4 are at the lab",
+          note: "Soil samples from plot 2 are at the lab",
           reply: "Noted. I'll add the results when they arrive",
           time: "08:15",
           ariaLabel:
             "Example: a field worker reports on WhatsApp that the soil samples are at the lab. The reply says the results will be added when they arrive.",
         },
         {
-          plotLines: ["Harvest 1,240 kg, up 8% on last season"],
+          rowsFigure: "Harvest 1,240 kg, up 8% on last season",
           spot: { at: "north", text: "Weak growth, north corner" },
-          phoneLine: "Plot 4 (example): harvest 1,240 kg",
+          phoneLine: "Plot 2 (example): harvest 1,240 kg",
           noteFrom: "Ana",
           note: "Yellow leaves in the north corner, photo attached",
           reply: "Saved with the photo. Shall I tell the agronomist?",

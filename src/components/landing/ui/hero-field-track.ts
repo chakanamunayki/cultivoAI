@@ -1,10 +1,50 @@
 /**
- * Where one real field sits in the hero video, every 0.4 s, in the video's own
- * 1280x720 pixels. Made by tracking hero-bg-v3-10s.mp4, so a new video needs a
- * new track. Each row is five field corners, then the sensor point: x, y, x, y...
+ * Where two real plots sit in the hero video, every 0.4 s, in the video's own
+ * 1280x720 pixels. Made by tracking hero-bg-v3-10s.mp4, so a new video needs
+ * new tracks.
  */
-export const FIELD_TRACK_STEP_SECONDS = 0.4;
+export const TRACK_STEP_SECONDS = 0.4;
 
+/** When a plot starts to fade in, and when it has fully faded out. */
+export interface ShownBetween {
+  from: number;
+  until: number;
+}
+
+const FADE_SECONDS = 0.6;
+/** The planted rows are in view from the first frame and reach the menu bar just after 4 s. */
+export const ROWS_SHOWN: ShownBetween = { from: 0.3, until: 4 };
+/** The green field comes into view as the rows leave, and fades before the clip loops. */
+export const FIELD_SHOWN: ShownBetween = { from: 4.6, until: 9.9 };
+/** Each reading waits until its dot has risen clear of the chat card, on every screen size. */
+export const SPOT_SHOWN: Record<"middle" | "north", ShownBetween> = {
+  north: { from: 5.2, until: FIELD_SHOWN.until },
+  middle: { from: 6.3, until: FIELD_SHOWN.until },
+};
+
+/** How solid a plot's outline is at a moment in the video, from 0 to 1. */
+export function opacityAt(seconds: number, { from, until }: ShownBetween): number {
+  const fade = Math.min(seconds - from, until - seconds) / FADE_SECONDS;
+  return Math.min(Math.max(fade, 0), 1);
+}
+
+/** The planted rows: top left, top right, bottom right, bottom left. Ends once they are hidden. */
+export const ROWS_TRACK: readonly (readonly number[])[] = [
+  [812.7, 206.2, 1006, 213, 1043.6, 390.5, 858, 397],
+  [808, 193, 998, 200, 1034, 372, 852, 378],
+  [803.2, 179.1, 989.7, 186.3, 1024.1, 352.7, 845.7, 358.2],
+  [798.5, 165.3, 981.6, 172.7, 1014.6, 333.6, 839.7, 338.7],
+  [793.8, 151.8, 973.5, 159.4, 1005.1, 315, 833.6, 319.7],
+  [789.2, 138.8, 965.7, 146.7, 995.9, 297.1, 827.7, 301.3],
+  [785, 126.4, 958.1, 134.4, 987.1, 279.6, 822.1, 283.4],
+  [780.6, 114.6, 950.7, 122.6, 978.4, 262.9, 816.5, 266.3],
+  [776.4, 103.1, 943.5, 111.3, 970.1, 246.6, 811, 249.6],
+  [772.4, 92.1, 936.6, 100.3, 962.1, 230.9, 805.8, 233.5],
+  [768.4, 81.4, 929.9, 89.7, 954.3, 215.7, 800.8, 218],
+  [764.6, 71.3, 923.5, 79.6, 946.8, 201.3, 795.9, 203.2],
+];
+
+/** The green field: five corners, then the sensor point. */
 export const FIELD_TRACK: readonly (readonly number[])[] = [
   [1160, 685, 1461, 738, 1687, 992, 1321, 1421, 1206, 1357, 1381, 1023],
   [1144, 650, 1437, 702, 1650, 939, 1288, 1328, 1178, 1270, 1352, 966],
@@ -33,14 +73,21 @@ export const FIELD_TRACK: readonly (readonly number[])[] = [
   [895, 146, 1055, 168, 1131, 237, 903, 315, 858, 301, 972, 237],
 ];
 
-/** The field's points at a moment in the video, blended between the two nearest rows. */
+/** The planted rows' corners at a moment in the video. */
+export function rowsAt(seconds: number): number[] {
+  return pointsAt(ROWS_TRACK, seconds);
+}
+
+/** The green field's points at a moment in the video. */
 export function fieldAt(seconds: number): number[] {
-  const position = Math.min(
-    Math.max(seconds / FIELD_TRACK_STEP_SECONDS, 0),
-    FIELD_TRACK.length - 1
-  );
-  const from = FIELD_TRACK[Math.floor(position)]!;
-  const to = FIELD_TRACK[Math.ceil(position)]!;
+  return pointsAt(FIELD_TRACK, seconds);
+}
+
+/** Blends between the two nearest entries of a track. */
+function pointsAt(track: readonly (readonly number[])[], seconds: number): number[] {
+  const position = Math.min(Math.max(seconds / TRACK_STEP_SECONDS, 0), track.length - 1);
+  const from = track[Math.floor(position)]!;
+  const to = track[Math.ceil(position)]!;
   const blend = position % 1;
   return from.map((value, index) => value + (to[index]! - value) * blend);
 }

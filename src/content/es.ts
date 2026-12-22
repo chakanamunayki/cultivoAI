@@ -51,12 +51,13 @@ export const es: SiteContent = {
     noDramaText: "Alcance claro. Primera versión rápida. Iteración directa.",
     field: {
       sampleLabel: "Ejemplo",
-      plot: "Lote 4, 2,3 ha",
+      plots: { rows: "Lote 2, 1,1 ha", field: "Lote 4, 2,3 ha" },
       chatName: "Equipo de campo",
       stories: [
         {
-          plotLines: ["186 de 200 plantas vivas (93%)", "Cobertura verde: +12% desde marzo"],
-          phoneLine: "Lote 4 (ejemplo): 186 de 200 plantas vivas",
+          rowsFigure: "186 de 200 plantas vivas (93%)",
+          fieldFigure: "Cobertura verde: +12% desde marzo",
+          phoneLine: "Lote 2 (ejemplo): 186 de 200 plantas vivas",
           noteFrom: "Ana",
           note: "Dos surcos junto al canal no pegaron",
           reply: "Guardado. ¿Los sumo a la resiembra del jueves?",
@@ -65,20 +66,20 @@ export const es: SiteContent = {
             "Ejemplo: alguien del equipo de campo avisa por WhatsApp que dos surcos junto al canal no pegaron. Queda guardado y la respuesta ofrece sumarlos a la resiembra del jueves.",
         },
         {
-          plotLines: ["Materia orgánica 3,1%, antes 2,4%"],
+          rowsFigure: "Materia orgánica 3,1%, antes 2,4%",
           spot: { at: "middle", text: "Humedad del suelo 31%" },
-          phoneLine: "Lote 4 (ejemplo): materia orgánica 3,1%",
+          phoneLine: "Lote 2 (ejemplo): materia orgánica 3,1%",
           noteFrom: "Julián",
-          note: "Las muestras de suelo del lote 4 ya están en el laboratorio",
+          note: "Las muestras de suelo del lote 2 ya están en el laboratorio",
           reply: "Anotado. Agrego los resultados cuando lleguen",
           time: "08:15",
           ariaLabel:
             "Ejemplo: alguien del equipo de campo avisa por WhatsApp que las muestras de suelo están en el laboratorio. La respuesta dice que los resultados se agregan cuando lleguen.",
         },
         {
-          plotLines: ["Cosecha: 1.240 kg, 8% más que la anterior"],
+          rowsFigure: "Cosecha: 1.240 kg, 8% más que la anterior",
           spot: { at: "north", text: "Crecimiento débil, esquina norte" },
-          phoneLine: "Lote 4 (ejemplo): cosecha de 1.240 kg",
+          phoneLine: "Lote 2 (ejemplo): cosecha de 1.240 kg",
           noteFrom: "Ana",
           note: "Hojas amarillas en la esquina norte, va la foto",
           reply: "Guardado con la foto. ¿Le aviso al agrónomo?",

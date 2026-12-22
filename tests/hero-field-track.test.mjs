@@ -1,9 +1,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  FIELD_SHOWN,
   FIELD_TRACK,
+  ROWS_SHOWN,
+  ROWS_TRACK,
+  SPOT_SHOWN,
   fieldAt,
   hasLooped,
+  opacityAt,
+  rowsAt,
   spotAt,
   visibleRightEdge,
 } from "../src/components/landing/ui/hero-field-track.ts";
@@ -16,6 +22,36 @@ test("the outline blends between rows and holds at both ends of the clip", () =>
   assert.deepEqual(fieldAt(0), [...FIELD_TRACK[0]]);
   assert.equal(fieldAt(0.2)[0], (FIELD_TRACK[0][0] + FIELD_TRACK[1][0]) / 2);
   assert.deepEqual(fieldAt(99), [...FIELD_TRACK.at(-1)]);
+});
+
+test("the planted rows are tracked for as long as they are shown", () => {
+  for (const row of ROWS_TRACK) assert.equal(row.length, 8);
+  assert.ok((ROWS_TRACK.length - 1) * 0.4 >= ROWS_SHOWN.until);
+  assert.deepEqual(rowsAt(0.4), [...ROWS_TRACK[1]]);
+});
+
+test("only one plot is ever on screen, and none when the video loops", () => {
+  for (let time = 0; time <= 10; time += 0.02) {
+    assert.ok(opacityAt(time, ROWS_SHOWN) === 0 || opacityAt(time, FIELD_SHOWN) === 0, `${time}`);
+  }
+  for (const shown of [ROWS_SHOWN, FIELD_SHOWN]) {
+    assert.equal(opacityAt(0, shown), 0);
+    assert.equal(opacityAt(10, shown), 0);
+  }
+  assert.equal(opacityAt(2.5, ROWS_SHOWN), 1);
+  assert.equal(opacityAt(8, FIELD_SHOWN), 1);
+});
+
+test("the rows are gone before their top edge slides under the menu bar", () => {
+  assert.ok(rowsAt(ROWS_SHOWN.until)[1] >= 80);
+});
+
+test("a reading only appears once its dot is above the chat card", () => {
+  for (const place of ["north", "middle"]) {
+    const { from } = SPOT_SHOWN[place];
+    assert.ok(from >= FIELD_SHOWN.from);
+    assert.ok(spotAt(fieldAt(from), place)[1] <= 400);
+  }
 });
 
 test("a video loop is the clock jumping back, not normal playback or a small correction", () => {

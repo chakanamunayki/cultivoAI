@@ -33,9 +33,11 @@ export interface NavItem {
 
 /** One invented field story. The hero shows a different one each time its video loops. */
 export interface HeroFieldStory {
-  /** Figures about the whole plot, drawn under its name. */
-  plotLines: string[];
-  /** A reading from one place in the plot. */
+  /** Shown first, under the name of the planted rows. */
+  rowsFigure: string;
+  /** Shown second, under the name of the green field. */
+  fieldFigure?: string;
+  /** Shown second, as a reading from one place in the green field. */
   spot?: { at: "middle" | "north"; text: string };
   /** The one figure shown above the chat where the outline is hidden. */
   phoneLine: string;
@@ -49,7 +51,8 @@ export interface HeroFieldStory {
 
 export interface HeroFieldExample {
   sampleLabel: string;
-  plot: string;
+  /** The two plots marked in the video, in the order they appear. */
+  plots: { rows: string; field: string };
   chatName: string;
   stories: [HeroFieldStory, ...HeroFieldStory[]];
 }
