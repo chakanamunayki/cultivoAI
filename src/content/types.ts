@@ -421,6 +421,7 @@ export interface UiLabels {
   teamMemberCta: string;
   watchVideo: string;
   seeMore: string;
+  seeLess: string;
   viewDetails: string;
   bookCall: string;
   aboutNote: string;

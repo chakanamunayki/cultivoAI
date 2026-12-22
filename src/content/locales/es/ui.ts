@@ -54,6 +54,7 @@ export const esUi: UiLabels = {
   teamMemberCta: "Hablemos",
   watchVideo: "Ver video",
   seeMore: "Ver más",
+  seeLess: "Ver menos",
   viewDetails: "Ver detalles",
   bookCall: "Agenda 15 minutos",
   aboutNote: "Nota",

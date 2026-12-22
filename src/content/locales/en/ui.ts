@@ -54,6 +54,7 @@ export const enUi: UiLabels = {
   teamMemberCta: "Let's talk",
   watchVideo: "Watch video",
   seeMore: "See more",
+  seeLess: "See less",
   viewDetails: "View details",
   bookCall: "Book a 15-minute call",
   aboutNote: "Note",
