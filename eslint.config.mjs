@@ -25,6 +25,12 @@ const config = [
       // React Hooks rules
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "warn",
+      // Newer React Compiler checks, stricter since eslint-config-next 16.5. They flag existing
+      // working code (the language switch, the chat, the switched-off voice mode), so they warn.
+      "react-hooks/set-state-in-effect": "warn",
+      "react-hooks/preserve-manual-memoization": "warn",
+      "react-hooks/immutability": "warn",
+      "react-hooks/refs": "warn",
 
       // Import rules
       "import/no-anonymous-default-export": "warn",

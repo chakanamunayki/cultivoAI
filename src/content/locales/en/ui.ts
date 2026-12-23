@@ -75,5 +75,7 @@ export const enUi: UiLabels = {
     errorEmail: "Please enter a valid email.",
     errorProjectType: "Please select a project type.",
     errorGeneric: "There was an error submitting the form. Please try again, or message me on WhatsApp.",
+    errorTooMany: "Several messages just came from your connection. Wait a few minutes, or message me on WhatsApp.",
+    trapLabel: "Leave this field empty",
   },
 };

@@ -16,6 +16,8 @@ export interface CreateLeadInput {
   utmSource?: string;
   utmMedium?: string;
   utmCampaign?: string;
+  /** What the hidden spam field held. Empty for people. */
+  trap?: string;
 }
 
 export interface CreateLeadResponse {
@@ -23,6 +25,20 @@ export interface CreateLeadResponse {
   leadId: string;
   qualificationScore?: number;
   qualificationLevel?: string;
+}
+
+class LeadError extends Error {
+  readonly status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.status = status;
+  }
+}
+
+/** True when the visitor sent too many messages in a short time. */
+export function isTooManyLeads(error: unknown): boolean {
+  return error instanceof LeadError && error.status === 429;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -51,7 +67,7 @@ export async function createLead(input: CreateLeadInput): Promise<CreateLeadResp
       isRecord(data) && typeof data.error === "string"
         ? data.error
         : `Lead submission failed (${response.status})`;
-    throw new Error(message);
+    throw new LeadError(message, response.status);
   }
 
   if (!isRecord(data) || data.success !== true || typeof data.leadId !== "string") {

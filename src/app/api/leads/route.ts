@@ -7,11 +7,15 @@
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { PRIVACY_VERSION } from "@/content/privacy";
+import { createRateLimiter, getCallerId } from "@/lib/chat/request-limits";
 import {
   calculateQualificationScore,
   getQualificationLevel,
   type QualificationFactors,
 } from "@/lib/chat/system-prompt";
+import { LEAD_LIMIT, LEAD_WINDOW_MS, blockLead } from "@/lib/leads/spam-guard";
+
+const leadLimiter = createRateLimiter(LEAD_LIMIT, LEAD_WINDOW_MS);
 
 // ============================================
 // Types
@@ -36,6 +40,8 @@ interface CreateLeadRequest {
   utmSource?: string;
   utmMedium?: string;
   utmCampaign?: string;
+  /** Hidden field. People leave it empty; bots fill it in. */
+  trap?: unknown;
 }
 
 interface UpdateQualificationRequest {
@@ -76,6 +82,17 @@ export async function POST(request: Request) {
         { error: "Valid email is required" },
         { status: 400 }
       );
+    }
+
+    const blocked = blockLead({
+      trap: body.trap,
+      callerId: getCallerId(request.headers),
+      limiter: leadLimiter,
+    });
+    if (blocked) {
+      // No personal details in the log, only which check stopped it.
+      console.warn(`Lead not forwarded (${blocked.status === 429 ? "limit" : "trap"})`);
+      return NextResponse.json({ error: blocked.error }, { status: blocked.status });
     }
 
     const forwardUrl = process.env.LEADS_FORWARD_URL;

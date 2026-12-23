@@ -20,6 +20,7 @@ import { pickReplyLocale } from "@/lib/chat/detect-message-locale";
 import {
   MAX_MESSAGE_CHARS,
   createRateLimiter,
+  getCallerId,
   sanitizeHistory,
 } from "@/lib/chat/request-limits";
 import { buildSiteContentForPrompt } from "@/lib/chat/site-content";
@@ -198,11 +199,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const callerId =
-      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-      request.headers.get("x-real-ip") ||
-      "unknown";
-    if (!rateLimiter.allow(callerId)) {
+    if (!rateLimiter.allow(getCallerId(request.headers))) {
       const slowDown = {
         es: "Vas muy rápido. Espera un momento y vuelve a intentarlo, o escribe por WhatsApp.",
         en: "That's a lot of messages at once. Give it a moment and try again, or use WhatsApp.",
