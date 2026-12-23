@@ -4,6 +4,8 @@ import { useId, type FormEventHandler } from "react";
 import { Loader2 } from "lucide-react";
 import type { Locale } from "@/content/types";
 import { PrivacyNote } from "./ui/privacy-note";
+import { SpamTrapField } from "./ui/spam-trap-field";
+import { WhatsAppIcon } from "./ui/whatsapp-icon";
 
 interface ContactFormData {
   name: string;
@@ -17,6 +19,8 @@ interface ChatInlineContactFormProps {
   isSubmitting: boolean;
   onSubmit: FormEventHandler<HTMLFormElement>;
   onFormDataChange: (next: ContactFormData) => void;
+  /** Shown when the details could not be sent, so there is always another way. */
+  whatsApp?: { label: string; onClick: () => void } | undefined;
 }
 
 const FORM_COPY: Record<Locale, {
@@ -56,6 +60,7 @@ export function ChatInlineContactForm({
   isSubmitting,
   onSubmit,
   onFormDataChange,
+  whatsApp,
 }: ChatInlineContactFormProps) {
   const copy = FORM_COPY[locale];
   const fieldId = useId();
@@ -64,6 +69,7 @@ export function ChatInlineContactForm({
       onSubmit={onSubmit}
       className="w-full space-y-3 rounded-[18px] border border-black/10 bg-white p-4 shadow-[0_10px_24px_rgba(15,23,42,0.1)]"
     >
+      <SpamTrapField />
       <div>
         <label htmlFor={`${fieldId}-name`} className="mb-1 block text-xs font-bold text-[#18181b]">
           {copy.nameLabel}
@@ -95,6 +101,16 @@ export function ChatInlineContactForm({
         />
       </div>
       {formError && <p role="alert" className="text-xs font-bold text-[#b91c1c]">{formError}</p>}
+      {whatsApp && (
+        <button
+          type="button"
+          onClick={whatsApp.onClick}
+          className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-sm font-bold text-[#0b2d1f] transition-all hover:bg-[#34e073]"
+        >
+          <WhatsAppIcon size={18} />
+          {whatsApp.label}
+        </button>
+      )}
       <PrivacyNote kind="form" className="text-[#52525b]" />
       <button
         type="submit"

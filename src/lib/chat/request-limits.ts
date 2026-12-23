@@ -31,6 +31,15 @@ export function sanitizeHistory(history: unknown): ChatTurn[] {
   return turns.slice(-MAX_HISTORY_MESSAGES);
 }
 
+/** Who is calling. Vercel sets x-forwarded-for itself, so a visitor cannot fake it there. */
+export function getCallerId(headers: Headers): string {
+  return (
+    headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    headers.get("x-real-ip") ||
+    "unknown"
+  );
+}
+
 export interface RateLimiter {
   /** True if this caller may make a request now. */
   allow(callerId: string, now?: number): boolean;

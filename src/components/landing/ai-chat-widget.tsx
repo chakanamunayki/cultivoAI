@@ -19,7 +19,7 @@ import {
   buildWhatsAppMessage,
   getWhatsAppUrl,
 } from "@/lib/chat/system-prompt";
-import { createLead } from "@/lib/leads/client";
+import { createLead, isTooManyLeads } from "@/lib/leads/client";
 import {
   AIChatQuickQuestions,
   type QuickQuestion,
@@ -27,6 +27,7 @@ import {
 import { ChatInlineContactForm } from "./chat-inline-contact-form";
 import { ChatLauncher } from "./ui/chat-launcher";
 import { PrivacyNote } from "./ui/privacy-note";
+import { readSpamTrap } from "./ui/spam-trap-field";
 import { WhatsAppIcon } from "./ui/whatsapp-icon";
 import { VoiceConversationMode } from "./voice-conversation-mode";
 
@@ -132,6 +133,7 @@ export function AIChatWidget({
   const [showContactForm, setShowContactForm] = useState(false);
   const [contactFormData, setContactFormData] = useState({ name: "", email: "" });
   const [contactFormError, setContactFormError] = useState<string | null>(null);
+  const [contactSendFailed, setContactSendFailed] = useState(false);
   const [isSubmittingContact, setIsSubmittingContact] = useState(false);
   const [isVoiceModeOpen, setIsVoiceModeOpen] = useState(false);
   const [showVoiceContactForm, setShowVoiceContactForm] = useState(false);
@@ -258,7 +260,10 @@ export function AIChatWidget({
   }, [isOpen, initializeConversation]);
 
   // Handle lead capture API call
-  const handleLeadCapture = useCallback(async (info: LeadInfo): Promise<{ success: boolean; leadId?: string }> => {
+  const handleLeadCapture = useCallback(async (
+    info: LeadInfo,
+    trap = ""
+  ): Promise<{ success: boolean; leadId?: string; tooMany?: boolean }> => {
     try {
       const transcript = messagesRef.current
         .filter((m) => m.text && m.text.trim())
@@ -268,6 +273,7 @@ export function AIChatWidget({
         name: info.name,
         email: info.email,
         source: "chatbot",
+        trap,
         preferredLanguage: locale,
         ...(transcript ? { transcript } : {}),
         ...(info.company ? { company: info.company } : {}),
@@ -286,14 +292,16 @@ export function AIChatWidget({
       return { success: true, leadId: data.leadId };
     } catch (error) {
       console.error("Lead capture error:", error);
-      return { success: false };
+      return { success: false, tooMany: isTooManyLeads(error) };
     }
   }, [locale, linkLeadToConversation]);
 
   // Handle inline contact form submission
-  const handleContactFormSubmit = useCallback(async (e: React.FormEvent) => {
+  const handleContactFormSubmit = useCallback(async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const trap = readSpamTrap(e.currentTarget);
     setContactFormError(null);
+    setContactSendFailed(false);
 
     const { name, email } = contactFormData;
 
@@ -324,7 +332,7 @@ export function AIChatWidget({
     setIsSubmittingContact(true);
 
     try {
-      const result = await handleLeadCapture({ name: name.trim(), email: email.trim() });
+      const result = await handleLeadCapture({ name: name.trim(), email: email.trim() }, trap);
 
       if (result.success) {
         // Hide the form and add success message
@@ -340,12 +348,9 @@ export function AIChatWidget({
         setMessages(prev => [...prev, { role: "model", text: successMessage, showWhatsAppCta: true }]);
       } else {
         setContactFormError(
-          locale === "es"
-            ? "Hubo un error. Por favor intenta de nuevo."
-            : locale === "pt"
-            ? "Houve um erro. Por favor, tente de novo."
-            : "There was an error. Please try again."
+          result.tooMany ? ui.contactForm.errorTooMany : ui.contactForm.errorGeneric
         );
+        setContactSendFailed(true);
       }
     } catch {
       setContactFormError(
@@ -358,7 +363,7 @@ export function AIChatWidget({
     } finally {
       setIsSubmittingContact(false);
     }
-  }, [contactFormData, locale, handleLeadCapture]);
+  }, [contactFormData, locale, handleLeadCapture, ui.contactForm]);
 
   // Trigger showing the contact form. Details the visitor already typed in the
   // chat are pre-filled so they only have to confirm them.
@@ -865,6 +870,11 @@ export function AIChatWidget({
                       isSubmitting={isSubmittingContact}
                       onSubmit={handleContactFormSubmit}
                       onFormDataChange={setContactFormData}
+                      whatsApp={
+                        contactSendFailed
+                          ? { label: ui.contactForm.whatsappCta, onClick: () => openWhatsApp() }
+                          : undefined
+                      }
                     />
                   </div>
                 )}

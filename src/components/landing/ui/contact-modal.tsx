@@ -6,9 +6,10 @@ import { Loader2, MessageSquare } from "lucide-react";
 import { landingPrimaryBlueButtonClass } from "@/components/landing/ui/landing-card-styles";
 import { useModal } from "@/components/landing/ui/modal-provider";
 import { PrivacyNote } from "@/components/landing/ui/privacy-note";
+import { SpamTrapField, readSpamTrap } from "@/components/landing/ui/spam-trap-field";
 import { WhatsAppIcon } from "@/components/landing/ui/whatsapp-icon";
 import { useLocale } from "@/hooks/use-locale";
-import { createLead } from "@/lib/leads/client";
+import { createLead, isTooManyLeads } from "@/lib/leads/client";
 import { cn } from "@/lib/utils";
 
 interface ContactModalProps {
@@ -20,6 +21,7 @@ export function ContactModal({ onChatClick }: ContactModalProps) {
   const { closeModal } = useModal();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [sendFailed, setSendFailed] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const fieldId = useId();
   const contactBandLabel = ui.directContact;
@@ -29,6 +31,7 @@ export function ContactModal({ onChatClick }: ContactModalProps) {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitError(null);
+    setSendFailed(false);
     setIsSubmitting(true);
 
     try {
@@ -62,6 +65,7 @@ export function ContactModal({ onChatClick }: ContactModalProps) {
         projectType,
         preferredLanguage: locale,
         source: "contact_modal",
+        trap: readSpamTrap(form),
         ...(whatsapp ? { whatsapp } : {}),
         ...(description ? { projectDescription: description } : {}),
       });
@@ -71,7 +75,10 @@ export function ContactModal({ onChatClick }: ContactModalProps) {
     } catch (error) {
       // The API's own message is English and technical, so it only goes to the log.
       console.error("Contact form error:", error);
-      setSubmitError(ui.contactForm.errorGeneric);
+      setSubmitError(
+        isTooManyLeads(error) ? ui.contactForm.errorTooMany : ui.contactForm.errorGeneric
+      );
+      setSendFailed(true);
     } finally {
       setIsSubmitting(false);
     }
@@ -133,6 +140,7 @@ export function ContactModal({ onChatClick }: ContactModalProps) {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-6">
+        <SpamTrapField />
         {/* Name */}
         <div className="rounded-[16px] border border-black/10 bg-[#f2f2f2] p-4 shadow-[0_8px_20px_rgba(15,23,42,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#f5f5f5] hover:shadow-[0_12px_24px_rgba(15,23,42,0.12)]">
           <label
@@ -243,6 +251,18 @@ export function ContactModal({ onChatClick }: ContactModalProps) {
           >
             {submitError}
           </p>
+        )}
+        {/* The WhatsApp button at the top is out of view by now, above all on a phone. */}
+        {sendFailed && (
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-sm font-bold text-[#0b2d1f] transition-all hover:bg-[#34e073]"
+          >
+            <WhatsAppIcon size={18} />
+            {whatsappCtaLabel}
+          </a>
         )}
         <PrivacyNote kind="form" className="text-white/80" />
         <button

@@ -442,6 +442,8 @@ export interface UiLabels {
     errorEmail: string;
     errorProjectType: string;
     errorGeneric: string;
+    errorTooMany: string;
+    trapLabel: string;
   };
 }
 
