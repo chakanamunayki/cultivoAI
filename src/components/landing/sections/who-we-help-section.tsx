@@ -132,10 +132,11 @@ export function WhoWeHelpSection({
                               onOpenChatWithSector?.(sector.name);
                             }}
                             className={cn(
-                              "flex w-full items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold tracking-[0.06em]",
+                              "flex w-full items-center justify-center gap-2 px-3 py-2.5 text-xs font-semibold tracking-[0.06em]",
                               variant === "dark"
                                 ? landingPrimaryBlueButtonClass
-                                : landingPrimaryDarkButtonClass
+                                : landingPrimaryDarkButtonClass,
+                              "rounded-full"
                             )}
                           >
                             {sector.chatButtonLabel}
