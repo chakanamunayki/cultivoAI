@@ -1,8 +1,8 @@
 "use client";
 
-import type { ComponentType } from "react";
+import { useId, useState, type ComponentType } from "react";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import {
   landingCardClass,
   landingTitleBandClass,
@@ -12,7 +12,7 @@ import { useModal } from "@/components/landing/ui/modal-provider";
 import { Reveal } from "@/components/landing/ui/reveal";
 import { SectionHeader } from "@/components/landing/ui/section-header";
 import { ProtectedKnowledgeAnimation } from "@/components/landing/ui/service-animations/ProtectedKnowledgeAnimation";
-import type { Locale, Project } from "@/content/types";
+import type { Locale, Project, ProjectInProgress } from "@/content/types";
 import { useLocale } from "@/hooks/use-locale";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +20,71 @@ import { cn } from "@/lib/utils";
 const PROJECT_ANIMATIONS: Record<string, ComponentType<{ locale?: Locale }>> = {
   "company-brain": ProtectedKnowledgeAnimation,
 };
+
+// On phones the details start folded to keep the page short. From md up they
+// are always open and the button is hidden.
+function ProjectInProgressCard({ item }: { item: ProjectInProgress }) {
+  const { ui } = useLocale();
+  const [isOpen, setIsOpen] = useState(false);
+  const id = useId();
+  const titleId = `${id}-title`;
+  const detailsId = `${id}-details`;
+
+  return (
+    <div
+      className={landingCardClass(
+        "dark",
+        "flex flex-col rounded-[20px] p-6 hover:translate-y-0 hover:bg-[#212121] md:p-8"
+      )}
+    >
+      <span className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-[#00BCD4]/40 bg-[#00BCD4]/10 px-3 py-1 text-[11px] font-semibold tracking-[0.08em] text-[#00BCD4] uppercase">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#00BCD4]" />
+        {item.status}
+      </span>
+      <h4 id={titleId} className="mb-3 text-xl leading-tight font-black tracking-tight md:text-2xl">
+        {item.title}
+      </h4>
+      <p className="text-base leading-relaxed text-white/85">{item.desc}</p>
+      {item.details && item.details.length > 0 && (
+        <>
+          <button
+            type="button"
+            aria-expanded={isOpen}
+            aria-controls={detailsId}
+            aria-describedby={titleId}
+            onClick={() => setIsOpen((open) => !open)}
+            className="mt-5 inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-[#00BCD4]/50 px-5 py-2.5 text-sm font-semibold tracking-[0.06em] text-[#00BCD4] uppercase md:hidden"
+          >
+            {isOpen ? ui.seeLess : ui.seeMore}
+            <ChevronDown
+              size={18}
+              aria-hidden="true"
+              className={cn("transition-transform", isOpen && "rotate-180")}
+            />
+          </button>
+          <dl
+            id={detailsId}
+            className={cn(
+              "mt-5 space-y-4 border-t border-white/10 pt-5 md:block",
+              !isOpen && "hidden"
+            )}
+          >
+            {item.details.map((detail) => (
+              <div key={detail.label}>
+                <dt className="mb-1 text-[11px] font-semibold tracking-[0.08em] text-[#00BCD4] uppercase">
+                  {detail.label}
+                </dt>
+                <dd className="text-sm leading-relaxed text-white/80 md:text-[15px]">
+                  {detail.text}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      )}
+    </div>
+  );
+}
 
 export function ProjectsSection() {
   const { content, locale, ui } = useLocale();
@@ -223,36 +288,7 @@ export function ProjectsSection() {
             </h3>
             <div className="grid gap-6 md:grid-cols-2">
               {content.projectsInProgress.map((item) => (
-                <div
-                  key={item.title}
-                  className={landingCardClass(
-                    "dark",
-                    "flex flex-col rounded-[20px] p-6 hover:translate-y-0 hover:bg-[#212121] md:p-8"
-                  )}
-                >
-                  <span className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-[#00BCD4]/40 bg-[#00BCD4]/10 px-3 py-1 text-[11px] font-semibold tracking-[0.08em] text-[#00BCD4] uppercase">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#00BCD4]" />
-                    {item.status}
-                  </span>
-                  <h4 className="mb-3 text-xl leading-tight font-black tracking-tight md:text-2xl">
-                    {item.title}
-                  </h4>
-                  <p className="text-base leading-relaxed text-white/85">{item.desc}</p>
-                  {item.details && item.details.length > 0 && (
-                    <dl className="mt-5 space-y-4 border-t border-white/10 pt-5">
-                      {item.details.map((detail) => (
-                        <div key={detail.label}>
-                          <dt className="mb-1 text-[11px] font-semibold tracking-[0.08em] text-[#00BCD4] uppercase">
-                            {detail.label}
-                          </dt>
-                          <dd className="text-sm leading-relaxed text-white/80 md:text-[15px]">
-                            {detail.text}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                  )}
-                </div>
+                <ProjectInProgressCard key={item.title} item={item} />
               ))}
             </div>
           </Reveal>

@@ -20,6 +20,12 @@ export const esUi: UiLabels = {
     thinking: "Pensando...",
   },
   directContact: "Contacto directo",
+  privacy: {
+    link: "Política de privacidad",
+    formNote: "Al enviar, autorizas a Paul a usar tus datos para responderte.",
+    chatNote: "Aquí responde una IA. Tus mensajes pasan por proveedores externos.",
+    back: "Volver al sitio",
+  },
   talk: {
     title: "Hablemos",
     subtitle: "Elige lo que te quede mejor. WhatsApp y el formulario me llegan a mí, Paul.",
@@ -48,6 +54,7 @@ export const esUi: UiLabels = {
   teamMemberCta: "Hablemos",
   watchVideo: "Ver video",
   seeMore: "Ver más",
+  seeLess: "Ver menos",
   viewDetails: "Ver detalles",
   bookCall: "Agenda 15 minutos",
   aboutNote: "Nota",

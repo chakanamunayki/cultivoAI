@@ -20,7 +20,7 @@ const socialIcons: Record<SocialLink["platform"], React.ReactNode> = {
 };
 
 export function Footer({ onContactClick, onScrollTo }: FooterProps) {
-  const { content } = useLocale();
+  const { content, ui } = useLocale();
 
   return (
     <footer className="bg-black text-white border-t border-white/10">
@@ -33,7 +33,7 @@ export function Footer({ onContactClick, onScrollTo }: FooterProps) {
           <button
             type="button"
             onClick={onContactClick}
-            className="inline-flex items-center gap-3 rounded-xl bg-[#FFFFFF] px-8 py-4 text-lg font-semibold tracking-[0.06em] text-[#18181b] uppercase shadow-[0_16px_30px_rgba(15,23,42,0.3)] transition-all hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_20px_36px_rgba(15,23,42,0.36)]"
+            className="inline-flex items-center gap-3 rounded-full bg-[#FFFFFF] px-8 py-4 text-lg font-semibold tracking-[0.06em] text-[#18181b] uppercase shadow-[0_16px_30px_rgba(15,23,42,0.3)] transition-all hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_20px_36px_rgba(15,23,42,0.36)]"
           >
             <MessageCircle size={24} />
             {content.footer.ctaButton}
@@ -158,6 +158,12 @@ export function Footer({ onContactClick, onScrollTo }: FooterProps) {
           <p className="text-neutral-400 text-xs md:text-sm font-bold uppercase">
             {content.footer.copyright}
           </p>
+          <a
+            href="/privacy"
+            className="text-xs font-bold whitespace-nowrap text-neutral-300 underline underline-offset-4 transition-colors hover:text-primary md:text-sm"
+          >
+            {ui.privacy.link}
+          </a>
         </div>
       </div>
     </footer>
