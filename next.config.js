@@ -11,24 +11,9 @@ const nextConfig = {
 
   // Image optimization configuration
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "lh3.googleusercontent.com",
-      },
-      {
-        protocol: "https",
-        hostname: "avatars.githubusercontent.com",
-      },
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-      {
-        protocol: "https",
-        hostname: "raw.githubusercontent.com",
-      },
-    ],
+    // Only the site's own pictures go through the image optimizer. Do not add an open host
+    // such as raw.githubusercontent.com: anyone can put a file there and have us process it.
+    remotePatterns: [],
     formats: ["image/avif", "image/webp"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256],
