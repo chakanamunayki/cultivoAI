@@ -68,11 +68,9 @@ export function ContactModal({ onChatClick }: ContactModalProps) {
       form.reset();
       setIsSuccess(true);
     } catch (error) {
-      const message =
-        error instanceof Error && error.message
-          ? error.message
-          : ui.contactForm.errorGeneric;
-      setSubmitError(message);
+      // The API's own message is English and technical, so it only goes to the log.
+      console.error("Contact form error:", error);
+      setSubmitError(ui.contactForm.errorGeneric);
     } finally {
       setIsSubmitting(false);
     }

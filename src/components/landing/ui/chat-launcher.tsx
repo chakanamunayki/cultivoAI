@@ -13,7 +13,6 @@ const chatClass = `${launcherButton} min-w-[58px] gap-2 bg-primary px-4 font-bol
 
 interface ChatLauncherProps {
   chatLabel: string;
-  chatAriaLabel: string;
   onChat: () => void;
   whatsappAriaLabel: string;
   /** A plain link (placeholder) or a handler that builds a prefilled message (widget). */
@@ -22,7 +21,6 @@ interface ChatLauncherProps {
 
 export function ChatLauncher({
   chatLabel,
-  chatAriaLabel,
   onChat,
   whatsappAriaLabel,
   whatsapp,
@@ -50,7 +48,7 @@ export function ChatLauncher({
             <WhatsAppIcon size={24} />
           </button>
         )}
-        <button type="button" onClick={onChat} className={chatClass} aria-label={chatAriaLabel}>
+        <button type="button" onClick={onChat} className={chatClass} aria-label={chatLabel}>
           <MessageSquare size={24} aria-hidden="true" />
           <span className="hidden md:inline">{chatLabel}</span>
         </button>

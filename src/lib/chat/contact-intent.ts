@@ -1,6 +1,8 @@
+import { PROJECT_ALIASES, SERVICE_ALIASES, normalizeForMatch } from "./resolve-catalog-key.ts";
+
 /**
- * Safety net for the two requests that must never be dropped: "book a call"
- * and "WhatsApp". The chat model usually calls the right tool, but a small
+ * Safety net for requests that must never be dropped: "book a call", "WhatsApp"
+ * and "show me this section, service or project". The chat model usually calls the right tool, but a small
  * model sometimes answers in words only, and then no form or button appears.
  * When the visitor's message clearly asks for one, the tool call is added.
  */
@@ -27,6 +29,16 @@ const SECTIONS: Array<[RegExp, string]> = [
   [/qui[eé]nes somos|qui[eé]n es paul|about|who we are/i, "about"],
 ];
 
+// "Show me the X service": same problem, the reply says it opened and nothing did.
+const SHOW = /\b(mu[eé]strame|ens[eé][ñn]ame|abre|abrir|quiero ver|show me|open|let me see)\b/i;
+const SERVICE = /\b(servicio|service)\b/i;
+const PROJECT = /\b(proyecto|project)\b/i;
+
+function namesOneOf(message: string, aliases: Record<string, string>): boolean {
+  const padded = ` ${normalizeForMatch(message)} `;
+  return Object.keys(aliases).some((alias) => padded.includes(` ${normalizeForMatch(alias)} `));
+}
+
 export function withContactTools(message: string, calls: ToolCall[]): ToolCall[] {
   const has = (name: string) => calls.some((call) => call.name === name);
 
@@ -45,6 +57,16 @@ export function withContactTools(message: string, calls: ToolCall[]): ToolCall[]
     const section = SECTIONS.find(([pattern]) => pattern.test(message));
     if (section) {
       return [...calls, { name: "navigate_to_section", args: { section_id: section[1] } }];
+    }
+  }
+
+  // The page works out which card is meant from the message itself.
+  if (SHOW.test(message) && !pageActions.some(has)) {
+    if (SERVICE.test(message) && namesOneOf(message, SERVICE_ALIASES)) {
+      return [...calls, { name: "show_service_details", args: { service_title: message } }];
+    }
+    if (PROJECT.test(message) && namesOneOf(message, PROJECT_ALIASES)) {
+      return [...calls, { name: "show_project_details", args: { project_title: message } }];
     }
   }
 

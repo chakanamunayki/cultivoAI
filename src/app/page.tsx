@@ -126,7 +126,7 @@ export default function Home() {
   const [chatContext, setChatContext] = useState<ChatContext | null>(null);
   const [isChatWidgetLoaded, setIsChatWidgetLoaded] = useState(false);
   const { content, ui } = useLocale();
-  const { openProjectModal, openServiceModal, openContactModal, closeModal } = useModal();
+  const { openProjectModal, openServiceModal, openContactModal, openTalkModal, closeModal } = useModal();
 
   // Load chat widget after initial page paint (2-3 second delay or on first interaction)
   useEffect(() => {
@@ -187,6 +187,13 @@ export default function Home() {
     handleOpenChat({ type: "general" });
   }, [handleOpenChat]);
 
+  // "Let's talk" offers WhatsApp and the form before the assistant, so contact
+  // never depends on the AI being up.
+  const handleLetsTalk = useCallback(() => {
+    setIsChatOpen(false);
+    openTalkModal();
+  }, [openTalkModal]);
+
   const handleOpenChatBooking = useCallback(() => {
     handleOpenChat({ type: "booking" });
   }, [handleOpenChat]);
@@ -227,11 +234,6 @@ export default function Home() {
     openContactModal();
   }, [openContactModal]);
 
-  // Handler for placeholder click - loads widget and opens chat
-  const handlePlaceholderClick = useCallback(() => {
-    setIsChatWidgetLoaded(true);
-    setIsChatOpen(true);
-  }, []);
   const whatsappUrl = `https://wa.me/${content.footer.contactInfo.whatsapp.replace(/\+/g, "")}`;
 
   return (
@@ -255,23 +257,23 @@ export default function Home() {
           onOpenServiceModal={handleOpenServiceModal}
           context={chatContext}
           onOpenForm={handleOpenFormFromChat}
+          onLetsTalk={handleLetsTalk}
         />
       ) : (
         <ChatLauncher
-          onChat={handlePlaceholderClick}
+          onChat={handleLetsTalk}
           whatsapp={{ href: whatsappUrl }}
           chatLabel={content.footer.ctaButton}
           whatsappAriaLabel={ui.openWhatsAppAria}
-          chatAriaLabel={ui.openChatAria}
         />
       )}
 
       {/* Navigation with integrated ticker */}
-      <Nav onScrollTo={scrollTo} onOpenChat={handleOpenChatGeneral} />
+      <Nav onScrollTo={scrollTo} onOpenChat={handleLetsTalk} />
 
       {/* Section 1: Hero - Eager loaded (above fold) */}
       <HeroSection
-        onPrimaryCta={handleOpenChatGeneral}
+        onPrimaryCta={handleLetsTalk}
         onSecondaryCta={handleScrollToProjects}
         onTertiaryCta={handleScrollToServices}
       />
@@ -323,7 +325,7 @@ export default function Home() {
       </LazySection>
 
       {/* Footer */}
-      <Footer onContactClick={handleOpenChatGeneral} onScrollTo={scrollTo} />
+      <Footer onContactClick={handleLetsTalk} onScrollTo={scrollTo} />
     </div>
   );
 }
