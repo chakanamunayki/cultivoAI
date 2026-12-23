@@ -33,7 +33,7 @@ export function Footer({ onContactClick, onScrollTo }: FooterProps) {
           <button
             type="button"
             onClick={onContactClick}
-            className="inline-flex items-center gap-3 rounded-xl bg-[#FFFFFF] px-8 py-4 text-lg font-semibold tracking-[0.06em] text-[#18181b] uppercase shadow-[0_16px_30px_rgba(15,23,42,0.3)] transition-all hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_20px_36px_rgba(15,23,42,0.36)]"
+            className="inline-flex items-center gap-3 rounded-full bg-[#FFFFFF] px-8 py-4 text-lg font-semibold tracking-[0.06em] text-[#18181b] uppercase shadow-[0_16px_30px_rgba(15,23,42,0.3)] transition-all hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_20px_36px_rgba(15,23,42,0.36)]"
           >
             <MessageCircle size={24} />
             {content.footer.ctaButton}
