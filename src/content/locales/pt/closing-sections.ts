@@ -85,7 +85,7 @@ export const ptClosingSectionsContent: Pick<
       email: "hola@cultivolabs.com",
       whatsapp: "+573106172607",
       whatsappDisplay: "+57 310 617 2607",
-      location: "Medellín, Colômbia",
+      location: "Envigado, Antioquia, Colômbia",
       locationSecondary: "Worldwide",
     },
     quickLinks: [

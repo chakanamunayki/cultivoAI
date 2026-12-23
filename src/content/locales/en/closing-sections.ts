@@ -85,7 +85,7 @@ export const enClosingSectionsContent: Pick<
     contactInfo: {
       whatsapp: "+573106172607",
       whatsappDisplay: "+57 310 617 2607",
-      location: "Medellín, Colombia",
+      location: "Envigado, Antioquia, Colombia",
       locationSecondary: "Worldwide",
     },
     quickLinks: [
