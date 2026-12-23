@@ -82,5 +82,4 @@ jobs:
         env:
           # Provide minimal env vars for build (no actual secrets needed for build check)
           POSTGRES_URL: "postgresql://user:pass@localhost:5432/db"
-          BETTER_AUTH_SECRET: "build-check-secret-32-characters!"
           NEXT_PUBLIC_APP_URL: "http://localhost:3000"
