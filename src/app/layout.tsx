@@ -3,7 +3,6 @@ import { headers } from "next/headers";
 import "./globals.css";
 import { ModalProvider } from "@/components/landing/ui/modal-provider";
 import { LanguageProvider } from "@/components/providers/language-provider";
-import { Toaster } from "@/components/ui/sonner";
 import { ENABLED_LOCALES, isEnabledLocale } from "@/content/enabled-locales";
 import type { Locale } from "@/content/types";
 import { buildSiteMetadata, localeFromAcceptLanguage, SITE_URL } from "@/lib/site-metadata";
@@ -87,7 +86,6 @@ export default async function RootLayout({
             {children}
           </ModalProvider>
         </LanguageProvider>
-        <Toaster richColors position="top-right" />
       </body>
     </html>
   );

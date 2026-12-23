@@ -1,6 +1,6 @@
 # CultivoAI
 
-CultivoAI is a bilingual marketing site and MVP platform for an AI and automation consultancy. The repository currently includes the public landing page, lead capture flows, a Gemini-powered website assistant, voice conversation experiments, and authenticated app pages.
+CultivoAI is a bilingual marketing site and MVP platform for an AI and automation consultancy. The repository currently includes the public landing page, lead capture flows, a Gemini-powered website assistant, and voice conversation experiments.
 
 ## Current Focus
 
@@ -15,15 +15,13 @@ This cleanup pass is focused on frontend and repo quality. Database and backend 
 - TypeScript
 - Tailwind CSS 4
 - Drizzle ORM
-- Better Auth
 - Google Gemini / Groq integrations
 - pnpm
 
 ## Main Areas
 
 - `/` public landing page with bilingual content, modals, chat widget, and voice UI
-- `/chat`, `/dashboard`, `/profile` authenticated app routes from the starter base
-- `/api/*` app APIs for chat, voice, leads, auth, and diagnostics (login needed)
+- `/api/*` app APIs for chat, voice, and leads
 
 ## Repo Map
 
@@ -89,9 +87,6 @@ pnpm dev
 Common variables used by the app:
 
 - `POSTGRES_URL`
-- `BETTER_AUTH_SECRET`
-- `GOOGLE_CLIENT_ID`
-- `GOOGLE_CLIENT_SECRET`
 - `GEMINI_API_KEY`
 - `GROQ_API_KEY`
 - `OPENROUTER_API_KEY`

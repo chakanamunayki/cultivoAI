@@ -8,15 +8,6 @@ const serverEnvSchema = z.object({
   // Database
   POSTGRES_URL: z.string().url("Invalid database URL"),
 
-  // Authentication
-  BETTER_AUTH_SECRET: z
-    .string()
-    .min(32, "BETTER_AUTH_SECRET must be at least 32 characters"),
-
-  // OAuth
-  GOOGLE_CLIENT_ID: z.string().optional(),
-  GOOGLE_CLIENT_SECRET: z.string().optional(),
-
   // AI
   OPENROUTER_API_KEY: z.string().optional(),
   OPENROUTER_MODEL: z.string().default("openai/gpt-5-mini"),
@@ -93,17 +84,9 @@ export function checkEnv(): void {
     throw new Error("POSTGRES_URL is required");
   }
 
-  if (!process.env.BETTER_AUTH_SECRET) {
-    throw new Error("BETTER_AUTH_SECRET is required");
-  }
-
   // Check optional variables and warn
-  if (!process.env.GOOGLE_CLIENT_ID || !process.env.GOOGLE_CLIENT_SECRET) {
-    warnings.push("Google OAuth is not configured. Social login will be disabled.");
-  }
-
   if (!process.env.OPENROUTER_API_KEY) {
-    warnings.push("OPENROUTER_API_KEY is not set. Authenticated AI chat will not work.");
+    warnings.push("OPENROUTER_API_KEY is not set. The website chat will not work.");
   }
 
   if (!process.env.GEMINI_API_KEY) {

@@ -25,17 +25,12 @@
     "sync-template": "node create-agentic-app/scripts/sync-templates.js"
   },
   "dependencies": {
-    "@ai-sdk/react": "^2.0.306",
     "@google/genai": "^1.52.0",
     "@openrouter/ai-sdk-provider": "^1.5.4",
-    "@radix-ui/react-avatar": "^1.1.10",
     "@radix-ui/react-dialog": "^1.1.15",
-    "@radix-ui/react-dropdown-menu": "^2.1.16",
-    "@radix-ui/react-label": "^2.1.8",
     "@radix-ui/react-slot": "^1.2.3",
     "@vercel/blob": "^2.9.0",
     "ai": "^5.0.303",
-    "better-auth": "^1.7.31",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.4",
@@ -47,8 +42,6 @@
     "postgres": "^3.4.7",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-markdown": "^10.1.0",
-    "sonner": "^2.0.7",
     "tailwind-merge": "^3.3.1",
     "zod": "^4.6.7"
   },

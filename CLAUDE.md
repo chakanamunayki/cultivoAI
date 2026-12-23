@@ -44,7 +44,7 @@ CultivoAI is a bilingual (Spanish/English) AI and automation consultancy website
 
 - **Framework**: Next.js 16 with App Router, React 19, TypeScript
 - **AI Integration (Chat Widget)**: Vercel AI SDK 5 + OpenRouter, with tool calls
-- **Authentication**: BetterAuth with Google OAuth
+- **Authentication**: none. The unused Google login and its pages were removed in December 2026
 - **Database**: PostgreSQL with Drizzle ORM
 - **UI**: Custom landing components (NO shadcn theming - preserve the existing design)
 - **Styling**: Tailwind CSS 4 (NO dark mode - single theme only)
@@ -271,14 +271,10 @@ OPENROUTER_API_KEY=sk-or-v1-your-key
 src/
 ├── app/
 │   ├── api/
-│   │   ├── auth/[...all]/        # Better Auth
 │   │   ├── chat/                 # Chat API routes
-│   │   │   ├── route.ts          # Backend AI (OpenRouter)
 │   │   │   ├── openrouter/route.ts # Landing chat widget endpoint
 │   │   │   └── conversations/    # Conversation logging
 │   │   └── leads/route.ts        # Lead capture API
-│   ├── dashboard/                # User dashboard
-│   │   └── page.tsx              # User dashboard page
 │   ├── page.tsx                  # Landing page
 │   └── layout.tsx                # Root layout with fonts
 ├── components/
@@ -288,7 +284,6 @@ src/
 │   │   ├── demos/                # AI demo visualizations
 │   │   ├── ui/                   # Modals, Reveal, etc.
 │   │   └── ai-chat-widget.tsx    # Chat widget (Client Component)
-│   ├── auth/                     # Auth components (SignIn, UserProfile)
 │   ├── providers/                # Context providers
 │   └── ui/                       # shadcn/ui components
 ├── content/
@@ -298,8 +293,6 @@ src/
 ├── hooks/
 │   └── use-locale.ts             # Language detection hook
 └── lib/
-    ├── auth.ts                   # Better Auth config
-    ├── auth-client.ts            # Auth client hooks
     ├── db.ts                     # Drizzle database
     ├── schema.ts                 # Database schema
     └── chat/                     # Chat utilities
@@ -313,13 +306,6 @@ src/
 ```env
 # Database
 POSTGRES_URL=postgresql://user:password@localhost:5432/db_name
-
-# Better Auth
-BETTER_AUTH_SECRET=32-char-random-string
-
-# Google OAuth
-GOOGLE_CLIENT_ID=your-google-client-id
-GOOGLE_CLIENT_SECRET=your-google-client-secret
 
 # Gemini AI (voice mode only, switched off)
 GEMINI_API_KEY=your-gemini-api-key
