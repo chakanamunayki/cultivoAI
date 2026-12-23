@@ -5,6 +5,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Loader2, MessageSquare } from "lucide-react";
 import { landingPrimaryBlueButtonClass } from "@/components/landing/ui/landing-card-styles";
 import { useModal } from "@/components/landing/ui/modal-provider";
+import { PrivacyNote } from "@/components/landing/ui/privacy-note";
 import { WhatsAppIcon } from "@/components/landing/ui/whatsapp-icon";
 import { useLocale } from "@/hooks/use-locale";
 import { createLead } from "@/lib/leads/client";
@@ -68,11 +69,9 @@ export function ContactModal({ onChatClick }: ContactModalProps) {
       form.reset();
       setIsSuccess(true);
     } catch (error) {
-      const message =
-        error instanceof Error && error.message
-          ? error.message
-          : ui.contactForm.errorGeneric;
-      setSubmitError(message);
+      // The API's own message is English and technical, so it only goes to the log.
+      console.error("Contact form error:", error);
+      setSubmitError(ui.contactForm.errorGeneric);
     } finally {
       setIsSubmitting(false);
     }
@@ -100,7 +99,7 @@ export function ContactModal({ onChatClick }: ContactModalProps) {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-xs font-semibold tracking-[0.06em] text-[#0b2d1f] uppercase shadow-[0_10px_20px_rgba(15,23,42,0.2)] transition-all hover:-translate-y-0.5 hover:bg-[#34e073] hover:shadow-[0_14px_26px_rgba(15,23,42,0.25)]"
+            className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-xs font-semibold tracking-[0.06em] text-[#0b2d1f] uppercase shadow-[0_10px_20px_rgba(15,23,42,0.2)] transition-all hover:-translate-y-0.5 hover:bg-[#34e073] hover:shadow-[0_14px_26px_rgba(15,23,42,0.25)]"
           >
             <WhatsAppIcon size={18} />
             {whatsappCtaLabel}
@@ -125,7 +124,8 @@ export function ContactModal({ onChatClick }: ContactModalProps) {
             onClick={closeModal}
             className={cn(
               "mt-5 inline-flex w-full items-center justify-center px-8 py-3.5 text-sm font-semibold tracking-[0.08em]",
-              landingPrimaryBlueButtonClass
+              landingPrimaryBlueButtonClass,
+              "rounded-full"
             )}
           >
             {ui.contactForm.close}
@@ -149,7 +149,7 @@ export function ContactModal({ onChatClick }: ContactModalProps) {
             autoComplete="name"
             disabled={isSubmitting}
             placeholder={content.contactForm.namePlaceholder}
-            className="w-full rounded-lg border border-black/10 bg-white px-4 py-3 font-medium text-[#1f1f1f] outline-none transition-all placeholder:text-[#7a7a7a] focus:border-[#00BCD4] focus:ring-2 focus:ring-[#00BCD4]/20"
+            className="w-full rounded-[12px] border border-black/10 bg-white px-4 py-3 font-medium text-[#1f1f1f] outline-none transition-all placeholder:text-[#7a7a7a] focus:border-[#00BCD4] focus:ring-2 focus:ring-[#00BCD4]/20"
           />
         </div>
 
@@ -169,7 +169,7 @@ export function ContactModal({ onChatClick }: ContactModalProps) {
             autoComplete="email"
             disabled={isSubmitting}
             placeholder={content.contactForm.emailPlaceholder}
-            className="w-full rounded-lg border border-black/10 bg-white px-4 py-3 font-medium text-[#1f1f1f] outline-none transition-all placeholder:text-[#7a7a7a] focus:border-[#00BCD4] focus:ring-2 focus:ring-[#00BCD4]/20"
+            className="w-full rounded-[12px] border border-black/10 bg-white px-4 py-3 font-medium text-[#1f1f1f] outline-none transition-all placeholder:text-[#7a7a7a] focus:border-[#00BCD4] focus:ring-2 focus:ring-[#00BCD4]/20"
           />
         </div>
 
@@ -188,7 +188,7 @@ export function ContactModal({ onChatClick }: ContactModalProps) {
             autoComplete="tel"
             disabled={isSubmitting}
             placeholder={content.contactForm.whatsappPlaceholder}
-            className="w-full rounded-lg border border-black/10 bg-white px-4 py-3 font-medium text-[#1f1f1f] outline-none transition-all placeholder:text-[#7a7a7a] focus:border-[#00BCD4] focus:ring-2 focus:ring-[#00BCD4]/20"
+            className="w-full rounded-[12px] border border-black/10 bg-white px-4 py-3 font-medium text-[#1f1f1f] outline-none transition-all placeholder:text-[#7a7a7a] focus:border-[#00BCD4] focus:ring-2 focus:ring-[#00BCD4]/20"
           />
         </div>
 
@@ -205,7 +205,7 @@ export function ContactModal({ onChatClick }: ContactModalProps) {
             name="projectType"
             required
             disabled={isSubmitting}
-            className="w-full cursor-pointer rounded-lg border border-black/10 bg-white px-4 py-3 font-medium text-[#1f1f1f] outline-none transition-all focus:border-[#00BCD4] focus:ring-2 focus:ring-[#00BCD4]/20"
+            className="w-full cursor-pointer rounded-[12px] border border-black/10 bg-white px-4 py-3 font-medium text-[#1f1f1f] outline-none transition-all focus:border-[#00BCD4] focus:ring-2 focus:ring-[#00BCD4]/20"
           >
             <option value="">--</option>
             {content.contactForm.projectTypes.map((type) => (
@@ -230,26 +230,28 @@ export function ContactModal({ onChatClick }: ContactModalProps) {
             rows={4}
             disabled={isSubmitting}
             placeholder={content.contactForm.descriptionPlaceholder}
-            className="w-full resize-none rounded-lg border border-black/10 bg-white px-4 py-3 font-medium text-[#1f1f1f] outline-none transition-all placeholder:text-[#7a7a7a] focus:border-[#00BCD4] focus:ring-2 focus:ring-[#00BCD4]/20"
+            className="w-full resize-none rounded-[12px] border border-black/10 bg-white px-4 py-3 font-medium text-[#1f1f1f] outline-none transition-all placeholder:text-[#7a7a7a] focus:border-[#00BCD4] focus:ring-2 focus:ring-[#00BCD4]/20"
           />
         </div>
 
         {/* Submit Button */}
         {submitError && (
           <p
-            className="rounded-xl border border-red-500/30 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700"
+            className="rounded-[12px] border border-red-500/30 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700"
             role="alert"
             aria-live="polite"
           >
             {submitError}
           </p>
         )}
+        <PrivacyNote kind="form" className="text-white/80" />
         <button
           type="submit"
           disabled={isSubmitting}
           className={cn(
             "w-full px-8 py-3.5 text-sm font-semibold tracking-[0.08em] disabled:cursor-not-allowed disabled:opacity-50",
-            landingPrimaryBlueButtonClass
+            landingPrimaryBlueButtonClass,
+            "rounded-full"
           )}
         >
           {isSubmitting ? (
@@ -270,7 +272,7 @@ export function ContactModal({ onChatClick }: ContactModalProps) {
           <p className="mb-4 text-sm font-medium text-neutral-600">{content.contactForm.chatPrompt}</p>
           <button
             onClick={onChatClick}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#00BCD4] px-6 py-3 text-sm font-semibold tracking-[0.08em] text-[#18181b] uppercase shadow-[0_10px_20px_rgba(15,23,42,0.2)] transition-all hover:-translate-y-0.5 hover:bg-[#00BCD4] hover:shadow-[0_14px_26px_rgba(15,23,42,0.25)]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#00BCD4] px-6 py-3 text-sm font-semibold tracking-[0.08em] text-[#18181b] uppercase shadow-[0_10px_20px_rgba(15,23,42,0.2)] transition-all hover:-translate-y-0.5 hover:bg-[#00BCD4] hover:shadow-[0_14px_26px_rgba(15,23,42,0.25)]"
           >
             <MessageSquare size={20} />
             Chat

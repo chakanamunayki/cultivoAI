@@ -132,3 +132,15 @@ export function buildFamilyMetadata(locale: Locale) {
     twitter: { ...site.twitter, title: shareTitle, description },
   } satisfies Metadata;
 }
+
+/** Metadata for /privacy. Kept out of search until the text has had its legal review. */
+export function buildPrivacyMetadata(locale: Locale) {
+  return {
+    title: locale === "en" ? "Privacy policy" : "Política de privacidad",
+    description:
+      locale === "en"
+        ? "What Cultivo Labs does with the details you leave on this site."
+        : "Qué hace Cultivo Labs con los datos que dejas en este sitio.",
+    robots: { index: false, follow: true },
+  } satisfies Metadata;
+}

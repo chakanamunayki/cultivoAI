@@ -68,6 +68,8 @@ export function resolveCatalogKey(
 // the Cultivo Labs rework), which the model can still emit.
 export const SERVICE_ALIASES: Record<string, string> = {
   // -> Data, knowledge and AI systems
+  "project brain": "company-brain",
+  "cerebro del proyecto": "company-brain",
   "company brain": "company-brain",
   "decision and automation": "company-brain",
   "sistemas de decision": "company-brain",
@@ -127,6 +129,8 @@ export const SERVICE_ALIASES: Record<string, string> = {
 // Values are project keys: the animationKey, or project-<index> for a project
 // that has none (see the caller in src/app/page.tsx).
 export const PROJECT_ALIASES: Record<string, string> = {
+  "project brain": "company-brain",
+  "cerebro del proyecto": "company-brain",
   "company brain": "company-brain",
   "protocol ip": "company-brain",
   "ip de los protocolos": "company-brain",

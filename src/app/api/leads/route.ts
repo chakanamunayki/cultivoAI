@@ -6,6 +6,7 @@
 
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
+import { PRIVACY_VERSION } from "@/content/privacy";
 import {
   calculateQualificationScore,
   getQualificationLevel,
@@ -104,6 +105,8 @@ export async function POST(request: Request) {
       email,
       source: clean(body.source) || "chatbot",
       language: body.preferredLanguage || "es",
+      // Which privacy text the visitor accepted, as proof (Ley 1581, art. 12).
+      privacyNotice: PRIVACY_VERSION,
       ...(clean(body.company) ? { company: clean(body.company) } : {}),
       ...(clean(body.phone) ? { phone: clean(body.phone) } : {}),
       ...(clean(body.whatsapp) ? { whatsapp: clean(body.whatsapp) } : {}),

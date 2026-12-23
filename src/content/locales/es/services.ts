@@ -47,16 +47,16 @@ export const esServicesContent: Pick<
       title: "Sistemas de datos, conocimiento e IA",
       eng: "Data, knowledge and AI systems",
       description:
-        "Un cerebro compartido para tu proyecto: tu conocimiento, el negocio y el mercado, tus datos y tus decisiones. Protocolos protegidos y datos ordenados, con IA donde de verdad ayuda.",
+        "Un cerebro del proyecto: tu conocimiento, el negocio y el mercado, tus datos y tus decisiones. Protocolos protegidos y datos ordenados, con IA donde de verdad ayuda.",
       details: [
-        "Un cerebro compartido con acceso por rol: cada persona ve su parte, y quien dirige ve el panorama completo.",
+        "Un cerebro del proyecto con acceso por rol: cada persona ve su parte, y quien dirige ve el panorama completo.",
         "Datos de campo, laboratorio y sensores ordenados en vistas para decidir.",
         "Háblale por WhatsApp o Telegram: pregunta, registra notas de campo y recibe el siguiente paso.",
       ],
       animationKey: "company-brain",
       modal: {
         whatItMeans:
-          "Un cerebro compartido y protegido, construido sobre lo que tu proyecto de verdad sabe: protocolos y procesos, datos de campo y laboratorio, conocimiento del negocio y del mercado, historia. Encima, los dashboards, automatizaciones y asistentes que lo convierten en decisiones diarias.",
+          "Un cerebro del proyecto protegido, construido sobre lo que tu proyecto de verdad sabe: protocolos y procesos, datos de campo y laboratorio, conocimiento del negocio y del mercado, historia. Encima, los dashboards, automatizaciones y asistentes que lo convierten en decisiones diarias.",
         whyItMatters:
           "Tu conocimiento suele ser tu activo más valioso, y hoy vive en PDFs, en la cabeza de las personas y en WhatsApp. Cuando alguien se va, se va con esa persona. Y la mayoría de la gente no va a abrir otro dashboard, así que el cerebro llega a la app de chat que ya usa. Construí exactamente esta capa para un proyecto de biotecnología y agricultura vertical, y se vuelve más útil cada día que el equipo la usa.",
         whatsIncluded: [
@@ -95,7 +95,7 @@ export const esServicesContent: Pick<
           "Un buen trabajo que no se puede demostrar es difícil de financiar y de vender. Compradores de carbono, inversores de impacto y fondos piden evidencia. Un registro limpio y auditable convierte tu trabajo en algo a lo que pueden decir que sí.",
         whatsIncluded: [
           "Definición de qué medir y por qué, según quién lo va a leer",
-          "Captura de datos de campo: parcelas, siembras, supervivencia, suelo, fotos, GPS",
+          "Captura de datos de campo: lotes, siembras, supervivencia, suelo, fotos, GPS",
           "Flujos de MRV para carbono y biochar",
           "Reportes y dashboards para financiadores, compradores y socios",
           "Un solo historial auditable, listo para verificación",

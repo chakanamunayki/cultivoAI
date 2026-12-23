@@ -43,12 +43,12 @@ const COPY: Record<
   }
 > = {
   es: {
-    aria: "Animación de ejemplo: una nota de voz, una foto de cuaderno, una fila de hoja de cálculo y una lectura de sensor llegan desordenadas y se ordenan en un solo registro. El protocolo queda bajo llave. Al final alguien pregunta qué parcelas necesitan resiembra y la IA responde con esos datos: la parcela P4.",
+    aria: "Animación de ejemplo: una nota de voz, una foto de cuaderno, una fila de hoja de cálculo y una lectura de sensor llegan desordenadas y se ordenan en un solo registro. El protocolo queda bajo llave. Al final alguien pregunta qué lotes necesitan resiembra y la IA responde con esos datos: el lote P4.",
     title: "Un solo lugar",
     sources: ["Foto de cuaderno", "Nota de voz", "Hoja de cálculo", "Sensor"],
     protocol: "Protocolo",
     facts: ["Plántulas secas", "9 de 20 vivos", "Suelo seco"],
-    question: "¿Qué parcelas necesitan resiembra?",
+    question: "¿Qué lotes necesitan resiembra?",
   },
   en: {
     aria: "Sample animation: a voice note, a notebook photo, a spreadsheet row and a sensor reading arrive scattered and are sorted into one record. The protocol is locked. At the end someone asks which plots need replanting and the AI answers from those rows: plot P4.",

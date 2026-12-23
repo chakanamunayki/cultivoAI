@@ -6,6 +6,7 @@ import { useModal } from "@/components/landing/ui/modal-provider";
 import { PartnershipModal } from "@/components/landing/ui/partnership-modal";
 import { ProjectModal } from "@/components/landing/ui/project-modal";
 import { ServiceModal } from "@/components/landing/ui/service-modal";
+import { TalkModal } from "@/components/landing/ui/talk-modal";
 import { TeamMemberModal } from "@/components/landing/ui/team-member-modal";
 import type { ChatContext, Partnership, Project, Service, TeamMember } from "@/content/types";
 
@@ -17,8 +18,9 @@ interface ModalRendererProps {
 }
 
 export function ModalRenderer({ onOpenContact, onChatClick, onOpenChatWithContext }: ModalRendererProps) {
-  const { modalData, closeModal, isOpen } = useModal();
-  const modalSize = modalData.type === "project" ? "wide" : "default";
+  const { modalData, closeModal, isOpen, openContactModal } = useModal();
+  const modalSize =
+    modalData.type === "project" ? "wide" : modalData.type === "talk" ? "narrow" : "default";
   const modalVariant = modalData.type === "teamMember" ? "soft" : "softDark";
 
   const renderContent = () => {
@@ -47,6 +49,13 @@ export function ModalRenderer({ onOpenContact, onChatClick, onOpenChatWithContex
         );
       case "contact":
         return <ContactModal {...(onChatClick && { onChatClick })} />;
+      case "talk":
+        return (
+          <TalkModal
+            onOpenForm={openContactModal}
+            {...(onChatClick && { onOpenAssistant: onChatClick })}
+          />
+        );
       case "teamMember":
         return (
           <TeamMemberModal

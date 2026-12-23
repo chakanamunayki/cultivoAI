@@ -376,6 +376,23 @@ export interface UiLabels {
     panelHeadline: string;
   };
   directContact: string;
+  privacy: {
+    link: string;
+    formNote: string;
+    chatNote: string;
+    back: string;
+  };
+  /** The "Let's talk" panel. */
+  talk: {
+    title: string;
+    subtitle: string;
+    whatsappTitle: string;
+    whatsappDetail: string;
+    formTitle: string;
+    formDetail: string;
+    assistantTitle: string;
+    assistantDetail: string;
+  };
   chatWidget: {
     bookCallTitle: string;
     voiceButton: string;
@@ -387,7 +404,6 @@ export interface UiLabels {
   };
   closeModalAria: string;
   openWhatsAppAria: string;
-  openChatAria: string;
   closeChatAria: string;
   /** Section headings shared by the service, project and partnership modals. */
   detail: {
@@ -405,6 +421,7 @@ export interface UiLabels {
   teamMemberCta: string;
   watchVideo: string;
   seeMore: string;
+  seeLess: string;
   viewDetails: string;
   bookCall: string;
   aboutNote: string;

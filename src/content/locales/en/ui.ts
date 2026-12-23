@@ -11,6 +11,22 @@ export const enUi: UiLabels = {
     panelHeadline: "Let's build something useful together",
   },
   directContact: "Direct contact",
+  privacy: {
+    link: "Privacy policy",
+    formNote: "By sending this, you allow Paul to use your details to reply to you.",
+    chatNote: "An AI answers here. Your messages go through outside providers.",
+    back: "Back to the site",
+  },
+  talk: {
+    title: "Let's talk",
+    subtitle: "Pick whichever suits you. WhatsApp and the form both reach me, Paul.",
+    whatsappTitle: "Message me on WhatsApp",
+    whatsappDetail: "The most direct way to reach me.",
+    formTitle: "Leave your details",
+    formDetail: "Tell me what you have in mind and I'll get back to you.",
+    assistantTitle: "Ask the assistant",
+    assistantDetail: "An AI that answers questions about my work. It can make mistakes.",
+  },
   chatWidget: {
     bookCallTitle: "Book a 15-minute project chat",
     voiceButton: "VOICE",
@@ -22,7 +38,6 @@ export const enUi: UiLabels = {
   },
   closeModalAria: "Close",
   openWhatsAppAria: "Open WhatsApp",
-  openChatAria: "Open chat",
   closeChatAria: "Close chat",
   detail: {
     whatItMeans: "What it means",
@@ -39,6 +54,7 @@ export const enUi: UiLabels = {
   teamMemberCta: "Let's talk",
   watchVideo: "Watch video",
   seeMore: "See more",
+  seeLess: "See less",
   viewDetails: "View details",
   bookCall: "Book a 15-minute call",
   aboutNote: "Note",
@@ -58,6 +74,6 @@ export const enUi: UiLabels = {
     errorName: "Please enter your name.",
     errorEmail: "Please enter a valid email.",
     errorProjectType: "Please select a project type.",
-    errorGeneric: "There was an error submitting the form. Please try again.",
+    errorGeneric: "There was an error submitting the form. Please try again, or message me on WhatsApp.",
   },
 };
