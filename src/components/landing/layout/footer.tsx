@@ -153,8 +153,9 @@ export function Footer({ onContactClick, onScrollTo }: FooterProps) {
       </div>
 
       {/* Copyright */}
-      <div className="border-t border-white/10 p-6">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      {/* The bottom padding keeps this clear of the floating contact buttons. */}
+      <div className="border-t border-white/10 px-6 pt-6 pb-24">
+        <div className="max-w-6xl mx-auto flex flex-col items-start gap-3">
           <p className="text-neutral-400 text-xs md:text-sm font-bold uppercase">
             {content.footer.copyright}
           </p>
