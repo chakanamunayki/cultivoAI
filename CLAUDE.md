@@ -276,18 +276,7 @@ src/
 │   │   │   ├── route.ts          # Backend AI (OpenRouter)
 │   │   │   ├── openrouter/route.ts # Landing chat widget endpoint
 │   │   │   └── conversations/    # Conversation logging
-│   │   ├── leads/route.ts        # Lead capture API
-│   │   └── admin/                # Admin API routes
-│   │       ├── stats/route.ts    # Dashboard statistics
-│   │       ├── leads/            # Lead management
-│   │       ├── conversations/    # Conversation metrics
-│   │       └── export/route.ts   # CSV/JSON export
-│   ├── admin/                    # Admin dashboard (Phase 4)
-│   │   ├── layout.tsx            # Admin layout with nav
-│   │   ├── page.tsx              # Dashboard overview
-│   │   ├── leads/                # Lead management pages
-│   │   ├── conversations/        # Conversation analytics
-│   │   └── export/               # Export functionality
+│   │   └── leads/route.ts        # Lead capture API
 │   ├── dashboard/                # User dashboard
 │   │   └── page.tsx              # User dashboard page
 │   ├── page.tsx                  # Landing page
@@ -305,13 +294,9 @@ src/
 ├── content/
 │   ├── es.ts                     # Spanish content
 │   ├── en.ts                     # English content
-│   ├── admin.ts                  # Admin dashboard content (ES/EN)
 │   └── types.ts                  # Content type definitions
-├── types/
-│   └── admin.ts                  # Admin TypeScript types
 ├── hooks/
-│   ├── use-locale.ts             # Language detection hook
-│   └── use-admin-content.ts      # Admin content hook
+│   └── use-locale.ts             # Language detection hook
 └── lib/
     ├── auth.ts                   # Better Auth config
     ├── auth-client.ts            # Auth client hooks

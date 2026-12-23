@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { auth } from "@/lib/auth";
 
 type StatusLevel = "ok" | "warn" | "error";
 
@@ -31,10 +32,22 @@ interface DiagnosticsResponse {
   overallStatus: StatusLevel;
 }
 
-// This endpoint is intentionally public (no auth required) because it's used
-// by the setup checklist on the homepage before users are logged in.
-// It only returns boolean flags about configuration status, not sensitive data.
+// Lists which services are configured, so it needs a login. Only the dashboard
+// uses it, and that page is already behind one. With no database there are no
+// sessions, so it stays closed.
+async function isLoggedIn(req: Request): Promise<boolean> {
+  try {
+    return Boolean(await auth.api.getSession({ headers: req.headers }));
+  } catch {
+    return false;
+  }
+}
+
 export async function GET(req: Request) {
+  if (!(await isLoggedIn(req))) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   const env = {
     POSTGRES_URL: Boolean(process.env.POSTGRES_URL),
     BETTER_AUTH_SECRET: Boolean(process.env.BETTER_AUTH_SECRET),
