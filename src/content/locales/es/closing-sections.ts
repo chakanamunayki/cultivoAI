@@ -30,7 +30,7 @@ export const esClosingSectionsContent: Pick<
         icon: "Hammer",
         title: "LAS MANOS EN LA TIERRA",
         description:
-          "No te paso a un equipo junior. Lo diseño, lo construyo y voy al terreno. Primera versión rápido, y luego mejor con el uso real.",
+          "Trabajas directamente conmigo. Lo diseño, lo construyo y voy al terreno. Primera versión rápido, y luego mejor con el uso real.",
       },
     ],
     closing: "No soy neutral sobre lo que construyo.",
@@ -114,7 +114,7 @@ export const esClosingSectionsContent: Pick<
       booking:
         "Genial. Podemos agendar una llamada de 15 minutos con Paul. Cuéntame un poco en qué estás trabajando y lo dejo listo.",
       story:
-        "Paul es un cofundador de startups que ha lanzado productos a más de 70 países y construyó solo toda la plataforma de un proyecto de biotecnología y agricultura vertical. Trabajas directo con nosotros, sin intermediarios. ¿Qué te gustaría saber?",
+        "Paul es un cofundador de startups que ha lanzado productos a más de 70 países y construyó toda la plataforma de un proyecto de biotecnología y agricultura vertical. Trabajas directamente con nosotros. ¿Qué te gustaría saber?",
       service:
         "Genial, te interesa {service}. Con gusto te lo explico. ¿Qué te gustaría saber?",
       partnership:

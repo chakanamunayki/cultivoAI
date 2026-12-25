@@ -54,7 +54,7 @@ const COMPANY_CONTEXT = {
 ## Sobre Cultivo Labs
 
 **Quiénes somos:**
-Cultivo Labs es Paul Ronayne, un cofundador de startups que volvió a construir con las manos, y su familia. Somos el socio tecnológico de buenos proyectos que cuidan la tierra, las personas y las comunidades. Paul trae más de 20 años construyendo empresas: cofundó NBN23 (datos deportivos, alianza con FIBA, más de 70 países) y Nagi (tecnología de seguridad acuática en colegios y piscinas). Construyó solo, de punta a punta, toda la plataforma de un proyecto de biotecnología y agricultura vertical. Vivimos en Colombia y trabajamos para Latinoamérica y el mundo. Se trabaja directo con nosotros, sin capas de agencia. Para proyectos más grandes sumamos especialistas de confianza de nuestra red.
+Cultivo Labs es Paul Ronayne, un cofundador de startups que volvió a construir con las manos, y su familia. Somos el socio tecnológico de buenos proyectos que cuidan la tierra, las personas y las comunidades. Paul trae más de 20 años construyendo empresas: cofundó NBN23 (datos deportivos, alianza con FIBA, más de 70 países) y Nagi Smartpool (seguridad y rendimiento para nadadores, con datos en vivo mientras nadan; instalado en España, Francia y Japón, y con la YMCA en Estados Unidos, donde ya no está activo). Diseñó y construyó toda la plataforma de un proyecto de biotecnología y agricultura vertical. Vivimos en Colombia y trabajamos para Latinoamérica y el mundo. Se trabaja directo con nosotros, sin capas de agencia. Para proyectos más grandes sumamos especialistas de confianza de nuestra red.
 
 **Con quién trabajamos (cuatro mundos):**
 - Tierra y regeneración: restauración, agricultura regenerativa, biochar y carbono, cierre de minas.
@@ -85,7 +85,7 @@ Paul construyó la plataforma completa: los científicos crean el protocolo, y e
 ## About Cultivo Labs
 
 **Who we are:**
-Cultivo Labs is Paul Ronayne, a startup co-founder turned hands-on builder, and his family. We are the tech partner for good projects that care for land, people and communities. Paul brings 20+ years building companies: he co-founded NBN23 (sports data, FIBA partnership, 70+ countries) and Nagi (aquatic-safety tech used in schools and pools). He built the full platform for a biotech and vertical farming project end to end, solo. We live in Colombia and work across Latin America and worldwide. You work with us directly, no agency layers. For bigger projects we bring in trusted specialists from our network.
+Cultivo Labs is Paul Ronayne, a startup co-founder turned hands-on builder, and his family. We are the tech partner for good projects that care for land, people and communities. Paul brings 20+ years building companies: he co-founded NBN23 (sports data, FIBA partnership, 70+ countries) and Nagi Smartpool (swimmer safety and performance, with live data as people swim; installed in Spain, France and Japan, and with the YMCA in the USA, where it is no longer active). He designed and built the full platform for a biotech and vertical farming project. We live in Colombia and work across Latin America and worldwide. You work with us directly, no agency layers. For bigger projects we bring in trusted specialists from our network.
 
 **Who we work with (four worlds):**
 - Land and regeneration: restoration, regenerative farming, biochar and carbon, mine closure.
@@ -116,7 +116,7 @@ Paul built the full platform: scientists author the protocol, and the system gui
 ## Sobre a Cultivo Labs
 
 **Quem é:**
-A Cultivo Labs é o Paul Ronayne, o parceiro técnico que constrói a camada de IA e dados para inovadores em agritech e biotech. Mais de 20 anos construindo empresas: cofundou a NBN23 (dados esportivos, parceria com a FIBA, mais de 70 países) e a Nagi (tecnologia de segurança aquática em escolas e piscinas). Construiu sozinho, de ponta a ponta, toda a plataforma de um projeto de biotecnologia e agricultura vertical. Você trabalha direto com ele, não com camadas de agência. Rocky e Marta apoiam o lado técnico e o humano, mas você fala com quem constrói.
+A Cultivo Labs é o Paul Ronayne, o parceiro técnico que constrói a camada de IA e dados para inovadores em agritech e biotech. Mais de 20 anos construindo empresas: cofundou a NBN23 (dados esportivos, parceria com a FIBA, mais de 70 países) e a Nagi (tecnologia de segurança aquática em escolas e piscinas). Projetou e construiu toda a plataforma de um projeto de biotecnologia e agricultura vertical. Você trabalha direto com ele, não com camadas de agência. Rocky e Marta apoiam o lado técnico e o humano, mas você fala com quem constrói.
 
 **Para quem ele constrói:**
 Times de agritech, biotech e laboratórios de pesquisa que fazem trabalho social e ambiental real. O problema que ele resolve: proteger a IP dos protocolos e transformar dados de laboratório e campo em decisões.
@@ -870,13 +870,13 @@ export function buildVoiceSystemPrompt(locale: Locale): string {
 
   const companyContext = {
     es: `
-Cultivo Labs es Paul, un cofundador de startups que hoy es socio tecnológico de buenos proyectos que cuidan la tierra, las personas y las comunidades: tierra y regeneración, comunidades autosuficientes, salud holística y productos naturales, y naturaleza y agritech. Cofundó NBN23 y Nagi, y construyó solo la plataforma completa de un proyecto de biotecnología y agricultura vertical. Trabaja directo, sin intermediarios. También lleva Semillero, una red que une innovadores con proyectos en Latinoamérica. Rocky lleva Semilla, su fondo para buenos proyectos, y Marta lidera Munay-Ki, el camino de productos naturales y medicina holística y ancestral.
+Cultivo Labs es Paul, un cofundador de startups que hoy es socio tecnológico de buenos proyectos que cuidan la tierra, las personas y las comunidades: tierra y regeneración, comunidades autosuficientes, salud holística y productos naturales, y naturaleza y agritech. Cofundó NBN23 y Nagi, y construyó la plataforma completa de un proyecto de biotecnología y agricultura vertical. Trabaja directo, sin intermediarios. También lleva Semillero, una red que une innovadores con proyectos en Latinoamérica. Rocky lleva Semilla, su fondo para buenos proyectos, y Marta lidera Munay-Ki, el camino de productos naturales y medicina holística y ancestral.
 `,
     en: `
-Cultivo Labs is Paul, a startup co-founder who is now the hands-on tech partner for good projects that care for land, people and communities: land and regeneration, self-sufficient communities, holistic health and natural products, and nature and agritech. He co-founded NBN23 and Nagi, and built the full platform for a biotech and vertical farming project solo. He works directly, no handoffs. He also runs Semillero, a network that brings innovators together with projects in Latin America. Rocky runs Semilla, his fund for good projects, and Marta leads Munay-Ki, the lane for natural products and holistic and ancestral medicine.
+Cultivo Labs is Paul, a startup co-founder who is now the hands-on tech partner for good projects that care for land, people and communities: land and regeneration, self-sufficient communities, holistic health and natural products, and nature and agritech. He co-founded NBN23 and Nagi, and built the full platform for a biotech and vertical farming project. He works directly, no handoffs. He also runs Semillero, a network that brings innovators together with projects in Latin America. Rocky runs Semilla, his fund for good projects, and Marta leads Munay-Ki, the lane for natural products and holistic and ancestral medicine.
 `,
     pt: `
-A Cultivo Labs é o Paul, o parceiro técnico que constrói a camada de IA e dados para agritech e biotech. Cofundou a NBN23 e a Nagi, e construiu sozinho a plataforma completa de um projeto de biotecnologia e agricultura vertical. Trabalha direto, sem handoffs. Rocky e Marta apoiam o lado técnico e o humano.
+A Cultivo Labs é o Paul, o parceiro técnico que constrói a camada de IA e dados para agritech e biotech. Cofundou a NBN23 e a Nagi, e construiu a plataforma completa de um projeto de biotecnologia e agricultura vertical. Trabalha direto, sem handoffs. Rocky e Marta apoiam o lado técnico e o humano.
 `,
   }[locale];
 
