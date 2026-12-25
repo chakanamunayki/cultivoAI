@@ -12,7 +12,7 @@ export const esAbout: AboutCopy = {
       body: "Soy Paul. Llevo más de 20 años creando tecnología y empresas. Hoy quiero dedicar esa experiencia a buenos proyectos con buena gente: quienes cuidan la tierra y la salud humana de forma natural. Trabajas directamente conmigo. Diseño la solución, programo el software y voy al terreno a ver cómo se usa. Empezamos con una primera versión pequeña que funcione y la mejoramos paso a paso.",
       facts: [
         { name: "NBN23", text: "Cofundador. Datos deportivos con FIBA, en más de 70 países." },
-        { name: "Nagi Smartpool", text: "Cofundador. Seguridad y rendimiento para nadadores, con datos en vivo mientras nadan. Instalado en España, Francia y Japón, y con la YMCA en Estados Unidos." },
+        { name: "Nagi Smartpool", text: "Cofundador. Seguridad y rendimiento para nadadores, con datos en vivo mientras nadan. 1 millón de sesiones de natación, con piscinas en España, Francia, Japón y Arabia Saudita." },
         { name: "Biotecnología y agricultura vertical, Colombia", text: "Diseñé y construí la plataforma completa." },
       ],
       familyLink: "Conoce a la familia",
@@ -24,7 +24,7 @@ export const esAbout: AboutCopy = {
         name: "Paul Ronayne",
         title: "Fundador. Constructor de startups. Con las manos en la tierra.",
         description:
-          "Más de 20 años construyendo empresas. Cofundé NBN23, una plataforma de datos deportivos con FIBA en más de 70 países, y Nagi, tecnología de seguridad y rendimiento para nadadores con datos en vivo, instalada en Europa, Japón y Estados Unidos. Hoy vivo en Colombia y construyo tecnología para proyectos que cuidan la tierra, las personas y las comunidades.",
+          "Más de 20 años construyendo empresas. Cofundé NBN23, una plataforma de datos deportivos con FIBA en más de 70 países, y Nagi, tecnología de seguridad y rendimiento para nadadores con datos en vivo, usada en España, Francia, Japón y Arabia Saudita. Hoy vivo en Colombia y construyo tecnología para proyectos que cuidan la tierra, las personas y las comunidades.",
         imageUrl: "/landing/photos/team/paul.jpg",
         accentColor: "bg-primary",
         shadowColor: "bg-black",
@@ -36,7 +36,7 @@ export const esAbout: AboutCopy = {
             {
               title: "De dónde vengo",
               content:
-                "Veinte años cofundando y construyendo empresas: NBN23 (datos deportivos, socio de FIBA, más de 70 países) y Nagi (seguridad y rendimiento para nadadores, con datos en vivo mientras nadan). Nagi ha salido en la televisión nacional española y se ha instalado en España, Francia y Japón, y con la YMCA en Estados Unidos.",
+                "Veinte años cofundando y construyendo empresas: NBN23 (datos deportivos, socio de FIBA, más de 70 países) y Nagi (seguridad y rendimiento para nadadores, con datos en vivo mientras nadan). Nagi ya suma 1 millón de sesiones de natación, con piscinas en España, Francia, Japón y Arabia Saudita, y es parte de la red de piscinas inteligentes de la federación española de natación. También lo instalamos con la YMCA en Estados Unidos, y ha salido en la televisión nacional española.",
             },
             {
               title: "Qué hago hoy",
