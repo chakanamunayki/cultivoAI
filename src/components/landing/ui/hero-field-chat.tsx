@@ -64,7 +64,7 @@ function Messages({ story, brainName, active }: MessagesProps) {
       >
         <p className="text-[13px] font-semibold text-[#a3501f]">{story.noteFrom}</p>
         <p>{story.note}</p>
-        <p className="text-right text-[11px] text-[#667781]">{story.time}</p>
+        <p className="text-right text-[11px] text-[#54656f]">{story.time}</p>
       </div>
       <div
         className={cn(
@@ -74,7 +74,7 @@ function Messages({ story, brainName, active }: MessagesProps) {
       >
         <p className="text-[13px] font-semibold text-[#00695c]">{brainName}</p>
         <p>{story.reply}</p>
-        <p className="flex items-center justify-end gap-1 text-[11px] text-[#667781]">
+        <p className="flex items-center justify-end gap-1 text-[11px] text-[#54656f]">
           {story.time}
           <CheckCheck size={14} className="text-[#53bdeb]" />
         </p>
