@@ -12,7 +12,7 @@ export const enAbout: AboutCopy = {
       body: "I'm Paul. I've been building technology and companies for over 20 years. Now I want to put that experience into good projects with good people: those who care for the land and for human health in a natural way. You'll work with me directly. I design the solution, write the software and come out to the field to see it used. We start with a small first version that works, then improve it step by step.",
       facts: [
         { name: "NBN23", text: "Co-founder. Sports data with FIBA, used in 70+ countries." },
-        { name: "Nagi Smartpool", text: "Co-founder. Swimmer safety and performance, with live data as people swim. Installed in Spain, France and Japan, and with the YMCA in the USA." },
+        { name: "Nagi Smartpool", text: "Co-founder. Swimmer safety and performance, with live data as people swim. 1 million swimming sessions, with pools in Spain, France, Japan and Saudi Arabia." },
         { name: "Biotech and vertical farming, Colombia", text: "Designed and built the full platform." },
       ],
       familyLink: "Meet the family",
@@ -24,7 +24,7 @@ export const enAbout: AboutCopy = {
         name: "Paul Ronayne",
         title: "Founder. Startup builder. Hands in the soil.",
         description:
-          "20+ years building companies. I co-founded NBN23, a sports-data platform with FIBA in 70+ countries, and Nagi, swimmer safety and performance tech with live data, installed in Europe, Japan and the USA. Today I live in Colombia and build tech for projects that care for land, people and communities.",
+          "20+ years building companies. I co-founded NBN23, a sports-data platform with FIBA in 70+ countries, and Nagi, swimmer safety and performance tech with live data, used in Spain, France, Japan and Saudi Arabia. Today I live in Colombia and build tech for projects that care for land, people and communities.",
         imageUrl: "/landing/photos/team/paul.jpg",
         accentColor: "bg-primary",
         shadowColor: "bg-black",
@@ -36,7 +36,7 @@ export const enAbout: AboutCopy = {
             {
               title: "Where I come from",
               content:
-                "Twenty years co-founding and building companies: NBN23 (sports data, FIBA partner, 70+ countries) and Nagi (swimmer safety and performance, with live data as people swim). Nagi has been on national Spanish TV and installed in Spain, France and Japan, and with the YMCA in the USA.",
+                "Twenty years co-founding and building companies: NBN23 (sports data, FIBA partner, 70+ countries) and Nagi (swimmer safety and performance, with live data as people swim). Nagi has recorded 1 million swimming sessions, with pools in Spain, France, Japan and Saudi Arabia, and is part of the Spanish swimming federation's smart pool network. We also installed it with the YMCA in the USA, and it has been on national Spanish TV.",
             },
             {
               title: "What I do now",
