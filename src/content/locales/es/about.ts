@@ -8,12 +8,12 @@ export const esAbout: AboutCopy = {
     viewMoreLabel: "Ver más",
     footerNote: "**Para proyectos más grandes sumo especialistas de confianza de mi red.**",
     founder: {
-      title: "Quién lo construye",
-      body: "Soy Paul. Diseño el software, lo programo y voy al terreno a ver cómo se usa. Sin gestores de cuenta ni equipo junior de por medio.",
+      title: "Con quién vas a trabajar",
+      body: "Soy Paul. Llevo más de 20 años creando tecnología y empresas, y hoy quiero dedicar esa experiencia a buenos proyectos, con buena gente. Trabajas directamente conmigo. Diseño el software, lo programo y voy al terreno a ver cómo se usa.",
       facts: [
         { name: "NBN23", text: "Cofundador. Datos deportivos con FIBA, en más de 70 países." },
-        { name: "Nagi", text: "Cofundador. Seguridad acuática en colegios y piscinas." },
-        { name: "Biotecnología y agricultura vertical, Colombia", text: "Construí toda la plataforma yo solo." },
+        { name: "Nagi Smartpool", text: "Cofundador. Seguridad y rendimiento para nadadores, con datos en vivo mientras nadan. Instalado en España, Francia y Japón, y con la YMCA en Estados Unidos." },
+        { name: "Biotecnología y agricultura vertical, Colombia", text: "Diseñé y construí la plataforma completa." },
       ],
       familyLink: "Conoce a la familia",
       backLink: "Volver al inicio",
@@ -24,7 +24,7 @@ export const esAbout: AboutCopy = {
         name: "Paul Ronayne",
         title: "Fundador. Constructor de startups. Con las manos en la tierra.",
         description:
-          "Más de 20 años construyendo empresas. Cofundé NBN23, una plataforma de datos deportivos con FIBA en más de 70 países, y Nagi, tecnología de seguridad acuática usada en colegios y piscinas. Hoy vivo en Colombia y construyo tecnología para proyectos que cuidan la tierra, las personas y las comunidades.",
+          "Más de 20 años construyendo empresas. Cofundé NBN23, una plataforma de datos deportivos con FIBA en más de 70 países, y Nagi, tecnología de seguridad y rendimiento para nadadores con datos en vivo, instalada en Europa, Japón y Estados Unidos. Hoy vivo en Colombia y construyo tecnología para proyectos que cuidan la tierra, las personas y las comunidades.",
         imageUrl: "/landing/photos/team/paul.jpg",
         accentColor: "bg-primary",
         shadowColor: "bg-black",
@@ -36,17 +36,17 @@ export const esAbout: AboutCopy = {
             {
               title: "De dónde vengo",
               content:
-                "Veinte años cofundando y construyendo empresas: NBN23 (datos deportivos, socio de FIBA, más de 70 países) y Nagi (tecnología de seguridad y rendimiento acuático, en la televisión nacional española, usada en colegios y piscinas).",
+                "Veinte años cofundando y construyendo empresas: NBN23 (datos deportivos, socio de FIBA, más de 70 países) y Nagi (seguridad y rendimiento para nadadores, con datos en vivo mientras nadan). Nagi ha salido en la televisión nacional española y se ha instalado en España, Francia y Japón, y con la YMCA en Estados Unidos.",
             },
             {
               title: "Qué hago hoy",
               content:
-                "Vivo en Colombia y construyo la tecnología detrás de los buenos proyectos: software, sistemas de datos y conocimiento, registros de impacto y el caso de negocio para inversores. Construí solo, de punta a punta, la plataforma completa de un proyecto de biotecnología y agricultura vertical.",
+                "Vivo en Colombia y construyo la tecnología detrás de los buenos proyectos: software, sistemas de datos y conocimiento, registros de impacto y el caso de negocio para inversores. Diseñé y construí la plataforma completa de un proyecto de biotecnología y agricultura vertical.",
             },
             {
               title: "Cómo trabajo",
               content:
-                "Lo diseño, lo construyo y voy al terreno. Sin gestores de cuenta, sin equipo junior. Primera versión rápido, y luego mejor con el uso real.",
+                "Trabajas directamente conmigo. Lo diseño, lo construyo y voy al terreno. Si un proyecto necesita más manos, sumo especialistas de confianza. Primera versión rápido, y luego mejor con el uso real.",
             },
             {
               title: "Con quién trabajo",

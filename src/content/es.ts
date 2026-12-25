@@ -102,7 +102,7 @@ export const es: SiteContent = {
   whyUs: {
     notTitle: "Lo que NO soy",
     notItems: [
-      "Una agencia grande con traspasos y un equipo junior.",
+      "Una agencia grande que te pasa de una persona a otra.",
       "Un consultor que vende la moda del momento.",
       "Alguien que complica las cosas a propósito.",
     ],

@@ -102,7 +102,7 @@ export const en: SiteContent = {
   whyUs: {
     notTitle: "What I'm NOT",
     notItems: [
-      "A big agency with handoffs and junior delivery.",
+      "A big agency that passes you from person to person.",
       "A hype-driven consultant selling you a trend.",
       "Someone who makes things sound complicated on purpose.",
     ],

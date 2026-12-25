@@ -56,7 +56,7 @@ export const pt: SiteContent = {
   whyUs: {
     notTitle: "O que NÃO somos",
     notItems: [
-      "Uma agência grande com handoffs e entrega júnior.",
+      "Uma agência grande que passa você de uma pessoa para outra.",
       "Consultores guiados por hype vendendo uma tendência.",
       "Um time que faz você se sentir confuso de propósito.",
     ],

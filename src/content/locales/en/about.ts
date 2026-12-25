@@ -8,12 +8,12 @@ export const enAbout: AboutCopy = {
     viewMoreLabel: "View more",
     footerNote: "**For bigger projects I bring in trusted specialists from my network.**",
     founder: {
-      title: "Who builds it",
-      body: "I'm Paul. I design the software, write it and come out to the field to see it used. There's no account manager and no junior team in between.",
+      title: "Who you'll work with",
+      body: "I'm Paul. I've been building technology and companies for over 20 years, and now I want to put that experience into good projects, with good people. You'll work with me directly. I design the software, write it and come out to the field to see it used.",
       facts: [
         { name: "NBN23", text: "Co-founder. Sports data with FIBA, used in 70+ countries." },
-        { name: "Nagi", text: "Co-founder. Water-safety tech used in schools and pools." },
-        { name: "Biotech and vertical farming, Colombia", text: "Built the whole platform on my own." },
+        { name: "Nagi Smartpool", text: "Co-founder. Swimmer safety and performance, with live data as people swim. Installed in Spain, France and Japan, and with the YMCA in the USA." },
+        { name: "Biotech and vertical farming, Colombia", text: "Designed and built the full platform." },
       ],
       familyLink: "Meet the family",
       backLink: "Back to the home page",
@@ -24,7 +24,7 @@ export const enAbout: AboutCopy = {
         name: "Paul Ronayne",
         title: "Founder. Startup builder. Hands in the soil.",
         description:
-          "20+ years building companies. I co-founded NBN23, a sports-data platform with FIBA in 70+ countries, and Nagi, aquatic-safety tech used in schools and pools. Today I live in Colombia and build tech for projects that care for land, people and communities.",
+          "20+ years building companies. I co-founded NBN23, a sports-data platform with FIBA in 70+ countries, and Nagi, swimmer safety and performance tech with live data, installed in Europe, Japan and the USA. Today I live in Colombia and build tech for projects that care for land, people and communities.",
         imageUrl: "/landing/photos/team/paul.jpg",
         accentColor: "bg-primary",
         shadowColor: "bg-black",
@@ -36,17 +36,17 @@ export const enAbout: AboutCopy = {
             {
               title: "Where I come from",
               content:
-                "Twenty years co-founding and building companies: NBN23 (sports data, FIBA partner, 70+ countries) and Nagi (aquatic-safety and performance tech, featured on national Spanish TV, used in schools and pools).",
+                "Twenty years co-founding and building companies: NBN23 (sports data, FIBA partner, 70+ countries) and Nagi (swimmer safety and performance, with live data as people swim). Nagi has been on national Spanish TV and installed in Spain, France and Japan, and with the YMCA in the USA.",
             },
             {
               title: "What I do now",
               content:
-                "I live in Colombia and build the tech behind good projects: software, data and knowledge systems, impact records, and the business case for investors. I built the full platform for a biotech and vertical farming project end to end, solo.",
+                "I live in Colombia and build the tech behind good projects: software, data and knowledge systems, impact records, and the business case for investors. I designed and built the full platform for a biotech and vertical farming project.",
             },
             {
               title: "How I work",
               content:
-                "I design it, build it and show up in the field. No account managers, no juniors. Version one fast, then better with real use.",
+                "You work with me directly. I design it, build it and show up in the field. If a project needs more hands, I bring in specialists I trust. Version one fast, then better with real use.",
             },
             {
               title: "Who I work with",

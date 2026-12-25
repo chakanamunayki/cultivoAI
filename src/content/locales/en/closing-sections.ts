@@ -30,7 +30,7 @@ export const enClosingSectionsContent: Pick<
         icon: "Hammer",
         title: "HANDS IN THE DIRT",
         description:
-          "I don't hand you to juniors. I design it, build it, and show up in the field. Version one fast, then better with real use.",
+          "You work with me directly. I design it, build it, and show up in the field. Version one fast, then better with real use.",
       },
     ],
     closing: "I'm not neutral about what I build.",
@@ -114,7 +114,7 @@ export const enClosingSectionsContent: Pick<
       booking:
         "Great. We can set up a 15-minute call with Paul. Tell me a bit about what you're working on and I'll get it ready.",
       story:
-        "Paul is a startup co-founder who has shipped products to 70+ countries and built the full platform for a biotech and vertical farming project, solo. You work directly with us, no handoffs. What would you like to know?",
+        "Paul is a startup co-founder who has shipped products to 70+ countries and built the full platform for a biotech and vertical farming project. You work directly with us. What would you like to know?",
       service:
         "Nice, you're looking at {service}. Happy to walk you through it. What would you like to know?",
       partnership:
