@@ -45,7 +45,7 @@ export const en: SiteContent = {
       "Nature and agritech",
     ],
     tertiaryCta: "What we build",
-    microcopy: "One founder, start to finish. Based in Colombia, working worldwide.",
+    microcopy: "You work directly with Paul. Based in Colombia, working worldwide.",
     cta: "Let's talk",
     secondaryCta: "See projects",
     noDramaText: "Clear scope. Fast version one. Direct iteration.",

@@ -45,7 +45,7 @@ export const es: SiteContent = {
       "Naturaleza y agritech",
     ],
     tertiaryCta: "Qué construimos",
-    microcopy: "Un fundador, de principio a fin. Desde Colombia, para el mundo.",
+    microcopy: "Trabajas directamente con Paul. Desde Colombia, para el mundo.",
     cta: "Hablemos",
     secondaryCta: "Ver proyectos",
     noDramaText: "Alcance claro. Primera versión rápida. Iteración directa.",

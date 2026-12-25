@@ -70,7 +70,7 @@ function StackedServiceCard({
         )}
       >
         <div className="-mx-5 -mt-5 mb-5 flex items-center justify-center gap-4 border-b border-[#00BCD4]/35 bg-[#00BCD4] px-5 py-3 text-sm font-bold tracking-[0.08em] text-[#18181b] uppercase md:-mx-7 md:-mt-7 md:px-7 md:py-3.5 md:text-base lg:-mx-8 lg:-mt-8 lg:px-8">
-          <span className="opacity-60">0{index + 1}</span>
+          <span className="opacity-80">0{index + 1}</span>
           <span>{service.title}</span>
         </div>
 
