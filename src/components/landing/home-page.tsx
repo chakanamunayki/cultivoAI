@@ -121,7 +121,7 @@ const PROJECT_CATALOG: CatalogEntry[] = es.projects.flatMap((project, index) =>
       ]
 );
 
-export default function Home() {
+export function HomePage() {
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [chatContext, setChatContext] = useState<ChatContext | null>(null);
   const [isChatWidgetLoaded, setIsChatWidgetLoaded] = useState(false);

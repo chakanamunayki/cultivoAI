@@ -127,7 +127,7 @@ export const SERVICE_ALIASES: Record<string, string> = {
 };
 
 // Values are project keys: the animationKey, or project-<index> for a project
-// that has none (see the caller in src/app/page.tsx).
+// that has none (see the caller in src/components/landing/home-page.tsx).
 export const PROJECT_ALIASES: Record<string, string> = {
   "project brain": "company-brain",
   "cerebro del proyecto": "company-brain",

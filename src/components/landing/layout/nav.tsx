@@ -7,6 +7,7 @@ import { BrandMark } from "@/components/landing/ui/brand-mark";
 import { isEnabledLocale } from "@/content/enabled-locales";
 import type { Locale } from "@/content/types";
 import { useLocale } from "@/hooks/use-locale";
+import { localePath, stripLocale } from "@/lib/locale-path";
 import { cn } from "@/lib/utils";
 
 interface NavProps {
@@ -88,7 +89,7 @@ export function Nav({ onScrollTo, onOpenChat }: NavProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const router = useRouter();
   // Only the home page has a hero for the header to blend into.
-  const isHome = usePathname() === "/";
+  const isHome = stripLocale(usePathname()) === "/";
   const [isOverHero, setIsOverHero] = useState(isHome);
 
   const ctaLabel = ui.nav.cta;
@@ -134,9 +135,10 @@ export function Nav({ onScrollTo, onOpenChat }: NavProps) {
 
   const scrollTo = (id: string) => {
     if (id.startsWith("/")) {
-      router.push(id);
+      router.push(localePath(locale, id));
     } else if (!isHome) {
-      router.push(id.replace("#", "") === "hero" ? "/" : `/#${id.replace("#", "")}`);
+      const section = id.replace("#", "");
+      router.push(localePath(locale, section === "hero" ? "/" : `/#${section}`));
     } else if (onScrollTo) {
       onScrollTo(id);
     } else {

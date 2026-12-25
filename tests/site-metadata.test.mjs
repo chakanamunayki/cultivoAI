@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
-import { buildFamilyMetadata, buildSiteMetadata, localeFromAcceptLanguage, SITE_URL } from "../src/lib/site-metadata.ts";
+import { buildFamilyMetadata, buildSiteMetadata, SITE_URL } from "../src/lib/site-metadata.ts";
 
-test("English browsers get English title, description and share tags", () => {
+test("the English page has English title, description and share tags", () => {
   const meta = buildSiteMetadata("en");
   const title = "Cultivo Labs · Hands-on tech partner for projects that care for land, people and communities";
   assert.equal(meta.title.default, title);
@@ -15,7 +15,7 @@ test("English browsers get English title, description and share tags", () => {
   assert.equal(meta.twitter.description, meta.description);
 });
 
-test("Spanish browsers get Spanish title, description and share tags", () => {
+test("the Spanish page has Spanish title, description and share tags", () => {
   const meta = buildSiteMetadata("es");
   assert.match(meta.title.default, /^Cultivo Labs · Tu socio tecnológico/);
   assert.match(meta.description, /^Cofundador de startups/);
@@ -38,15 +38,6 @@ test("the site address falls back to the live production URL", () => {
   assert.equal(buildSiteMetadata("en").metadataBase.href, new URL(SITE_URL).href);
 });
 
-test("Accept-Language picks the highest-ranked language", () => {
-  assert.equal(localeFromAcceptLanguage("es-CO,es;q=0.9,en;q=0.8"), "es");
-  assert.equal(localeFromAcceptLanguage("en-GB,en;q=0.9,es;q=0.8"), "en");
-  assert.equal(localeFromAcceptLanguage("en;q=0.5,es;q=0.9"), "es");
-  assert.equal(localeFromAcceptLanguage(""), "en");
-  assert.equal(localeFromAcceptLanguage("pt-BR,pt;q=0.9", false), "es");
-  assert.equal(localeFromAcceptLanguage("pt-BR,pt;q=0.9", true), "pt");
-});
-
 test("shared links carry a preview picture that exists", () => {
   for (const meta of [buildSiteMetadata("es"), buildFamilyMetadata("en")]) {
     const image = meta.openGraph.images[0];
@@ -58,5 +49,13 @@ test("shared links carry a preview picture that exists", () => {
 test("the family page has its own title in each language", () => {
   assert.equal(buildFamilyMetadata("en").title, "Our family");
   assert.equal(buildFamilyMetadata("es").title, "Nuestra familia");
-  assert.equal(buildFamilyMetadata("es").openGraph.url, "/family");
+  assert.equal(buildFamilyMetadata("es").openGraph.url, "/es/family");
+});
+
+test("each page names its own address and the other language's", () => {
+  const languages = { en: "/family", es: "/es/family", "x-default": "/family" };
+  assert.deepEqual(buildFamilyMetadata("en").alternates, { canonical: "/family", languages });
+  assert.deepEqual(buildFamilyMetadata("es").alternates, { canonical: "/es/family", languages });
+  assert.equal(buildSiteMetadata("es").alternates.canonical, "/es");
+  assert.equal(buildSiteMetadata("es").openGraph.url, "/es");
 });

@@ -1,33 +1,17 @@
+import { localePath } from "./locale-path.ts";
 import type { Locale } from "../content/types";
 import type { Metadata } from "next";
 
 /** Public address of the live site. Production sets NEXT_PUBLIC_APP_URL; this is the fallback. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://cultivolab.vercel.app").replace(/\/$/, "");
 
-/**
- * Pick the site locale from an Accept-Language header.
- * The header is a ranked list ("en-GB,en;q=0.9,es;q=0.8"), so honour the q-weights
- * and use the top entry. Portuguese is served only when enabled, otherwise Spanish
- * (closest). Anything else, including no header, gets English.
- */
-export function localeFromAcceptLanguage(acceptLanguage: string, portugueseEnabled = false): Locale {
-  const ranked = acceptLanguage
-    .split(",")
-    .map((part) => {
-      const [tag, ...params] = part.trim().split(";");
-      const qParam = params.find((p) => p.trim().startsWith("q="));
-      const parsedQ = qParam ? Number.parseFloat(qParam.trim().slice(2)) : 1;
-      return {
-        tag: tag?.trim().toLowerCase() ?? "",
-        q: Number.isNaN(parsedQ) ? 0 : parsedQ,
-      };
-    })
-    .filter((entry) => entry.tag.length > 0)
-    .sort((a, b) => b.q - a.q);
+/** Every language's address for one page, so search engines show each visitor the right one. */
+export function languageAlternates(path: string) {
+  return { en: path, es: localePath("es", path), "x-default": path };
+}
 
-  const topLanguage = ranked[0]?.tag ?? "";
-  if (topLanguage.startsWith("pt")) return portugueseEnabled ? "pt" : "es";
-  return topLanguage.startsWith("es") ? "es" : "en";
+function alternates(locale: Locale, path: string) {
+  return { canonical: localePath(locale, path), languages: languageAlternates(path) };
 }
 
 // Copy source: docs/copy/cultivo-labs-site-copy-v1.md, section 0.
@@ -75,7 +59,7 @@ const COPY = {
 /** Shown when the link is shared. Logo only, so one picture works in both languages. */
 const SHARE_IMAGE = { url: "/brand/share.jpg", width: 1200, height: 630, alt: "Cultivo Labs" };
 
-/** Page metadata in the visitor's language. Portuguese is hidden and stale, so it uses Spanish. */
+/** Page metadata for one language. Portuguese is hidden and stale, so it uses Spanish. */
 export function buildSiteMetadata(locale: Locale) {
   const copy = locale === "en" ? COPY.en : COPY.es;
   return {
@@ -85,12 +69,13 @@ export function buildSiteMetadata(locale: Locale) {
       template: "%s | Cultivo Labs",
     },
     description: copy.description,
+    alternates: alternates(locale, "/"),
     keywords: [...copy.keywords],
     authors: [{ name: "Paul Ronayne" }],
     creator: "Cultivo Labs",
     openGraph: {
       type: "website",
-      url: "/",
+      url: localePath(locale, "/"),
       locale: copy.ogLocale,
       alternateLocale: [copy.ogAlternate],
       siteName: "Cultivo Labs",
@@ -128,7 +113,8 @@ export function buildFamilyMetadata(locale: Locale) {
   return {
     title,
     description,
-    openGraph: { ...site.openGraph, url: "/family", title: shareTitle, description },
+    alternates: alternates(locale, "/family"),
+    openGraph: { ...site.openGraph, url: localePath(locale, "/family"), title: shareTitle, description },
     twitter: { ...site.twitter, title: shareTitle, description },
   } satisfies Metadata;
 }
@@ -141,6 +127,7 @@ export function buildPrivacyMetadata(locale: Locale) {
       locale === "en"
         ? "What Cultivo Labs does with the details you leave on this site."
         : "Qué hace Cultivo Labs con los datos que dejas en este sitio.",
+    alternates: alternates(locale, "/privacy"),
     robots: { index: false, follow: true },
   } satisfies Metadata;
 }

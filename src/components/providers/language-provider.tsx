@@ -1,15 +1,14 @@
 "use client";
 
-import { createContext, useCallback, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useEffect, useMemo } from "react";
+import { usePathname } from "next/navigation";
 import { en } from "@/content/en";
-import { ENABLED_LOCALES, isEnabledLocale } from "@/content/enabled-locales";
+import { ENABLED_LOCALES } from "@/content/enabled-locales";
 import { es } from "@/content/es";
 import { enUi } from "@/content/locales/en/ui";
 import { pt } from "@/content/pt";
 import type { Locale, SiteContent, UiLabels } from "@/content/types";
-
-const STORAGE_KEY = "cultivolabs-locale";
-const SSR_DEFAULT_LOCALE: Locale = "es";
+import { LOCALE_COOKIE, localeFromPath, localePath, stripLocale } from "@/lib/locale-path";
 
 interface LanguageContextValue {
   locale: Locale;
@@ -22,66 +21,27 @@ interface LanguageContextValue {
 
 export const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-function storeLocale(locale: Locale): void {
-  try {
-    localStorage.setItem(STORAGE_KEY, locale);
-  } catch {
-    // localStorage might be unavailable
-  }
-}
-
-function getStoredLocale(): Locale | null {
-  try {
-    const value = localStorage.getItem(STORAGE_KEY);
-    return isEnabledLocale(value) ? value : null;
-  } catch {
-    // localStorage might be unavailable
-    return null;
-  }
-}
-
 const contentMap: Record<Locale, SiteContent> = {
   es,
   en,
   pt,
 };
 
-interface LanguageProviderProps {
-  children: React.ReactNode;
-  defaultLocale?: Locale;
-}
+export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  // The address is the only source of the language, so the server and the browser always agree.
+  const locale = localeFromPath(usePathname());
 
-export function LanguageProvider({ children, defaultLocale }: LanguageProviderProps) {
-  // CRITICAL: Initialize with server-detected locale (passed via defaultLocale prop).
-  // The server detects from the Accept-Language header, so SSR and the first client
-  // render agree. NEVER read localStorage in this initializer: it runs during SSR-
-  // hydration and would cause a mismatch. Reading it in a post-hydration effect
-  // (below) is safe and is how a saved user choice is restored.
-  const [locale, setLocaleState] = useState<Locale>(defaultLocale ?? SSR_DEFAULT_LOCALE);
-
-  // After hydration, an explicit stored choice wins over browser detection.
-  // If the user never toggled, there is nothing stored and browser detection stands.
+  // The server sets this for the page that was loaded; keep it right after a switch.
   useEffect(() => {
-    const stored = getStoredLocale();
-    if (stored && stored !== locale) {
-      setLocaleState(stored);
-      if (typeof document !== "undefined") {
-        document.documentElement.lang = stored;
-      }
-    }
-    // Run once on mount. `locale` is intentionally excluded: this restores a saved
-    // choice at startup only, it must not re-fire on later toggles.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    document.documentElement.lang = locale;
+  }, [locale]);
 
-  const setLocale = useCallback((newLocale: Locale) => {
-    setLocaleState(newLocale);
-    storeLocale(newLocale);
-
-    // Update HTML lang attribute
-    if (typeof document !== "undefined") {
-      document.documentElement.lang = newLocale;
-    }
+  // Swaps the address without loading a page, so the visitor keeps their place, an open chat
+  // and anything typed in a form. The cookie stops next.config.js sending them back.
+  const setLocale = useCallback((next: Locale) => {
+    document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
+    const { pathname, search, hash } = window.location;
+    window.history.replaceState(null, "", localePath(next, stripLocale(pathname)) + search + hash);
   }, []);
 
   // Legacy binary toggle kept for back-compat. The nav now drives locale with a

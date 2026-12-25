@@ -29,6 +29,21 @@ const nextConfig = {
     ],
   },
 
+  // English lives at "/", Spanish at "/es". A visitor who lands on an English address goes to
+  // Spanish if they picked it before, or if their browser asks for Spanish (or Portuguese, the
+  // closest) and they never picked English. Links to /es always stay in Spanish.
+  async redirects() {
+    const cookie = { type: "cookie", key: "cultivolabs-locale" };
+    const browser = { type: "header", key: "accept-language", value: "([eE][sS]|[pP][tT]).*" };
+    return ["/", "/family", "/privacy"].flatMap((source) => {
+      const rule = { source, destination: source === "/" ? "/es" : `/es${source}`, permanent: false };
+      return [
+        { ...rule, has: [{ ...cookie, value: "es" }] },
+        { ...rule, has: [browser], missing: [{ ...cookie, value: "en" }] },
+      ];
+    });
+  },
+
   async headers() {
     const isDev = process.env.NODE_ENV === "development";
 
