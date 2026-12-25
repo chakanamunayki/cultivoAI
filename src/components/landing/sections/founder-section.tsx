@@ -6,10 +6,11 @@ import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/landing/ui/reveal";
 import { SectionHeader } from "@/components/landing/ui/section-header";
 import { useLocale } from "@/hooks/use-locale";
+import { localePath } from "@/lib/locale-path";
 
 /** Short home page strip about Paul. The whole family is on /family. */
 export function FounderSection() {
-  const { content } = useLocale();
+  const { content, locale } = useLocale();
   const { founder, teamMembers, footerNote } = content.about;
   const paul = teamMembers.find((member) => member.id === "paul");
   if (!founder || !paul) return null;
@@ -35,7 +36,7 @@ export function FounderSection() {
               </dl>
               <p className="mt-5 max-w-2xl text-[#3a3a3a]">{footerNote.replace(/\*\*/g, "")}</p>
               <Link
-                href="/family"
+                href={localePath(locale, "/family")}
                 className="mt-6 inline-flex items-center gap-2 rounded-[12px] bg-[#1f1f1f] px-5 py-3 font-bold text-white transition-colors hover:bg-black"
               >
                 {founder.familyLink}

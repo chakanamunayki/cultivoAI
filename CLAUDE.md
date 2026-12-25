@@ -67,7 +67,7 @@ do not copy them into new work.
 
 Historical note: older docs referenced `docs/template/App.tsx` as the visual source of truth, but that file is **not present** in this repo anymore.
 
-The **current landing implementation** in `src/app/page.tsx` and `src/components/landing/**` is the canonical visual/UX reference. When implementing:
+The **current landing implementation** in `src/components/landing/home-page.tsx` and `src/components/landing/**` is the canonical visual/UX reference. When implementing:
 
 1. **Preserve ALL visual elements exactly** - colors, shadows, borders, animations, spacing
 2. **Preserve ALL effects** - hover states, transitions, scroll animations, marquee
@@ -195,10 +195,11 @@ useEffect(() => {
 
 ### Language Detection
 
-- Detect browser language via `navigator.language` or `Accept-Language` header
-- Default to Spanish (`es`) for Spanish-speaking locales (es, es-*, etc.)
-- Default to English (`en`) for all others
-- Store user preference in localStorage for persistence
+- The address decides the language: English at `/`, Spanish at `/es` (`src/lib/locale-path.ts`)
+- Build internal links with `localePath(locale, "/family")`, never a bare `/family`
+- `redirects` in `next.config.js` sends Spanish browsers from an English address to `/es`, unless
+  the visitor picked English (cookie `cultivolabs-locale`)
+- Do not read `headers()` or `cookies()` in a page or layout: the pages are prebuilt, which keeps them fast
 - Provide language toggle in navigation (ES/EN)
 
 ### Content Constants (from template)
@@ -275,8 +276,8 @@ src/
 │   │   │   ├── openrouter/route.ts # Landing chat widget endpoint
 │   │   │   └── conversations/    # Conversation logging
 │   │   └── leads/route.ts        # Lead capture API
-│   ├── page.tsx                  # Landing page
-│   └── layout.tsx                # Root layout with fonts
+│   ├── (en)/                     # English pages at /
+│   └── (es)/es/                  # Spanish pages at /es
 ├── components/
 │   ├── landing/                  # CultivoAI landing page components
 │   │   ├── layout/               # Nav, Footer, Marquee
@@ -342,7 +343,7 @@ pnpm db:studio    # Open Drizzle Studio
 ### CRITICAL RULES
 
 1. **PRESERVE THE EXISTING DESIGN; BUILD NEW WORK IN THE SOFT LOOK**
-   - Reference `src/app/page.tsx` and `src/components/landing/**` for all visual decisions
+   - Reference `src/components/landing/home-page.tsx` and `src/components/landing/**` for all visual decisions
    - Do not "improve" or "clean up" the styling of existing sections unless asked
    - New or reworked UI: rounded corners and soft shadows, not brutalist borders and
      offset shadows (see "Style direction" above)
@@ -368,7 +369,7 @@ pnpm db:studio    # Open Drizzle Studio
 ### Current Landing Reference
 
 The source of truth for the current landing experience is:
-- `src/app/page.tsx` (composition + modal wiring)
+- `src/components/landing/home-page.tsx` (composition + modal wiring)
 - `src/components/landing/layout/*` (nav/footer)
 - `src/components/landing/sections/*` (landing sections)
 - `src/components/landing/ui/*` (shared UI pieces + modals)

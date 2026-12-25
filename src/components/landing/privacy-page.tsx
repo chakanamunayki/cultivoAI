@@ -10,6 +10,7 @@ import { ModalRenderer } from "@/components/landing/ui/modal-renderer";
 import { WhatsAppIcon } from "@/components/landing/ui/whatsapp-icon";
 import { PRIVACY } from "@/content/privacy";
 import { useLocale } from "@/hooks/use-locale";
+import { localePath } from "@/lib/locale-path";
 
 export function PrivacyPage() {
   const { content, locale, ui } = useLocale();
@@ -59,7 +60,7 @@ export function PrivacyPage() {
             {privacy.whatsappCta}
           </a>
           <Link
-            href="/"
+            href={localePath(locale, "/")}
             className="inline-flex items-center gap-2 font-semibold text-[#222] underline underline-offset-4"
           >
             <ArrowLeft size={16} aria-hidden="true" />

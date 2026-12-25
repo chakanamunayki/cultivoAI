@@ -4,6 +4,7 @@ import { Facebook, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone } fro
 import { BrandMark } from "@/components/landing/ui/brand-mark";
 import type { SocialLink } from "@/content/types";
 import { useLocale } from "@/hooks/use-locale";
+import { localePath } from "@/lib/locale-path";
 import { Reveal } from "../ui/reveal";
 
 interface FooterProps {
@@ -20,7 +21,7 @@ const socialIcons: Record<SocialLink["platform"], React.ReactNode> = {
 };
 
 export function Footer({ onContactClick, onScrollTo }: FooterProps) {
-  const { content, ui } = useLocale();
+  const { content, locale, ui } = useLocale();
 
   return (
     <footer className="bg-black text-white border-t border-white/10">
@@ -74,7 +75,7 @@ export function Footer({ onContactClick, onScrollTo }: FooterProps) {
                 {content.footer.quickLinks.map((link) => (
                   <li key={link.href}>
                     <a
-                      href={link.href.startsWith("#") ? `/${link.href}` : link.href}
+                      href={localePath(locale, link.href.startsWith("#") ? `/${link.href}` : link.href)}
                       onClick={(event) => {
                         // On the home page scroll smoothly; anywhere else follow the link.
                         if (!onScrollTo || !link.href.startsWith("#")) return;
@@ -159,7 +160,7 @@ export function Footer({ onContactClick, onScrollTo }: FooterProps) {
             {content.footer.copyright}
           </p>
           <a
-            href="/privacy"
+            href={localePath(locale, "/privacy")}
             className="text-xs font-bold whitespace-nowrap text-neutral-300 underline underline-offset-4 transition-colors hover:text-primary md:text-sm"
           >
             {ui.privacy.link}
