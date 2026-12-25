@@ -9,7 +9,7 @@ export const esAbout: AboutCopy = {
     footerNote: "**Para proyectos más grandes sumo especialistas de confianza de mi red.**",
     founder: {
       title: "Con quién vas a trabajar",
-      body: "Soy Paul. Llevo más de 20 años creando tecnología y empresas. Hoy quiero dedicar esa experiencia a buenos proyectos con buena gente: quienes cuidan la tierra y la salud humana de forma natural. Trabajas directamente conmigo. Diseño el software, lo programo y voy al terreno a ver cómo se usa.",
+      body: "Soy Paul. Llevo más de 20 años creando tecnología y empresas. Hoy quiero dedicar esa experiencia a buenos proyectos con buena gente: quienes cuidan la tierra y la salud humana de forma natural. Trabajas directamente conmigo. Diseño la solución, programo el software y voy al terreno a ver cómo se usa. Empezamos con una primera versión pequeña que funcione y la mejoramos paso a paso.",
       facts: [
         { name: "NBN23", text: "Cofundador. Datos deportivos con FIBA, en más de 70 países." },
         { name: "Nagi Smartpool", text: "Cofundador. Seguridad y rendimiento para nadadores, con datos en vivo mientras nadan. Instalado en España, Francia y Japón, y con la YMCA en Estados Unidos." },

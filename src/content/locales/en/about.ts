@@ -9,7 +9,7 @@ export const enAbout: AboutCopy = {
     footerNote: "**For bigger projects I bring in trusted specialists from my network.**",
     founder: {
       title: "Who you'll work with",
-      body: "I'm Paul. I've been building technology and companies for over 20 years. Now I want to put that experience into good projects with good people: those who care for the land and for human health in a natural way. You'll work with me directly. I design the software, write it and come out to the field to see it used.",
+      body: "I'm Paul. I've been building technology and companies for over 20 years. Now I want to put that experience into good projects with good people: those who care for the land and for human health in a natural way. You'll work with me directly. I design the solution, write the software and come out to the field to see it used. We start with a small first version that works, then improve it step by step.",
       facts: [
         { name: "NBN23", text: "Co-founder. Sports data with FIBA, used in 70+ countries." },
         { name: "Nagi Smartpool", text: "Co-founder. Swimmer safety and performance, with live data as people swim. Installed in Spain, France and Japan, and with the YMCA in the USA." },
