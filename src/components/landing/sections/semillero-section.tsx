@@ -39,6 +39,16 @@ export function SemilleroSection({ onOpenChatProject, onOpenChatInnovation }: Se
               <p className="text-base leading-relaxed font-semibold text-white/90 md:text-lg">
                 {semillero.body}
               </p>
+              {semillero.innovationTitle && semillero.innovationBody && (
+                <div className="mt-6 border-t border-white/10 pt-6">
+                  <h3 className="text-lg leading-snug font-bold text-[#00BCD4] md:text-xl">
+                    {semillero.innovationTitle}
+                  </h3>
+                  <p className="mt-2 text-base leading-relaxed text-white/90 md:text-lg">
+                    {semillero.innovationBody}
+                  </p>
+                </div>
+              )}
             </div>
           </Reveal>
 

@@ -6,6 +6,7 @@ import { SectionHeader } from "@/components/landing/ui/section-header";
 import { StackingServiceCards } from "@/components/landing/ui/stacking-service-cards";
 import type { Service } from "@/content/types";
 import { useLocale } from "@/hooks/use-locale";
+import { cn } from "@/lib/utils";
 
 interface ServicesSectionProps {
   onOpenChatBooking: () => void;
@@ -38,7 +39,35 @@ export function ServicesSection({ onOpenChatBooking }: ServicesSectionProps) {
           className="mt-2 mb-10 md:mt-6 md:mb-16 lg:mb-24"
         />
 
-        <Reveal delay={300} className="relative mt-28 md:mt-36 lg:mt-44">
+        {content.servicesExamples && (
+          <Reveal className="relative mt-28 md:mt-36 lg:mt-44">
+            <h3 className="text-2xl leading-tight font-black tracking-tight text-white md:text-4xl">
+              {content.servicesExamples.title}
+            </h3>
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-white/85 md:text-lg">
+              {content.servicesExamples.intro}
+            </p>
+            <ul className="mt-6 grid gap-4 md:mt-8 md:grid-cols-3 md:gap-6">
+              {content.servicesExamples.items.map((item) => (
+                <li
+                  key={item.title}
+                  className="rounded-[20px] border border-white/15 bg-white/5 p-6 shadow-[0_14px_30px_rgba(0,0,0,0.3)]"
+                >
+                  <p className="text-lg font-bold text-[#00BCD4]">{item.title}</p>
+                  <p className="mt-2 text-base leading-relaxed text-white/85">{item.text}</p>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        )}
+
+        <Reveal
+          delay={300}
+          className={cn(
+            "relative",
+            content.servicesExamples ? "mt-10 md:mt-16" : "mt-28 md:mt-36 lg:mt-44"
+          )}
+        >
           <div className="relative flex flex-col items-center gap-8 overflow-hidden rounded-[26px] border border-white/15 bg-[#212121] p-6 text-[#FFFFFF] shadow-[0_16px_34px_rgba(0,0,0,0.34)] ring-1 ring-white/5 md:gap-12 md:p-8 lg:flex-row lg:p-12">
             <div className="absolute -top-16 -left-16 h-36 w-36 rounded-full bg-[#00BCD4]/25 opacity-70 blur-2xl" />
 
