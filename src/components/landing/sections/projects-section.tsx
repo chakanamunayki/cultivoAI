@@ -55,10 +55,13 @@ function ProjectInProgressCard({ item }: { item: ProjectInProgress }) {
                 alt={screen.alt}
                 width={screen.width}
                 height={screen.height}
-                sizes={i === 0 ? "(max-width: 768px) 90vw, 65vw" : "(max-width: 768px) 70vw, 22vw"}
+                sizes={i === 0 ? "(max-width: 768px) 150vw, 65vw" : "(max-width: 768px) 70vw, 22vw"}
                 className={cn(
-                  "h-auto rounded-[16px] border border-white/15 shadow-[0_14px_30px_rgba(0,0,0,0.3)]",
-                  i === 0 ? "w-full md:w-0 md:min-w-0 md:flex-[3]" : "w-3/4 md:w-0 md:min-w-0 md:flex-1"
+                  "rounded-[16px] border border-white/15 shadow-[0_14px_30px_rgba(0,0,0,0.3)] md:h-auto",
+                  i === 0
+                    ? // Phones show the left part, larger, so the alert can be read.
+                      "h-72 w-full object-cover object-left-top md:w-0 md:min-w-0 md:flex-[3]"
+                    : "h-auto w-3/4 md:w-0 md:min-w-0 md:flex-1"
                 )}
               />
             ))}
