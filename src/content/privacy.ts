@@ -3,7 +3,7 @@ import type { Locale } from "./types";
 // DRAFT for legal review. Written from Ley 1581 de 2012 (arts. 12, 14, 15) and
 // Decreto 1377 de 2013 (arts. 7, 13). Keep it true: if the site starts storing
 // chats, or changes AI or email provider, change this text and the version.
-export const PRIVACY_VERSION = "2026-12-22";
+export const PRIVACY_VERSION = "2026-12-23";
 
 export interface PrivacySection {
   title: string;
@@ -21,14 +21,14 @@ export interface PrivacyContent {
 
 const es: PrivacyContent = {
   title: "Política de privacidad",
-  status: "Versión del 22 de diciembre de 2026. En revisión legal.",
+  status: "Versión del 23 de diciembre de 2026. En revisión legal.",
   intro:
     "Uso tus datos para responderte y para preparar una conversación contigo. No los vendo ni los uso para publicidad.",
   sections: [
     {
       title: "Quién responde por tus datos",
       paragraphs: [
-        "Paul Ronayne, de Cultivo Labs, en Colombia. Me puedes escribir por WhatsApp al {whatsapp}. Yo mismo atiendo todo lo relacionado con tus datos.",
+        "Paul Ronayne, de Cultivo Labs, en Envigado, Antioquia, Colombia. Me puedes escribir por WhatsApp al {whatsapp}. Yo mismo atiendo todo lo relacionado con tus datos.",
       ],
     },
     {
@@ -58,7 +58,7 @@ const es: PrivacyContent = {
     {
       title: "Quién más los procesa",
       paragraphs: [
-        "Uso servicios de otras empresas: Vercel aloja el sitio, un servicio de reenvío me manda el formulario por correo, y OpenRouter y los proveedores de modelos hacen funcionar el chat. Algunos están fuera de Colombia, por ejemplo en Estados Unidos.",
+        "Uso servicios de otras empresas: Vercel aloja el sitio, Formspree recibe el formulario, guarda una copia y me lo manda por correo, y OpenRouter y los proveedores de modelos hacen funcionar el chat. Algunos están fuera de Colombia, por ejemplo en Estados Unidos.",
       ],
     },
     {
@@ -100,14 +100,14 @@ const es: PrivacyContent = {
 
 const en: PrivacyContent = {
   title: "Privacy policy",
-  status: "Version of 22 December 2026. Under legal review.",
+  status: "Version of 23 December 2026. Under legal review.",
   intro:
     "I use your details to reply to you and to prepare a conversation with you. I don't sell them or use them for advertising.",
   sections: [
     {
       title: "Who is responsible for your data",
       paragraphs: [
-        "Paul Ronayne, of Cultivo Labs, in Colombia. You can message me on WhatsApp at {whatsapp}. I handle everything about your data myself.",
+        "Paul Ronayne, of Cultivo Labs, in Envigado, Antioquia, Colombia. You can message me on WhatsApp at {whatsapp}. I handle everything about your data myself.",
       ],
     },
     {
@@ -137,7 +137,7 @@ const en: PrivacyContent = {
     {
       title: "Who else processes it",
       paragraphs: [
-        "I use other companies' services: Vercel hosts the site, a forwarding service sends me the form by email, and OpenRouter and the model providers run the chat. Some are outside Colombia, for example in the United States.",
+        "I use other companies' services: Vercel hosts the site, Formspree receives the form, keeps a copy and sends it to me by email, and OpenRouter and the model providers run the chat. Some are outside Colombia, for example in the United States.",
       ],
     },
     {
