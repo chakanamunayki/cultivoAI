@@ -207,16 +207,6 @@ export interface Step {
   result: string;
 }
 
-export interface RealStory {
-  company: string;
-  industry: string;
-  before: string;
-  after: string;
-  quote: string;
-  author: string;
-  imageUrl: string;
-  metric?: string; // e.g., "21 horas/semana recuperadas"
-}
 
 export interface WhyUs {
   notTitle: string;
@@ -362,9 +352,6 @@ export interface SiteContent {
   /** Unnamed work in progress, shown as small cards under the projects. */
   projectsInProgressTitle?: string;
   projectsInProgress?: ProjectInProgress[];
-  storiesTitle: string;
-  storiesSubtitle: string;
-  stories: RealStory[];
   values: ValuesContent;
   whatHappensNext: WhatHappensNextContent;
   footer: FooterCopy;

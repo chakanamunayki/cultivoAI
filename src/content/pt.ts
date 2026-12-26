@@ -3,7 +3,6 @@ import { ptClosingSectionsContent } from "./locales/pt/closing-sections";
 import { ptPartnershipsContent } from "./locales/pt/partnerships";
 import { ptProjectsContent } from "./locales/pt/projects";
 import { ptServicesContent } from "./locales/pt/services";
-import { ptStoriesContent } from "./locales/pt/stories";
 import { ptWhoWeHelpContent } from "./locales/pt/who-we-help";
 import type { SiteContent } from "./types";
 
@@ -87,7 +86,6 @@ export const pt: SiteContent = {
 
   ...ptProjectsContent,
 
-  ...ptStoriesContent,
 
   ...ptClosingSectionsContent,
 };

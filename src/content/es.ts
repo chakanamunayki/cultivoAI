@@ -3,7 +3,6 @@ import { esClosingSectionsContent } from "./locales/es/closing-sections";
 import { esPartnershipsContent } from "./locales/es/partnerships";
 import { esProjectsContent } from "./locales/es/projects";
 import { esServicesContent } from "./locales/es/services";
-import { esStoriesContent } from "./locales/es/stories";
 import { esUi } from "./locales/es/ui";
 import { esWhoWeHelpContent } from "./locales/es/who-we-help";
 import type { SiteContent } from "./types";
@@ -137,7 +136,6 @@ export const es: SiteContent = {
   ...esProjectsContent,
   projects: esProjectsContent.projects.filter((project) => !project.hidden),
 
-  ...esStoriesContent,
 
   ...esClosingSectionsContent,
 };
