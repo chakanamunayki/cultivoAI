@@ -15,10 +15,22 @@ const base = {
 test("the chat gets the projects in progress, with their status and details", () => {
   const out = promptContentFrom({ ...base, ...en });
   assert.equal(out.projectsInProgress?.length, en.projectsInProgress.length);
-  const [first] = out.projectsInProgress;
-  assert.equal(first.title, "Restoration after mining, Colombia");
-  assert.equal(first.status, "Consortium forming");
-  assert.ok(first.details.some((d) => d.label === "Our part"));
+  const restoration = out.projectsInProgress.find(
+    (p) => p.title === "Restoration after mining, Colombia"
+  );
+  assert.equal(restoration?.status, "Consortium forming");
+  assert.ok(restoration.details.some((d) => d.label === "Our part"));
+});
+
+test("the app is described to the chat as an unfinished demo, in both languages", () => {
+  for (const [content, status] of [
+    [en, "Working demo, in development"],
+    [es, "Demo funcional, en desarrollo"],
+  ]) {
+    const [app] = promptContentFrom({ ...base, ...content }).projectsInProgress;
+    assert.equal(app.status, status);
+    assert.ok(app.details.length > 0);
+  }
 });
 
 test("hidden projects stay out of the chat", () => {

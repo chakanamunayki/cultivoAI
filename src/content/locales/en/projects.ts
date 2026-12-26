@@ -10,6 +10,48 @@ projectsSubtitle: "Selected work",
 projectsInProgressTitle: "What we're working on now",
 projectsInProgress: [
   {
+    status: "Working demo, in development",
+    title: "Cultivo Labs app: from protocol to harvest",
+    desc: "One place to run a growing project, from the first step to the last harvest. We're starting with mushrooms, and vertical farms are next.",
+    details: [
+      {
+        label: "Follow",
+        text: "The grower sees today's step on their phone.",
+      },
+      {
+        label: "Watch",
+        text: "Temperature, humidity and CO₂ are checked against the target for each stage. If something is off, the app suggests what to do and a person approves it.",
+      },
+      {
+        label: "Work where you like",
+        text: "Use the dashboard or Telegram. Both read and write the same project data. WhatsApp comes later.",
+      },
+      {
+        label: "The project brain",
+        text: "Protocols, readings, questions and results stay together, so the knowledge stays with the project. We're now designing how it learns: it will suggest improvements from each harvest, and a person decides.",
+      },
+      {
+        label: "Next step",
+        text: "Connecting real sensors. We're looking for a first farm to try it with.",
+      },
+    ],
+    screens: [
+      {
+        src: "/landing/photos/cultivo-app/rooms-alert.webp",
+        alt: "Growing room screen in the demo: humidity is 78.7%, below the 85 to 95% target, with a suggestion waiting to be approved or dismissed.",
+        width: 1145,
+        height: 580,
+      },
+      {
+        src: "/landing/photos/cultivo-app/phone-next-step.webp",
+        alt: "Phone screen in the demo: what to do now, step 3 of 8, second harvest, with a box for the kilos picked.",
+        width: 390,
+        height: 474,
+      },
+    ],
+    screensNote: "Real screens from the demo, in Spanish. The data is invented.",
+  },
+  {
     status: "Consortium forming",
     title: "Restoration after mining, Colombia",
     desc: "Mines in Colombia have to restore the land they used and prove, year after year, that it worked. Today that proof is scattered across nurseries, field teams and satellite reports.",
@@ -29,33 +71,6 @@ projectsInProgress: [
       {
         label: "Next step",
         text: "The consortium is finalising its concept note and preparing funding applications for 2027.",
-      },
-    ],
-  },
-  {
-    status: "Early conversations",
-    title: "Biochar and hemp in the Andes, Ecuador",
-    desc: "A cooperative at 3,200 metres in the Ecuadorian Andes, with a model where every output feeds the next.",
-    details: [
-      {
-        label: "The loop",
-        text: "Biochar from small kilns becomes compost, the compost feeds a licensed hemp seed lab, the hemp is grown in the field, and the residues go back in as biochar and carbon removal.",
-      },
-      {
-        label: "The community",
-        text: "Two highland communities do the work. Families in one began training to make biochar in late 2025, and an indigenous Kichwa community grows the hemp. Half of the planned carbon income goes to the farmers and a community fund, and a land trust is planned to keep the land in local hands.",
-      },
-      {
-        label: "Why it matters",
-        text: "The hemp grain aims to feed 100 families in an area where more than half of children are chronically malnourished, and the fibre becomes low-carbon building blocks for housing.",
-      },
-      {
-        label: "Alongside it",
-        text: "An off-grid village linked to the project, now looking for investment.",
-      },
-      {
-        label: "Where we can help",
-        text: "Turning the model into a fundable case: numbers that hold up, clean budgets and the evidence that grant makers and carbon buyers ask for.",
       },
     ],
   },

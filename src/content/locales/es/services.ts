@@ -2,13 +2,32 @@ import type { SiteContent } from "../../types";
 
 export const esServicesContent: Pick<
   SiteContent,
-  "servicesTitle" | "servicesTagline" | "servicesSubtitle" | "services"
+  "servicesTitle" | "servicesTagline" | "servicesSubtitle" | "services" | "servicesExamples"
 > = {
   servicesTitle: "Qué construimos",
   servicesTagline:
     "La tecnología detrás de los buenos proyectos, desde la primera idea hasta la prueba de que funciona.",
   servicesSubtitle:
     "Sin humo. Construyo sistemas prácticos que ayudan a los buenos proyectos a funcionar bien. ¿No sabes por dónde empezar? Quince minutos bastan.",
+  servicesExamples: {
+    title: "Conecta lo que ya mides",
+    intro:
+      "Cuéntame el problema y te ayudo a encontrar las herramientas adecuadas y a unirlas. Por ejemplo, podría:",
+    items: [
+      {
+        title: "Cultivo de hongos",
+        text: "Avisarte cuando un cuarto se seca demasiado, antes de perder la cosecha.",
+      },
+      {
+        title: "Granja vertical",
+        text: "Comparar lotes para ver qué condiciones dieron la mejor cosecha.",
+      },
+      {
+        title: "Proyecto de restauración",
+        text: "Reunir imágenes satelitales y visitas de campo en un registro que un financiador pueda revisar.",
+      },
+    ],
+  },
   services: [
     {
       icon: "Monitor",

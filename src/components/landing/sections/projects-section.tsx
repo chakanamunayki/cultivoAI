@@ -44,7 +44,33 @@ function ProjectInProgressCard({ item }: { item: ProjectInProgress }) {
       <h4 id={titleId} className="mb-3 text-xl leading-tight font-black tracking-tight md:text-2xl">
         {item.title}
       </h4>
-      <p className="text-base leading-relaxed text-white/85">{item.desc}</p>
+      <p className="max-w-3xl text-base leading-relaxed text-white/85">{item.desc}</p>
+      {item.screens && item.screens.length > 0 && (
+        <figure className="mt-6">
+          <div className="flex flex-col items-center gap-4 md:flex-row md:items-center md:gap-6">
+            {item.screens.map((screen, i) => (
+              <Image
+                key={screen.src}
+                src={screen.src}
+                alt={screen.alt}
+                width={screen.width}
+                height={screen.height}
+                sizes={i === 0 ? "(max-width: 768px) 150vw, 65vw" : "(max-width: 768px) 70vw, 22vw"}
+                className={cn(
+                  "rounded-[16px] border border-white/15 shadow-[0_14px_30px_rgba(0,0,0,0.3)] md:h-auto",
+                  i === 0
+                    ? // Phones show the left part, larger, so the alert can be read.
+                      "h-72 w-full object-cover object-left-top md:w-0 md:min-w-0 md:flex-[3]"
+                    : "h-auto w-3/4 md:w-0 md:min-w-0 md:flex-1"
+                )}
+              />
+            ))}
+          </div>
+          {item.screensNote && (
+            <figcaption className="mt-3 text-sm text-white/70">{item.screensNote}</figcaption>
+          )}
+        </figure>
+      )}
       {item.details && item.details.length > 0 && (
         <>
           <button
@@ -65,8 +91,8 @@ function ProjectInProgressCard({ item }: { item: ProjectInProgress }) {
           <dl
             id={detailsId}
             className={cn(
-              "mt-5 space-y-4 border-t border-white/10 pt-5 md:block",
-              !isOpen && "hidden"
+              "mt-5 gap-x-10 gap-y-5 border-t border-white/10 pt-5 md:grid md:grid-cols-2",
+              isOpen ? "grid" : "hidden"
             )}
           >
             {item.details.map((detail) => (
@@ -286,7 +312,7 @@ export function ProjectsSection() {
             <h3 className="mb-5 text-2xl font-black tracking-tight text-[#18181b] uppercase md:mb-6 md:text-3xl">
               {content.projectsInProgressTitle}
             </h3>
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-6">
               {content.projectsInProgress.map((item) => (
                 <ProjectInProgressCard key={item.title} item={item} />
               ))}

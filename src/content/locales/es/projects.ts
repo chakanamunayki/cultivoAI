@@ -10,6 +10,48 @@ projectsSubtitle: "Trabajo seleccionado",
 projectsInProgressTitle: "En marcha ahora",
 projectsInProgress: [
   {
+    status: "Demo funcional, en desarrollo",
+    title: "App de Cultivo Labs: del protocolo a la cosecha",
+    desc: "Un solo lugar para llevar un proyecto de cultivo, del primer paso a la última cosecha. Empezamos con hongos, y después vienen las granjas verticales.",
+    details: [
+      {
+        label: "Seguir",
+        text: "Quien cultiva ve el paso de hoy en su celular.",
+      },
+      {
+        label: "Vigilar",
+        text: "La temperatura, la humedad y el CO₂ se comparan con la meta de cada etapa. Si algo se sale, la app sugiere qué hacer y una persona lo aprueba.",
+      },
+      {
+        label: "Trabaja donde prefieras",
+        text: "Usa el panel o Telegram. Los dos leen y guardan los mismos datos del proyecto. WhatsApp llegará después.",
+      },
+      {
+        label: "El cerebro del proyecto",
+        text: "Protocolos, lecturas, preguntas y resultados quedan juntos, así el conocimiento se queda en el proyecto. Ahora diseñamos cómo aprende: sugerirá mejoras a partir de cada cosecha, y una persona decide.",
+      },
+      {
+        label: "Siguiente paso",
+        text: "Conectar sensores reales. Buscamos un primer cultivo para probarla.",
+      },
+    ],
+    screens: [
+      {
+        src: "/landing/photos/cultivo-app/rooms-alert.webp",
+        alt: "Pantalla de un cuarto de cultivo en la demo: la humedad está en 78,7 %, por debajo de la meta de 85 a 95 %, con una sugerencia para aprobar o descartar.",
+        width: 1145,
+        height: 580,
+      },
+      {
+        src: "/landing/photos/cultivo-app/phone-next-step.webp",
+        alt: "Pantalla de celular en la demo: qué hacer ahora, paso 3 de 8, segunda cosecha, con un campo para los kilos cosechados.",
+        width: 390,
+        height: 474,
+      },
+    ],
+    screensNote: "Pantallas reales de la demo. Los datos son inventados.",
+  },
+  {
     status: "Consorcio en formación",
     title: "Restauración después de la minería, Colombia",
     desc: "En Colombia, las minas deben restaurar la tierra que usaron y demostrar, año tras año, que funcionó. Hoy esa prueba está repartida entre viveros, equipos de campo e informes satelitales.",
@@ -29,33 +71,6 @@ projectsInProgress: [
       {
         label: "Siguiente paso",
         text: "El consorcio está cerrando su nota conceptual y preparando solicitudes de financiación para 2027.",
-      },
-    ],
-  },
-  {
-    status: "Primeras conversaciones",
-    title: "Biochar y cáñamo en los Andes, Ecuador",
-    desc: "Una cooperativa a 3.200 metros en los Andes de Ecuador, con un modelo donde cada resultado alimenta al siguiente.",
-    details: [
-      {
-        label: "El ciclo",
-        text: "El biochar de hornos artesanales se vuelve compost, el compost alimenta un laboratorio de semilla de cáñamo con licencia, el cáñamo se cultiva en el campo y los residuos vuelven como biochar y remoción de carbono.",
-      },
-      {
-        label: "La comunidad",
-        text: "Dos comunidades de la sierra hacen el trabajo. Familias de una comenzaron a formarse en biochar a finales de 2025, y una comunidad indígena kichwa cultiva el cáñamo. La mitad de los ingresos de carbono previstos va a los agricultores y a un fondo comunitario, y se prevé un fideicomiso de tierras para que la tierra siga en manos locales.",
-      },
-      {
-        label: "Por qué importa",
-        text: "El grano de cáñamo busca alimentar a 100 familias en una zona donde más de la mitad de los niños sufre desnutrición crónica, y la fibra se convierte en bloques de construcción bajos en carbono para vivienda.",
-      },
-      {
-        label: "Junto a él",
-        text: "Una aldea fuera de la red ligada al proyecto, que ahora busca inversión.",
-      },
-      {
-        label: "Dónde podemos aportar",
-        text: "Convertir el modelo en un caso que se pueda financiar: números que se sostengan, presupuestos limpios y la evidencia que piden los financiadores y los compradores de carbono.",
       },
     ],
   },

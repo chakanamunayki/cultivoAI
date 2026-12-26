@@ -172,6 +172,17 @@ export interface ProjectInProgress {
   desc: string;
   /** Short labelled lines under the description. */
   details?: { label: string; text: string }[];
+  /** Real screens of the product. The first is wide, the second a phone. */
+  screens?: { src: string; alt: string; width: number; height: number }[];
+  /** Says what the screens show, for example that the data is invented. */
+  screensNote?: string;
+}
+
+/** Things we could do, never presented as past work. */
+export interface ServicesExamples {
+  title: string;
+  intro: string;
+  items: { title: string; text: string }[];
 }
 
 export interface Partnership {
@@ -338,6 +349,7 @@ export interface SiteContent {
   servicesTagline: string;
   servicesSubtitle: string;
   services: Service[];
+  servicesExamples?: ServicesExamples;
   whoWeHelp: WhoWeHelpContent;
   semillero: SemilleroContent;
   partnershipsTitle: string;
@@ -470,6 +482,9 @@ export interface SemilleroContent {
   title: string;
   subtitle: string;
   body: string;
+  /** For people who own a technology and want to reach Latin America. */
+  innovationTitle?: string;
+  innovationBody?: string;
   projectCta: string;
   innovationCta: string;
 }

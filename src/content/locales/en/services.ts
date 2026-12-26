@@ -2,12 +2,31 @@ import type { SiteContent } from "../../types";
 
 export const enServicesContent: Pick<
   SiteContent,
-  "servicesTitle" | "servicesTagline" | "servicesSubtitle" | "services"
+  "servicesTitle" | "servicesTagline" | "servicesSubtitle" | "services" | "servicesExamples"
 > = {
   servicesTitle: "What we build",
   servicesTagline: "The tech behind good projects, from first idea to proof that it works.",
   servicesSubtitle:
     "No hype. I build practical systems that help good projects work well. Not sure where to start? Fifteen minutes is enough.",
+  servicesExamples: {
+    title: "Connect what you already measure",
+    intro:
+      "Tell me the problem and I'll help you find the right tools and join them up. For example, I could:",
+    items: [
+      {
+        title: "Mushroom farm",
+        text: "Warn you when a room gets too dry, before you lose the harvest.",
+      },
+      {
+        title: "Vertical farm",
+        text: "Compare batches to see which conditions gave the best yield.",
+      },
+      {
+        title: "Restoration project",
+        text: "Put satellite images and field visits in one record a funder can check.",
+      },
+    ],
+  },
   services: [
     {
       icon: "Monitor",
