@@ -62,11 +62,11 @@ projectsInProgress: [
       },
       {
         label: "Three parts, one record",
-        text: "Native-plant propagation, field restoration with local communities and satellite monitoring of survival.",
+        text: "Growing native plants, restoring the land with local communities, and checking survival by satellite.",
       },
       {
         label: "Our part",
-        text: "The record: software that links each batch of plants, from nursery to field, to how many survive, and turns it into the compliance reports the authorities ask for. It is built as the work happens, not at the end.",
+        text: "The record. It's software that links each batch of plants, from nursery to field, to how many survive, and turns that into the compliance reports the authorities ask for. It gets filled in while the work is happening, so nobody has to piece it together at the end.",
       },
       {
         label: "Next step",
@@ -79,33 +79,33 @@ projects: [
   {
     title: "Protected knowledge platform for a biotech and vertical farming project",
     chatName: "the protected knowledge platform",
-    desc: "I built the software for an agri-biotech production platform in Colombia: a protocol builder where scientists author and manage every recipe, and a project brain that guides the person running it step by step, without ever exposing the full protocol. The IP stays in the system, not in someone's phone.",
+    desc: "I built the software for an agri-biotech production platform in Colombia. Scientists write and manage every recipe in a protocol builder. When someone runs one, the project brain takes them through it step by step and never shows them the full protocol. The IP stays in the system, not on someone's phone.",
     fullDesc:
-      "The platform turns a biological objective into a controlled, measurable, reproducible plant-production process, and I built the software that runs it end to end. First, the protocol builder: scientists and lab leads author, version, and manage the full protocol in one place, every step, parameter, and sequence. That library of protocols is the IP. Second, the project brain: when it is time to run a protocol, it guides the person doing the work one step at a time, what to do now, the parameters, the frequency, the asepsis, and captures their observations back against that step. The operator executes without ever holding the whole recipe. Access is role-gated: the lab technician is guided through the steps, the commercial team sees clients, the director sees everything. Authoring and execution are one loop, and the full protocol and the accumulated data stay in the system, not in the executor's hands.",
-    lessons: "The people running a protocol don't need the whole protocol. They need the current step. Authoring and execution are one loop, and the full recipe, the real IP, never has to leave the system.",
+      "The platform takes a biological goal and turns it into a plant-production process you can control, measure and repeat. I built the software that runs it end to end. It has two parts. In the protocol builder, scientists and lab leads write, version and manage the full protocol: every step, parameter and sequence. That library is the IP. Then, when it's time to run a protocol, the project brain guides the person doing the work one step at a time. It tells them what to do now, with the parameters, the frequency and the asepsis, and saves what they observe against that step. They never hold the whole recipe. What you see depends on your role: the lab technician gets the steps, the commercial team sees clients and the director sees everything. The full protocol and all the data stay in the system.",
+    lessons: "The people running a protocol don't need the whole thing. They need the step they're on. So the full recipe, which is the real IP, never has to leave the system.",
     status: "Active",
     image: "",
     animationKey: "company-brain",
     tags: ["Project brain", "Protocol builder", "Agri-biotech"],
     modal: {
       whatItMeans:
-        "A two-part platform over a real agri-biotech operation. A protocol builder where scientists author, version, and manage the full recipe library, and a project brain that guides the people executing one step at a time and pulls their observations back. Everything is scoped to each role, and the full protocol never leaves the system.",
+        "There are two parts, built around a real agri-biotech operation. Scientists write, version and manage the recipes in a protocol builder. A project brain then guides the people doing the work one step at a time and brings their observations back. Each role sees only its part, and the full protocol never leaves the system.",
       whyItMatters:
-        "In science-driven production, the protocol is the IP. Hand the whole recipe to everyone who runs it and it leaks across roles and walks out the door. The project brain guides execution step by step, so the operator gets exactly what they need to do the work and never the full protocol. The IP stays structured, role-gated, and owned by the company.",
+        "When production runs on science, the protocol is the IP. Give the whole recipe to everyone who runs it and sooner or later it walks out the door. Here, the operator gets exactly what they need for the step they're on, and never the full protocol. The company keeps the IP, organised and with access by role.",
       whatsIncluded: [
-        "Protocol builder and manager where scientists and lab leads author, version, and update the full protocol library: steps, parameters, sequence",
-        "Step-by-step execution guidance: the operator sees the current step, its parameters and frequency, nothing more",
-        "Observations captured back against each step as the work happens",
-        "Role-gated access, so the full protocol and the data stay protected in the system",
-        "The project brain answers on Telegram: the team asks, logs and gets the next step from the chat they already use, with skills for specific jobs",
+        "A protocol builder where scientists and lab leads write, version and update the full library: steps, parameters, sequence",
+        "Step-by-step guidance: the operator sees the current step with its parameters and frequency, and that's all",
+        "Observations saved against each step as the work happens",
+        "Access by role, so the full protocol and the data stay protected",
+        "A project brain that answers on Telegram: the team asks, logs and gets the next step in the chat they already use, with skills for specific jobs",
       ],
       idealFit: [
-        "Labs and agri-biotech teams whose protocol IP is the core asset",
-        "Operations that need field or lab staff to execute protocols precisely without handing over the whole recipe",
-        "Teams that need the know-how and data to stay in the company when people change",
+        "Labs and agri-biotech teams whose protocols are their main asset",
+        "Operations where field or lab staff have to follow a protocol precisely, without being handed the whole recipe",
+        "Teams that want the know-how and data to stay when people change",
       ],
       typicalOutcome:
-        "Protocols run consistently on the ground, observations come back structured, and the full recipe, the real IP, stays inside the company instead of in someone's phone.",
+        "People run the protocols the same way each time, their observations come back organised, and the full recipe stays inside the company.",
     },
   },
   {

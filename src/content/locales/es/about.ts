@@ -4,12 +4,12 @@ export const esAbout: AboutCopy = {
     title: "Quiénes somos",
     subtitle: "Una familia que volvió a la tierra.",
     intro:
-      "Somos una familia que trabaja unida en lo que ama: los negocios, la tecnología y la salud holística, al servicio de personas y proyectos que cuidan la tierra y la comunidad. Distintas edades, distintos oficios, los mismos valores. Sumamos lo que sabemos para que ese buen trabajo eche raíces y crezca.",
+      "Somos una familia y trabajamos juntos. Entre todos sabemos de negocios, tecnología y salud holística, y lo usamos para ayudar a personas y proyectos que cuidan la tierra y su comunidad. Tenemos edades y oficios distintos, pero nos importan las mismas cosas.",
     viewMoreLabel: "Ver más",
     footerNote: "**Para proyectos más grandes sumo especialistas de confianza de mi red.**",
     founder: {
       title: "Con quién vas a trabajar",
-      body: "Soy Paul. Llevo más de 20 años creando tecnología y empresas. Hoy quiero dedicar esa experiencia a buenos proyectos con buena gente: quienes cuidan la tierra y la salud humana de forma natural. Trabajas directamente conmigo. Diseño la solución, programo el software y voy al terreno a ver cómo se usa. Empezamos con una primera versión pequeña que funcione y la mejoramos paso a paso.",
+      body: "Soy Paul. Llevo más de 20 años creando tecnología y empresas, y ahora quiero usar esa experiencia en buenos proyectos con buena gente: quienes cuidan la tierra y la salud humana de forma natural. Trabajas directamente conmigo. Diseño la solución, programo el software y voy al terreno a ver cómo se usa. Empezamos con una primera versión pequeña que funcione y la vamos mejorando.",
       facts: [
         { name: "NBN23", text: "Cofundador. Datos deportivos con FIBA, en más de 70 países." },
         { name: "Nagi Smartpool", text: "Cofundador. Seguridad y rendimiento para nadadores, con datos en vivo mientras nadan. 1 millón de sesiones de natación, con piscinas en España, Francia, Japón y Arabia Saudita." },
@@ -22,41 +22,41 @@ export const esAbout: AboutCopy = {
       {
         id: "paul",
         name: "Paul Ronayne",
-        title: "Fundador. Constructor de startups. Con las manos en la tierra.",
+        title: "Fundador, crea startups y mete las manos en la tierra",
         description:
-          "Más de 20 años construyendo empresas. Cofundé NBN23, una plataforma de datos deportivos con FIBA en más de 70 países, y Nagi, tecnología de seguridad y rendimiento para nadadores con datos en vivo, usada en España, Francia, Japón y Arabia Saudita. Hoy vivo en Colombia y construyo tecnología para proyectos que cuidan la tierra, las personas y las comunidades.",
+          "Llevo más de 20 años creando empresas. Cofundé NBN23, una plataforma de datos deportivos con FIBA en más de 70 países, y Nagi, tecnología de seguridad y rendimiento para nadadores con datos en vivo, usada en España, Francia, Japón y Arabia Saudita. Hoy vivo en Colombia y hago tecnología para proyectos que cuidan la tierra, las personas y las comunidades.",
         imageUrl: "/landing/photos/team/paul.jpg",
         accentColor: "bg-primary",
         shadowColor: "bg-black",
         linkedinUrl: "https://www.linkedin.com/in/paul-ronayne-69b37010a/",
         bio: {
           headline:
-            "Cofundador de startups que volvió a construir con las manos, para proyectos que cuidan la tierra, las personas y las comunidades.",
+            "Cofundé startups. Hoy hago tecnología para proyectos que cuidan la tierra, las personas y las comunidades.",
           sections: [
             {
               title: "De dónde vengo",
               content:
-                "Veinte años cofundando y construyendo empresas: NBN23 (datos deportivos, socio de FIBA, más de 70 países) y Nagi (seguridad y rendimiento para nadadores, con datos en vivo mientras nadan). Nagi ya suma 1 millón de sesiones de natación, con piscinas en España, Francia, Japón y Arabia Saudita, y es parte de la red de piscinas inteligentes de la federación española de natación. También lo instalamos con la YMCA en Estados Unidos, y ha salido en la televisión nacional española.",
+                "Llevo veinte años cofundando y levantando empresas. NBN23 es de datos deportivos: socio de FIBA, en más de 70 países. Nagi es de seguridad y rendimiento para nadadores, con datos en vivo mientras nadan. Ya suma 1 millón de sesiones de natación, con piscinas en España, Francia, Japón y Arabia Saudita, y es parte de la red de piscinas inteligentes de la federación española de natación. También lo instalamos con la YMCA en Estados Unidos, y ha salido en la televisión nacional española.",
             },
             {
               title: "Qué hago hoy",
               content:
-                "Vivo en Colombia y construyo la tecnología detrás de los buenos proyectos: software, sistemas de datos y conocimiento, registros de impacto y el caso de negocio para inversores. Diseñé y construí la plataforma completa de un proyecto de biotecnología y agricultura vertical.",
+                "Vivo en Colombia y hago la tecnología que hay detrás de buenos proyectos. Puede ser software, un sistema de datos y conocimiento, un registro de impacto o el caso de negocio para inversores. Para un proyecto de biotecnología y agricultura vertical diseñé y construí la plataforma completa.",
             },
             {
               title: "Cómo trabajo",
               content:
-                "Trabajas directamente conmigo. Lo diseño, lo construyo y voy al terreno. Si un proyecto necesita más manos, sumo especialistas de confianza. Primera versión rápido, y luego mejor con el uso real.",
+                "Trabajas directamente conmigo. Lo diseño, lo construyo y voy al terreno. Si un proyecto necesita más manos, llamo a especialistas de confianza. Saco rápido una primera versión y la mejoro cuando la gente ya la está usando.",
             },
             {
               title: "Con quién trabajo",
               content:
-                "Buena gente con buenos proyectos de regeneración, comunidades autosuficientes, salud holística y naturaleza y agritech, en Latinoamérica y el mundo.",
+                "Buena gente con buenos proyectos, en Latinoamérica y el mundo. Lo que conozco: regeneración, comunidades autosuficientes, salud holística, y naturaleza y agritech.",
             },
             {
               title: "Más allá de construir",
               content:
-                "A través de Semillero conecto a innovadores con los proyectos que los necesitan, para que la buena gente y las buenas innovaciones crezcan juntas.",
+                "También llevo Semillero, donde presento a gente con tecnología nueva a los proyectos que la necesitan.",
             },
           ],
           linkedinUrl: "https://www.linkedin.com/in/paul-ronayne-69b37010a/",
@@ -65,9 +65,9 @@ export const esAbout: AboutCopy = {
       {
         id: "rocky",
         name: "Rocky Ronayne",
-        title: "Joven constructor. Herramientas de IA. Semilla.",
+        title: "Crea con herramientas de IA y lleva Semilla",
         description:
-          "La nueva generación. Rocky construye con herramientas de IA junto a Paul: apps de demostración, sitios web y video. Está aprendiendo cómo una idea se convierte en un negocio real, proyecto a proyecto. Además lleva Semilla, su propio fondo para buenos proyectos.",
+          "Rocky trabaja con herramientas de IA junto a Paul: apps de demostración, sitios web y video. Está aprendiendo cómo una idea se vuelve un negocio de verdad, trabajando en proyectos reales. También lleva Semilla, su propio fondo para buenos proyectos.",
         imageUrl: "/landing/photos/team/rocky.jpeg",
         accentColor: "bg-primary",
         shadowColor: "bg-black",
@@ -76,9 +76,9 @@ export const esAbout: AboutCopy = {
       {
         id: "marta",
         name: "Marta Ronayne",
-        title: "Terapeuta holística. Fundadora de Munay-Ki.",
+        title: "Terapeuta holística y fundadora de Munay-Ki",
         description:
-          "Terapeuta holística y fundadora de Munay-Ki, el poder del amor. Marta trabaja con Reiki, meditación y productos naturales hechos a mano, uniendo la sabiduría ancestral con una ciencia sencilla. Lidera el trabajo en medicina holística y ancestral para el bienestar.",
+          "Marta es terapeuta holística y fundadora de Munay-Ki, el poder del amor. Trabaja con Reiki, meditación y productos naturales que hace a mano, y mezcla la sabiduría ancestral con una ciencia sencilla. Lidera nuestro trabajo en medicina holística y ancestral para el bienestar.",
         imageUrl: "/landing/photos/team/marta-new.jpg",
         accentColor: "bg-primary",
         shadowColor: "bg-black",
@@ -88,12 +88,12 @@ export const esAbout: AboutCopy = {
             {
               title: "Munay-Ki",
               content:
-                "Munay-Ki significa el poder del amor: el amor incondicional del Creador por toda la creación. El nombre viene de los ritos de iniciación de los Andes. Es donde Marta comparte Reiki, meditación y los productos naturales que hace a mano.",
+                "Munay-Ki significa el poder del amor: el amor incondicional del Creador por toda la creación. El nombre viene de los ritos de iniciación de los Andes. Desde ahí Marta comparte Reiki, meditación y los productos naturales que hace a mano.",
             },
             {
               title: "Qué lidera",
               content:
-                "Lidera el trabajo en productos naturales y medicina holística y ancestral para el bienestar, para que los proyectos de este mundo los guíe alguien que lo vive.",
+                "Marta lidera nuestro trabajo en productos naturales y en medicina holística y ancestral para el bienestar. Ella vive así, de modo que si tu proyecto es de este mundo, vas a hablar con alguien que lo conoce.",
             },
           ],
         },

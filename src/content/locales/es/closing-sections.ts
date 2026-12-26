@@ -12,25 +12,25 @@ export const esClosingSectionsContent: Pick<
         icon: "HeartHandshake",
         title: "AYNI",
         description:
-          "Una palabra andina para la reciprocidad. Yo te ayudo, tú me ayudas, y toda la comunidad se fortalece. Cada acuerdo que acepto tiene que ser bueno para todos.",
+          "Es la palabra andina para la reciprocidad: yo te ayudo, tú me ayudas y toda la comunidad se fortalece. Solo acepto un acuerdo si es bueno para todos.",
       },
       {
         icon: "Sprout",
         title: "CULTIVAR, NO EXTRAER",
         description:
-          "Relaciones largas antes que transacciones rápidas. Bueno para la tierra y para la gente que la habita.",
+          "Prefiero trabajar contigo durante años que venderte algo una sola vez. Tiene que ser bueno para la tierra y para la gente que vive en ella.",
       },
       {
         icon: "Scale",
         title: "HONESTIDAD ANTES QUE VENTAS",
         description:
-          "Si no soy la persona indicada, te lo digo. Si hay una forma más simple y barata, te la propongo.",
+          "Si no soy la persona indicada, te lo digo. Y si hay una forma más simple y barata de hacerlo, también.",
       },
       {
         icon: "Hammer",
         title: "LAS MANOS EN LA TIERRA",
         description:
-          "Trabajas directamente conmigo. Lo diseño, lo construyo y voy al terreno. Primera versión rápido, y luego mejor con el uso real.",
+          "Trabajas directamente conmigo, y voy al terreno. Te entrego rápido una primera versión y la mejoro cuando tu equipo ya la está usando.",
       },
     ],
     closing: "No soy neutral sobre lo que construyo.",
@@ -38,22 +38,22 @@ export const esClosingSectionsContent: Pick<
 
   whatHappensNext: {
     title: "¿Qué pasa cuando nos escribes?",
-    subtitle: "Simple. Sin sorpresas.",
+    subtitle: "Así funciona.",
     steps: [
       {
         number: "1",
         title: "Respondemos rápido",
-        description: "Una respuesta directa y un siguiente paso claro.",
+        description: "Te damos una respuesta directa y sabes qué sigue.",
       },
       {
         number: "2",
         title: "Si hay encaje, hablamos 15 minutos",
-        description: "Encontramos el cuello de botella real y el paso útil más pequeño.",
+        description: "Vemos qué te está frenando de verdad y qué es lo más pequeño que ya te serviría.",
       },
       {
         number: "3",
         title: "Si hace falta un plan, hacemos un Sprint de descubrimiento",
-        description: "El tiempo que haga falta, y un plan costeado que es tuyo.",
+        description: "Dura lo que haga falta, y el plan con costos es tuyo.",
       },
       {
         number: "4",
@@ -112,30 +112,30 @@ export const esClosingSectionsContent: Pick<
       general:
         "¡Hola! Soy el asistente de Cultivo Labs. Cuéntame qué estás construyendo y te ayudo en lo que pueda.",
       booking:
-        "Genial. Podemos agendar una llamada de 15 minutos con Paul. Cuéntame un poco en qué estás trabajando y lo dejo listo.",
+        "Podemos agendar una llamada de 15 minutos con Paul. Cuéntame un poco en qué estás trabajando y lo dejo listo.",
       story:
         "Paul es un cofundador de startups que ha lanzado productos a más de 70 países y construyó toda la plataforma de un proyecto de biotecnología y agricultura vertical. Trabajas directamente con nosotros. ¿Qué te gustaría saber?",
       service:
-        "Genial, te interesa {service}. Con gusto te lo explico. ¿Qué te gustaría saber?",
+        "Estás viendo {service}. ¿Qué te gustaría saber?",
       partnership:
-        "Me alegra que te interese trabajar juntos. Cuéntame un poco qué tienes en mente, un proyecto o una innovación, y seguimos desde ahí.",
+        "Así que estás pensando en trabajar con nosotros. ¿Es un proyecto o una innovación? Cuéntame un poco y seguimos desde ahí.",
       partnershipNamed:
-        "Genial, te interesa el paso {partnership}. Cuéntame un poco qué tienes en mente y te explico cómo funciona.",
+        "Estás viendo el paso {partnership}. Cuéntame un poco qué tienes en mente y te explico cómo funciona.",
       project:
-        "Genial, viste nuestro trabajo en {project}. ¿Qué estás construyendo tú? Cuéntanos y vemos si algo parecido encaja.",
+        "Estabas viendo nuestro trabajo en {project}. ¿Qué estás construyendo tú? Cuéntanos y vemos si algo parecido te sirve.",
       qualification:
         "Con gusto vemos si hay encaje. Cuéntame un poco qué estás construyendo.",
       qualificationSector:
-        "Genial, te interesa {sector}. Cuéntame un poco qué estás construyendo y vemos si hay encaje.",
+        "Estás viendo {sector}. Cuéntame un poco qué estás construyendo y vemos si hay encaje.",
       impact:
-        "Me encanta que te interese el trabajo con propósito. Cuéntame qué estás construyendo y te ayudo en lo que pueda.",
+        "Qué bueno conocer a alguien que construye con un propósito. Cuéntame de qué se trata y te ayudo en lo que pueda.",
       formFallback: "¿Prefieres una llamada rápida con Paul? Deja tus datos.",
     },
   },
 
   contactForm: {
     title: "Agenda una charla de 15 minutos",
-    subtitle: "Comparte lo básico y llego preparado.",
+    subtitle: "Cuéntame lo básico y llego preparado.",
     nameLabel: "Nombre",
     namePlaceholder: "Tu nombre",
     emailLabel: "Email",
