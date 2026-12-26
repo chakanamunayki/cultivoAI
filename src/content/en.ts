@@ -48,7 +48,7 @@ export const en: SiteContent = {
     microcopy: "You work directly with Paul. Based in Colombia, working worldwide.",
     cta: "Let's talk",
     secondaryCta: "See projects",
-    noDramaText: "Clear scope. Fast version one. Direct iteration.",
+    noDramaText: "Clear scope, a quick first version, then we improve it together.",
     field: {
       sampleLabel: "Example",
       plots: { rows: "Plot 2, 1.1 ha", field: "Plot 4, 2.3 ha" },
@@ -117,9 +117,9 @@ export const en: SiteContent = {
 
   semillero: {
     title: "Semillero",
-    subtitle: "Spanish for seedbed. Where good projects grow together.",
+    subtitle: "Spanish for seedbed. It's where I introduce people who should meet.",
     body:
-      "I talk every week with innovators around the world: new energy, soil, water and health technologies looking for real places to work. And I know projects across Latin America that need exactly that. Semillero brings them together, so good people and good innovations get stronger side by side.",
+      "Every week I talk to people around the world with new technology for energy, soil, water and health. They're looking for real places to put it to work. I also know projects across Latin America that need exactly that, so I put the two in touch.",
     innovationTitle: "Got a technology you think would work in Latin America?",
     innovationBody:
       "Let's check before you spend money on expanding. I can help you find out who needs it and what they'd pay, and what's likely to get in the way.",

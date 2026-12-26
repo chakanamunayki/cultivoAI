@@ -5,7 +5,7 @@ export const esProjectsContent: Pick<
   "projectsTitle" | "projectsSubtitle" | "projects" | "projectsInProgressTitle" | "projectsInProgress"
 > = {
 projectsTitle: "Proyectos",
-projectsSubtitle: "Trabajo seleccionado",
+projectsSubtitle: "Algunos trabajos",
 // Sin nombres a propósito: ningún socio se nombra hasta que lo apruebe.
 projectsInProgressTitle: "En marcha ahora",
 projectsInProgress: [
@@ -62,11 +62,11 @@ projectsInProgress: [
       },
       {
         label: "Tres partes, un registro",
-        text: "Propagación de plantas nativas, restauración en campo con comunidades locales y monitoreo satelital de la supervivencia.",
+        text: "Propagar plantas nativas, restaurar la tierra con comunidades locales y revisar por satélite cuántas sobreviven.",
       },
       {
         label: "Nuestra parte",
-        text: "El registro: software que une cada lote de plantas, del vivero al campo, con cuántas sobreviven, y lo convierte en los informes de cumplimiento que pide la autoridad. Se construye mientras se hace el trabajo, no al final.",
+        text: "El registro. Es un software que une cada lote de plantas, del vivero al campo, con cuántas sobreviven, y lo convierte en los informes de cumplimiento que pide la autoridad. Se va llenando mientras se hace el trabajo, así nadie tiene que armarlo al final.",
       },
       {
         label: "Siguiente paso",
@@ -79,33 +79,33 @@ projects: [
   {
     title: "Plataforma de conocimiento protegido para un proyecto de biotecnología y agricultura vertical",
     chatName: "la plataforma de conocimiento protegido",
-    desc: "Construí el software de una plataforma de producción agri-biotech en Colombia: un constructor de protocolos donde los científicos crean y gestionan cada receta, y un cerebro del proyecto que guía paso a paso a quien lo ejecuta, sin exponer nunca el protocolo completo. La IP se queda en el sistema, no en el teléfono de alguien.",
+    desc: "Construí el software de una plataforma de producción agri-biotech en Colombia. Los científicos escriben y gestionan cada receta en un constructor de protocolos. Cuando alguien ejecuta una, el cerebro del proyecto lo guía paso a paso y nunca le muestra el protocolo completo. La IP se queda en el sistema, no en el teléfono de alguien.",
     fullDesc:
-      "La plataforma convierte un objetivo biológico en un proceso de producción vegetal controlado, medible y reproducible, y construí el software que lo hace funcionar de punta a punta. Primero, el constructor de protocolos: los científicos y líderes de laboratorio crean, versionan y gestionan el protocolo completo en un solo lugar, cada paso, parámetro y secuencia. Esa biblioteca de protocolos es la IP. Segundo, el cerebro del proyecto: cuando llega el momento de ejecutar un protocolo, guía a quien hace el trabajo paso a paso, qué hacer ahora, los parámetros, la frecuencia, la asepsia, y captura sus observaciones contra ese paso. El operador ejecuta sin tener nunca la receta completa. El acceso es por rol: el técnico de laboratorio es guiado por los pasos, el equipo comercial ve clientes, el director ve todo. Creación y ejecución son un solo loop, y el protocolo completo y los datos acumulados se quedan en el sistema, no en las manos del operador.",
-    lessons: "Quien ejecuta un protocolo no necesita el protocolo completo. Necesita el paso actual. Creación y ejecución son un solo loop, y la receta completa, la IP real, nunca tiene que salir del sistema.",
+      "La plataforma toma un objetivo biológico y lo convierte en un proceso de producción vegetal que se puede controlar, medir y repetir. Construí el software que lo hace funcionar de punta a punta. Tiene dos partes. En el constructor de protocolos, los científicos y líderes de laboratorio escriben, versionan y gestionan el protocolo completo: cada paso, parámetro y secuencia. Esa biblioteca es la IP. Después, cuando toca ejecutar un protocolo, el cerebro del proyecto guía a quien hace el trabajo, un paso a la vez. Le dice qué hacer ahora, con los parámetros, la frecuencia y la asepsia, y guarda lo que observa en ese paso. Esa persona nunca tiene la receta completa. Lo que ves depende de tu rol: el técnico de laboratorio recibe los pasos, el equipo comercial ve clientes y el director ve todo. El protocolo completo y todos los datos se quedan en el sistema.",
+    lessons: "Quien ejecuta un protocolo no lo necesita completo. Necesita el paso en el que está. Así la receta completa, que es la IP de verdad, nunca tiene que salir del sistema.",
     status: "Activo",
     image: "",
     animationKey: "company-brain",
     tags: ["Cerebro del proyecto", "Constructor de protocolos", "Agri-biotech"],
     modal: {
       whatItMeans:
-        "Una plataforma de dos partes sobre una operación agri-biotech real. Un constructor de protocolos donde los científicos crean, versionan y gestionan la biblioteca completa de recetas, y un cerebro del proyecto que guía paso a paso a quienes ejecutan y trae de vuelta sus observaciones. Todo limitado a cada rol, y el protocolo completo nunca sale del sistema.",
+        "Son dos partes, hechas para una operación agri-biotech real. Los científicos escriben, versionan y gestionan las recetas en un constructor de protocolos. Luego un cerebro del proyecto guía paso a paso a quienes hacen el trabajo y trae de vuelta sus observaciones. Cada rol ve solo su parte, y el protocolo completo nunca sale del sistema.",
       whyItMatters:
-        "En la producción basada en ciencia, el protocolo es la IP. Si entregas la receta completa a todos los que la ejecutan, se filtra entre roles y se va por la puerta. El cerebro del proyecto guía la ejecución paso a paso, así el operador recibe exactamente lo que necesita para hacer el trabajo y nunca el protocolo completo. La IP se queda estructurada, con acceso por rol y en manos de la empresa.",
+        "Cuando la producción depende de la ciencia, el protocolo es la IP. Si le das la receta completa a todos los que la ejecutan, tarde o temprano se va por la puerta. Aquí el operador recibe justo lo que necesita para el paso en el que está, y nunca el protocolo completo. La empresa conserva la IP, ordenada y con acceso por rol.",
       whatsIncluded: [
-        "Constructor y gestor de protocolos donde los científicos y líderes de laboratorio crean, versionan y actualizan la biblioteca completa de protocolos: pasos, parámetros, secuencia",
-        "Guía de ejecución paso a paso: el operador ve el paso actual, sus parámetros y frecuencia, nada más",
-        "Observaciones capturadas contra cada paso a medida que se hace el trabajo",
-        "Acceso por rol, para que el protocolo completo y los datos se queden protegidos en el sistema",
-        "El cerebro del proyecto responde por Telegram: el equipo pregunta, registra y recibe el siguiente paso desde el chat que ya usa, con habilidades para tareas concretas",
+        "Un constructor de protocolos donde los científicos y líderes de laboratorio escriben, versionan y actualizan toda la biblioteca: pasos, parámetros, secuencia",
+        "Guía paso a paso: el operador ve el paso actual con sus parámetros y su frecuencia, y nada más",
+        "Observaciones guardadas en cada paso mientras se hace el trabajo",
+        "Acceso por rol, para que el protocolo completo y los datos queden protegidos",
+        "Un cerebro del proyecto que responde por Telegram: el equipo pregunta, registra y recibe el siguiente paso en el chat que ya usa, con habilidades para tareas concretas",
       ],
       idealFit: [
-        "Laboratorios y equipos agri-biotech cuya IP de protocolos es el activo central",
-        "Operaciones que necesitan que el personal de campo o laboratorio ejecute protocolos con precisión sin entregar la receta completa",
-        "Equipos que necesitan que el know-how y los datos se queden en la empresa cuando cambian las personas",
+        "Laboratorios y equipos agri-biotech cuyos protocolos son su activo principal",
+        "Operaciones donde el personal de campo o laboratorio tiene que seguir un protocolo con precisión, sin recibir la receta completa",
+        "Equipos que quieren que el conocimiento y los datos se queden cuando cambian las personas",
       ],
       typicalOutcome:
-        "Los protocolos se ejecutan con consistencia en el terreno, las observaciones regresan estructuradas, y la receta completa, la IP real, se queda dentro de la empresa en lugar del teléfono de alguien.",
+        "La gente ejecuta los protocolos igual cada vez, sus observaciones vuelven ordenadas y la receta completa se queda dentro de la empresa.",
     },
   },
   {

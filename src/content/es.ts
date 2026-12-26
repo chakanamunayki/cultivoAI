@@ -48,7 +48,7 @@ export const es: SiteContent = {
     microcopy: "Trabajas directamente con Paul. Desde Colombia, para el mundo.",
     cta: "Hablemos",
     secondaryCta: "Ver proyectos",
-    noDramaText: "Alcance claro. Primera versión rápida. Iteración directa.",
+    noDramaText: "Alcance claro, una primera versión rápida y luego la mejoramos juntos.",
     field: {
       sampleLabel: "Ejemplo",
       plots: { rows: "Lote 2, 1,1 ha", field: "Lote 4, 2,3 ha" },
@@ -117,9 +117,9 @@ export const es: SiteContent = {
 
   semillero: {
     title: "Semillero",
-    subtitle: "Donde los buenos proyectos crecen juntos.",
+    subtitle: "Donde presento a gente que debería conocerse.",
     body:
-      "Hablo cada semana con innovadores de todo el mundo: nuevas tecnologías de energía, suelo, agua y salud que buscan lugares reales donde funcionar. Y conozco proyectos en Latinoamérica que necesitan justo eso. Semillero los une, para que la buena gente y las buenas innovaciones se fortalezcan juntas.",
+      "Cada semana hablo con gente de todo el mundo que tiene tecnología nueva para energía, suelo, agua y salud, y que busca lugares reales donde ponerla a funcionar. También conozco proyectos en Latinoamérica que necesitan justo eso, así que los pongo en contacto.",
     innovationTitle: "¿Tienes una tecnología que crees que funcionaría en Latinoamérica?",
     innovationBody:
       "Mejor comprobarlo antes de gastar en expandirte. Te ayudo a averiguar quién la necesita y cuánto pagaría, y qué te puede complicar el camino.",

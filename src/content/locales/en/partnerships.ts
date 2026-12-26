@@ -6,10 +6,10 @@ export const enPartnershipsContent: Pick<
 > = {
   partnershipsTitle: "Ways to work together",
   partnershipsSubtitle:
-    "It starts with a conversation. Then three simple steps, each with a clear scope and a price agreed with you before any work begins.",
+    "It starts with a conversation. After that there are three steps, and we agree the scope and price of each one before any work begins.",
   partnershipsExtras: {
     missionLine:
-      "Mission-led project or a Semillero innovation? Terms can flex when the fit is right.",
+      "Is yours a mission-led project or a Semillero innovation? If the fit is right, the terms can flex.",
     missionCta: "Tell me about it",
   },
   partnerships: [
@@ -17,45 +17,45 @@ export const enPartnershipsContent: Pick<
       name: "Discovery Sprint",
       tagline: "1 · Start here",
       description:
-        "First, a free conversation about your goal. If a sprint fits, I spend as long as it needs with your team, agreed with you up front, mapping what you have, what's missing and what to build first. You leave with a costed plan that is yours to keep.",
+        "First we have a free conversation about your goal. If a sprint makes sense, I spend time with your team, as long as it needs and agreed up front, working out what you have, what's missing and what to build first. You get a costed plan, and it's yours to keep.",
       terms: "Fixed price, agreed with you after that first conversation.",
       idealFor: ["Projects with real IP, land or data to protect", "Anyone unsure what to build first"],
       icon: "Hourglass",
       modal: {
         whatItMeans:
-          "I start with a free call to understand your objective. If a sprint fits, it is a short, senior engagement to map your architecture, protect your IP, and scope the build, before anyone writes production code.",
+          "It starts with a free call, so I can understand what you're trying to do. If a sprint makes sense, it's a short piece of work: I map your architecture, work out how to protect your IP and scope the build. All of that happens before anyone writes production code.",
         whyItMatters:
-          "Most projects go wrong at a fuzzy start. The call costs you nothing and tells us both whether there is a fit. The sprint then gives you a costed, defensible plan and a clear first build, with no open-ended commitment.",
+          "Most projects go wrong because the start was vague. The call costs you nothing and tells us both whether there's a fit. After the sprint you have a costed plan you can defend, you know what to build first, and you haven't signed up to anything open-ended.",
         whatsIncluded: [
-          "A free intro call to understand your objective and size the sprint",
-          "Architecture gap map: what you have, what's missing, what to build",
-          "IP-isolation design: how to protect protocols and scope access by role",
-          "MVP scope: the smallest useful first build",
-          "Costed build plan: phases, timeline, and price",
+          "A free first call to understand your goal and size the sprint",
+          "A map of your architecture: what you have, what's missing, what to build",
+          "How to protect your IP and protocols, and who gets to see what",
+          "The smallest first build that would be useful",
+          "A costed build plan with phases, timeline and price",
         ],
         idealFit: [
           "Projects with real IP, land or data to protect",
-          "Founders who want a plan before a big build commitment",
-          "Teams that need real numbers to green-light budget",
+          "Founders who want a plan before committing to a big build",
+          "Teams that need real numbers to get a budget approved",
         ],
         typicalOutcome:
-          "You leave with one document: a clear, costed plan you can act on, build with me or take to anyone.",
+          "One document: a clear, costed plan you can act on, with me or with anyone else.",
       },
     },
     {
       name: "Build",
       tagline: "2 · Version one",
       description:
-        "I build version one from the plan: software and platforms, data and AI systems, or the record that proves your impact. Then it gets better with real use.",
+        "I build version one from the plan. That could be software or a platform, a data and AI system, or the record that proves your impact. Then it gets better as people use it.",
       terms: "Fixed price, agreed with you before I start.",
       idealFor: ["Teams with a plan or a clear spec"],
       icon: "Briefcase",
       imageUrl: "/landing/photos/partnerships/standard-project.jpg",
       modal: {
         whatItMeans:
-          "Version one of what the sprint planned, with a clear scope, a timeline and a fixed price agreed with you before I start.",
+          "I build version one of what we planned in the sprint. The scope, the timeline and a fixed price are agreed with you before I start.",
         whyItMatters:
-          "You know what you are getting, when, and what it costs. No open-ended bill and no surprises halfway through.",
+          "You know what you're getting, when, and what it costs. The price is fixed, so the bill doesn't grow halfway through.",
         whatsIncluded: [
           "Built from the plan agreed in the sprint",
           "Milestones you can see and test as I go",
@@ -66,17 +66,17 @@ export const enPartnershipsContent: Pick<
         idealFit: [
           "Teams that have finished a sprint, or already have a clear spec",
           "Projects where a working version one matters most",
-          "Organisations ready to invest in doing it properly",
+          "Organisations ready to pay for doing it properly",
         ],
         typicalOutcome:
-          "A working version one in your hands, documented and ready to grow.",
+          "A version one that works, with documentation, ready to build on.",
       },
     },
     {
       name: "Ongoing support",
       tagline: "3 · Keep it growing",
       description:
-        "Once it is live, I keep it running and improving month by month. For bigger projects, I can stay on as your hands-on tech partner.",
+        "Once it's live, I keep it running and improve it month by month. On bigger projects, I can stay on as your hands-on tech partner.",
       terms: "Monthly, agreed with you. 30 days' notice either side.",
       idealFor: ["Teams with a live system they rely on"],
       icon: "TrendingUp",
@@ -85,11 +85,11 @@ export const enPartnershipsContent: Pick<
         whatItMeans:
           "A monthly arrangement to keep your system running, fix what breaks and add what your team needs next.",
         whyItMatters:
-          "Systems that nobody looks after stop being used. A small monthly plan keeps yours useful as your work and your team change.",
+          "When nobody looks after a system, people stop using it. A small monthly plan keeps yours useful as your work and your team change.",
         whatsIncluded: [
           "Monitoring and fixes",
           "Updates as your protocols, data or team change",
-          "A regular review of what is working and what is not",
+          "A regular look at what's working and what isn't",
           "Small improvements each month, agreed in advance",
           "For bigger projects: me as your hands-on tech partner",
         ],

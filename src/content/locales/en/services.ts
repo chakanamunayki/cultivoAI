@@ -7,7 +7,7 @@ export const enServicesContent: Pick<
   servicesTitle: "What we build",
   servicesTagline: "The tech behind good projects, from first idea to proof that it works.",
   servicesSubtitle:
-    "No hype. I build practical systems that help good projects work well. Not sure where to start? Fifteen minutes is enough.",
+    "I build practical systems that help good projects work well. Not sure where to start? Give me fifteen minutes.",
   servicesExamples: {
     title: "Connect what you already measure",
     intro:
@@ -33,31 +33,31 @@ export const enServicesContent: Pick<
       title: "Software and platforms",
       eng: "Software and platforms",
       description:
-        "Websites, apps and internal tools, built properly and fast. Version one in weeks, then improved with real use.",
+        "Websites, apps and internal tools, built properly and fast. You get version one in weeks, and it improves as people use it.",
       details: [
-        "Websites that explain your project clearly and build trust.",
-        "Apps and internal tools built around how your team actually works.",
-        "Version one in weeks, then improved with real use.",
+        "Websites that make your project easy to understand and trust.",
+        "Apps and internal tools that fit the way your team works.",
+        "Version one in weeks. We improve it once people are using it.",
       ],
       animationKey: "software-web",
       modal: {
         whatItMeans:
-          "I design and build the software your project needs: websites, apps, field tools, client portals and internal tools. I tell you straight what to build now and what can wait.",
+          "I design and build the software your project needs, whether that's a website, an app, a field tool, a client portal or something internal. I'll tell you straight what to build now and what can wait.",
         whyItMatters:
-          "Most good projects don't have a technical founder in the room. That gap costs months and wrong turns. I've co-founded and built startups, so I can make the technical calls and build with you.",
+          "Most good projects don't have a technical founder in the room, and that costs them months and wrong turns. I've co-founded and built startups, so I can make the technical calls and build it with you.",
         whatsIncluded: [
-          "Scope and roadmap: what to build now versus later",
-          "Websites, apps and internal tools built around your workflows",
-          "Technical and stack decisions that hold up as you grow",
-          "Launch, basic analytics and a short iteration window after launch",
+          "A scope and roadmap: what to build now and what to leave for later",
+          "Websites, apps and internal tools built around the way you work",
+          "Technical choices that still hold up as you grow",
+          "Launch, basic analytics and a short period of improvements afterwards",
         ],
         idealFit: [
-          "Projects that need real tools, not slides",
-          "Founders without a technical partner who need clarity and momentum",
-          "Teams that want tools built for their work, not off-the-shelf software that half fits",
+          "Projects that need a working tool, not more slides",
+          "Founders without a technical partner who want to get moving",
+          "Teams tired of off-the-shelf software that half fits",
         ],
         typicalOutcome:
-          "A version one you can ship and learn from, built on sound technical choices, with fewer wrong turns and less wasted budget.",
+          "A version one you can launch and learn from, built on sound technical choices, with less time and budget wasted along the way.",
       },
     },
     {
@@ -65,33 +65,33 @@ export const enServicesContent: Pick<
       title: "Data, knowledge and AI systems",
       eng: "Data, knowledge and AI systems",
       description:
-        "One project brain: your know-how, your business and market knowledge, your data and your decisions. Protocols protected, field and lab data structured, AI used where it actually helps.",
+        "One project brain for your know-how, your business and market knowledge, your data and your decisions. It protects your protocols, organises your field and lab data, and uses AI where it helps.",
       details: [
-        "One project brain with access by role: each person sees their part, whoever runs the project sees the whole picture.",
-        "Field, lab and sensor data structured into views you can decide from.",
+        "Access by role: each person sees their part, and whoever runs the project sees all of it.",
+        "Field, lab and sensor data laid out so you can make a decision from it.",
         "Talk to it on WhatsApp or Telegram: ask, log field notes and get the next step.",
       ],
       animationKey: "company-brain",
       modal: {
         whatItMeans:
-          "A protected project brain, built on what your project really knows: protocols and processes, field and lab data, business and market knowledge, history. On top of it, the dashboards, automations and assistants that turn it into daily decisions.",
+          "It's a protected project brain, built on what your project already knows: protocols and processes, field and lab data, business and market knowledge, history. On top go the dashboards, automations and assistants your team uses day to day.",
         whyItMatters:
-          "Your know-how is often your most valuable asset, and today it lives in PDFs, in people's heads and in WhatsApp. When someone leaves, it leaves with them. And most people won't open another dashboard, so the brain comes to the chat app they already use. I built exactly this layer for a biotech and vertical farming project, and it keeps getting more useful every day the team uses it.",
+          "Your know-how is often your most valuable asset, and right now it's in PDFs, in people's heads and in WhatsApp. When someone leaves, it goes with them. Most people won't open another dashboard either, so the brain comes to the chat app they already use. I built exactly this for a biotech and vertical farming project.",
         whatsIncluded: [
-          "Your protocols, processes, documents and business and market knowledge turned into one structured, versioned brain",
-          "Access by role: each person sees the part they need, and whoever runs it sees the full picture across one project or several",
+          "Your protocols, processes, documents and business and market knowledge in one organised, versioned brain",
+          "Access by role: each person sees the part they need, and whoever runs it sees everything, across one project or several",
           "Field, lab, sensor and satellite data in one live view",
           "Talk to it on WhatsApp or Telegram, with skills for your own workflows and connections to your other apps and devices",
           "Automations and AI assistants for the repetitive work",
-          "Privacy by design: runs on your own infrastructure when it needs to",
+          "Privacy from the start: it runs on your own infrastructure when it needs to",
         ],
         idealFit: [
-          "Teams whose protocols or know-how are the core asset",
-          "Projects with data scattered across files, tools and field devices",
-          "Teams that want their knowledge to stay when people leave",
+          "Teams whose protocols or know-how are their main asset",
+          "Projects with data spread across files, tools and field devices",
+          "Teams that don't want to lose what they know when people leave",
         ],
         typicalOutcome:
-          "Your know-how is protected and easy to find, your data turns into decisions, and the team stops waiting on the one person who knows.",
+          "Your know-how is protected and easy to find, you can make decisions from your data, and the team stops waiting on the one person who knows.",
       },
     },
     {
@@ -99,20 +99,20 @@ export const enServicesContent: Pick<
       title: "Proof and records",
       eng: "Proof and records",
       description:
-        "Funders, buyers and partners want evidence. I build the record that shows what you did and that it worked: impact tracking, MRV for carbon and biochar, restoration and survival data, one auditable history.",
+        "Funders, buyers and partners want evidence. I build the record that shows what you did and that it worked: impact tracking, MRV for carbon and biochar, restoration and survival data, all in one history they can audit.",
       details: [
-        "Impact tracking that funders and partners can trust.",
+        "Impact tracking your funders and partners can trust.",
         "MRV for carbon and biochar, restoration and survival data.",
-        "One auditable history of what you did and what it achieved.",
+        "One history of what you did and what came of it, ready to audit.",
       ],
       animationKey: "dashboards",
       modal: {
         whatItMeans:
-          "A system that records what your project does in the field and what it achieves, in a form funders, buyers, certifiers and partners can check.",
+          "A system that records what your project does in the field and what it achieves, so funders, buyers, certifiers and partners can check it for themselves.",
         whyItMatters:
-          "Good work that can't be proven is hard to fund and hard to sell. Carbon buyers, impact investors and grant makers all ask for evidence. A clean, auditable record turns your work into something they can say yes to.",
+          "If you can't prove good work, it's hard to fund and hard to sell. Carbon buyers, impact investors and grant makers all ask for evidence, and a clean record makes it much easier for them to say yes.",
         whatsIncluded: [
-          "Definition of what to measure and why, matched to who will read it",
+          "What to measure and why, depending on who will read it",
           "Field data capture: plots, plantings, survival, soil, photos, GPS",
           "MRV workflows for carbon and biochar",
           "Reports and dashboards for funders, buyers and partners",
@@ -124,7 +124,7 @@ export const enServicesContent: Pick<
           "Projects that need to show the land is coming back",
         ],
         typicalOutcome:
-          "Evidence you can hand to a funder or buyer with confidence, and far less time spent building reports by hand.",
+          "Evidence you can hand to a funder or buyer with confidence, and far less time putting reports together by hand.",
       },
     },
     {
@@ -132,32 +132,32 @@ export const enServicesContent: Pick<
       title: "Startup and investment readiness",
       eng: "Startup and investment readiness",
       description:
-        "I've sat in the co-founder seat. I help you shape the model, the numbers and the story so investors and funders can say yes.",
+        "I've been a co-founder, so I know that side of the table. I help you work on the model, the numbers and the story until investors and funders can say yes.",
       details: [
-        "A business model that holds up to hard questions.",
-        "Numbers investors and funders can follow.",
-        "A clear story, a deck and the tech plan behind it.",
+        "A business model that survives hard questions.",
+        "Numbers an investor or funder can follow.",
+        "A clear story, a deck and the tech plan behind them.",
       ],
       animationKey: "startup",
       modal: {
         whatItMeans:
-          "Hands-on help getting your project ready for investors, funders and partners: the model, the numbers, the story and the technical plan that backs it up.",
+          "I help you get your project ready for investors, funders and partners. We work on the model, the numbers and the story, and on the technical plan that backs them up.",
         whyItMatters:
-          "Many good projects stall because the idea is strong but the case for investing isn't. I've co-founded and built startups, so I know the questions investors ask and how to answer them honestly.",
+          "A lot of good projects stall because the idea is strong but the case for investing isn't. I've co-founded and built startups, so I know what investors ask and how to answer them honestly.",
         whatsIncluded: [
-          "Business model and revenue logic review",
-          "Financial model and key numbers",
-          "Pitch story and deck",
-          "Technical plan and costed roadmap",
+          "A review of your business model and how it makes money",
+          "A financial model with the numbers that matter",
+          "Your pitch story and deck",
+          "A technical plan and costed roadmap",
           "Introductions through my network when the fit is right",
         ],
         idealFit: [
           "Founders preparing to raise or apply for funding",
-          "Projects with strong impact that need a stronger business case",
-          "Teams that want an experienced co-founder view without hiring one",
+          "Projects with strong impact and a business case that needs work",
+          "Teams that want an experienced co-founder's view without hiring one",
         ],
         typicalOutcome:
-          "A model, numbers and story that hold up in front of investors and funders, and a clear plan for what the money will build.",
+          "A model, numbers and a story that hold up in front of investors and funders, and a clear plan for what the money will build.",
       },
     },
   ],

@@ -74,7 +74,7 @@ export const esUi: UiLabels = {
     errorName: "Por favor ingresa tu nombre.",
     errorEmail: "Por favor ingresa un email válido.",
     errorProjectType: "Por favor selecciona un tipo de proyecto.",
-    errorGeneric: "Hubo un error enviando el formulario. Intenta de nuevo o escríbeme por WhatsApp.",
+    errorGeneric: "El formulario no se envió. Intenta de nuevo o escríbeme por WhatsApp.",
     errorTooMany: "Llegaron varios mensajes seguidos desde tu conexión. Espera unos minutos o escríbeme por WhatsApp.",
     trapLabel: "Deja este campo vacío",
   },
