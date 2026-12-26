@@ -35,7 +35,7 @@ export const es: SiteContent = {
     tagline: "TECNOLOGÍA PARA BUENOS PROYECTOS",
     line1: "Construyo la tecnología para proyectos que cuidan la tierra y a su gente.",
     subheadline:
-      "Notas de campo, laboratorio, satélite, sensores de suelo y drones, unidos en un cerebro del proyecto que sugiere el siguiente paso por WhatsApp.",
+      "Notas de campo, laboratorio, satélite, sensores de suelo y drones, unidos en un cerebro del proyecto que sugiere el siguiente paso en tu celular.",
     audience: [],
     audienceLabel: "Para:",
     audienceChips: [

@@ -35,7 +35,7 @@ export const en: SiteContent = {
     tagline: "TECH FOR GOOD PROJECTS",
     line1: "I build the tech for projects that look after land and people.",
     subheadline:
-      "Field notes, lab results, satellite, soil sensors and drones, joined in one project brain that suggests the next step on WhatsApp.",
+      "Field notes, lab results, satellite, soil sensors and drones, joined in one project brain that suggests the next step on your phone.",
     audience: [],
     audienceLabel: "Built for:",
     audienceChips: [
