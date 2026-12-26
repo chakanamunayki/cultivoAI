@@ -12,27 +12,27 @@ projectsInProgress: [
   {
     status: "Working demo, in development",
     title: "Cultivo Labs app: from protocol to harvest",
-    desc: "One place to run a growing project, from the first step to the last harvest. We're starting with mushrooms, and vertical farms are next.",
+    desc: "It walks you through a grow, step by step, until the last harvest. Mushrooms first. Vertical farms after that.",
     details: [
       {
-        label: "Follow",
-        text: "The grower sees today's step on their phone.",
+        label: "On your phone",
+        text: "Whoever is in the grow room sees what to do next and notes how many kilos they picked.",
       },
       {
-        label: "Watch",
-        text: "Temperature, humidity and CO₂ are checked against the target for each stage. If something is off, the app suggests what to do and a person approves it.",
+        label: "In the grow room",
+        text: "The app checks temperature, humidity and CO₂ against the target for that stage. When a room goes out of range, it suggests a fix. Someone has to approve it, and the app never touches your equipment.",
       },
       {
-        label: "Work where you like",
-        text: "Use the dashboard or Telegram. Both read and write the same project data. WhatsApp comes later.",
+        label: "Dashboard or Telegram",
+        text: "Use whichever you prefer, it's the same data. WhatsApp isn't ready yet.",
       },
       {
         label: "The project brain",
-        text: "Protocols, readings, questions and results stay together, so the knowledge stays with the project. We're now designing how it learns: it will suggest improvements from each harvest, and a person decides.",
+        text: "Your protocols, readings, questions and results live in one place, so they don't walk out the door when someone leaves. I'm still working on how it learns from each harvest. The plan is that it suggests a change and a person decides.",
       },
       {
-        label: "Next step",
-        text: "Connecting real sensors. We're looking for a first farm to try it with.",
+        label: "What's missing",
+        text: "Real sensors. The demo runs on simulated readings, so I'm looking for a first farm to try it on.",
       },
     ],
     screens: [
@@ -49,7 +49,7 @@ projectsInProgress: [
         height: 474,
       },
     ],
-    screensNote: "Real screens from the demo, in Spanish. The data is invented.",
+    screensNote: "Screens from the demo, in Spanish. The numbers are made up.",
   },
   {
     status: "Consortium forming",
