@@ -12,19 +12,19 @@ export const esServicesContent: Pick<
   servicesExamples: {
     title: "Conecta lo que ya mides",
     intro:
-      "Cuéntame el problema y te ayudo a encontrar las herramientas adecuadas y a unirlas. Por ejemplo, podría:",
+      "Seguramente ya tienes los datos, pero en varios sitios. Cuéntame qué está fallando y vemos qué hay que conectar. Algunas cosas que podría montar:",
     items: [
       {
         title: "Cultivo de hongos",
-        text: "Avisarte cuando un cuarto se seca demasiado, antes de perder la cosecha.",
+        text: "Un cuarto empieza a secarse a las 3 de la mañana y te llega un mensaje, cuando todavía puedes salvar la cosecha.",
       },
       {
         title: "Granja vertical",
-        text: "Comparar lotes para ver qué condiciones dieron la mejor cosecha.",
+        text: "Poner dos lotes lado a lado y ver qué fue distinto en el que creció mejor.",
       },
       {
         title: "Proyecto de restauración",
-        text: "Reunir imágenes satelitales y visitas de campo en un registro que un financiador pueda revisar.",
+        text: "Tener juntas las imágenes satelitales y las visitas de campo, para no andar buscando en carpetas cuando un financiador pida pruebas.",
       },
     ],
   },

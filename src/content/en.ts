@@ -120,9 +120,9 @@ export const en: SiteContent = {
     subtitle: "Spanish for seedbed. Where good projects grow together.",
     body:
       "I talk every week with innovators around the world: new energy, soil, water and health technologies looking for real places to work. And I know projects across Latin America that need exactly that. Semillero brings them together, so good people and good innovations get stronger side by side.",
-    innovationTitle: "Have a technology that could work in Latin America?",
+    innovationTitle: "Got a technology you think would work in Latin America?",
     innovationBody:
-      "I can help you find out who needs it, what they'd pay and what stands in the way, before you spend on expansion.",
+      "Let's check before you spend money on expanding. I can help you find out who needs it and what they'd pay, and what's likely to get in the way.",
     projectCta: "I have a project",
     innovationCta: "I have an innovation",
   },

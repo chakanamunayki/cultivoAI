@@ -12,27 +12,27 @@ projectsInProgress: [
   {
     status: "Demo funcional, en desarrollo",
     title: "App de Cultivo Labs: del protocolo a la cosecha",
-    desc: "Un solo lugar para llevar un proyecto de cultivo, del primer paso a la última cosecha. Empezamos con hongos, y después vienen las granjas verticales.",
+    desc: "Te acompaña paso a paso durante todo el cultivo, hasta la última cosecha. Primero hongos. Después, granjas verticales.",
     details: [
       {
-        label: "Seguir",
-        text: "Quien cultiva ve el paso de hoy en su celular.",
+        label: "En tu celular",
+        text: "Quien está en el cuarto ve qué toca hacer y anota cuántos kilos cosechó.",
       },
       {
-        label: "Vigilar",
-        text: "La temperatura, la humedad y el CO₂ se comparan con la meta de cada etapa. Si algo se sale, la app sugiere qué hacer y una persona lo aprueba.",
+        label: "En el cuarto de cultivo",
+        text: "La app compara la temperatura, la humedad y el CO₂ con la meta de esa etapa. Cuando un cuarto se sale de rango, sugiere qué hacer. Alguien tiene que aprobarlo, y la app nunca toca tus equipos.",
       },
       {
-        label: "Trabaja donde prefieras",
-        text: "Usa el panel o Telegram. Los dos leen y guardan los mismos datos del proyecto. WhatsApp llegará después.",
+        label: "Panel o Telegram",
+        text: "Usa el que prefieras, los datos son los mismos. WhatsApp todavía no está listo.",
       },
       {
         label: "El cerebro del proyecto",
-        text: "Protocolos, lecturas, preguntas y resultados quedan juntos, así el conocimiento se queda en el proyecto. Ahora diseñamos cómo aprende: sugerirá mejoras a partir de cada cosecha, y una persona decide.",
+        text: "Tus protocolos, lecturas, preguntas y resultados están en un solo lugar, así no se pierden cuando alguien se va. Todavía estoy trabajando en cómo aprende de cada cosecha. La idea es que sugiera un cambio y una persona decida.",
       },
       {
-        label: "Siguiente paso",
-        text: "Conectar sensores reales. Buscamos un primer cultivo para probarla.",
+        label: "Lo que falta",
+        text: "Sensores reales. La demo funciona con lecturas simuladas, así que busco un primer cultivo donde probarla.",
       },
     ],
     screens: [
@@ -49,7 +49,7 @@ projectsInProgress: [
         height: 474,
       },
     ],
-    screensNote: "Pantallas reales de la demo. Los datos son inventados.",
+    screensNote: "Pantallas de la demo. Los números son inventados.",
   },
   {
     status: "Consorcio en formación",

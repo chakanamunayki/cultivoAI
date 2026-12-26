@@ -11,19 +11,19 @@ export const enServicesContent: Pick<
   servicesExamples: {
     title: "Connect what you already measure",
     intro:
-      "Tell me the problem and I'll help you find the right tools and join them up. For example, I could:",
+      "Your data is probably in a few different places already. Tell me what's going wrong and I'll work out what to connect. A few things I could set up:",
     items: [
       {
         title: "Mushroom farm",
-        text: "Warn you when a room gets too dry, before you lose the harvest.",
+        text: "A room starts drying out at 3am and you get a message, while there's still time to save the harvest.",
       },
       {
         title: "Vertical farm",
-        text: "Compare batches to see which conditions gave the best yield.",
+        text: "Put two batches side by side and see what was different about the one that grew better.",
       },
       {
         title: "Restoration project",
-        text: "Put satellite images and field visits in one record a funder can check.",
+        text: "Keep the satellite images and field visits together, so you're not digging through folders when a funder asks for proof.",
       },
     ],
   },

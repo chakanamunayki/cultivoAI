@@ -120,9 +120,9 @@ export const es: SiteContent = {
     subtitle: "Donde los buenos proyectos crecen juntos.",
     body:
       "Hablo cada semana con innovadores de todo el mundo: nuevas tecnologías de energía, suelo, agua y salud que buscan lugares reales donde funcionar. Y conozco proyectos en Latinoamérica que necesitan justo eso. Semillero los une, para que la buena gente y las buenas innovaciones se fortalezcan juntas.",
-    innovationTitle: "¿Tienes una tecnología que podría funcionar en Latinoamérica?",
+    innovationTitle: "¿Tienes una tecnología que crees que funcionaría en Latinoamérica?",
     innovationBody:
-      "Puedo ayudarte a averiguar quién la necesita, cuánto pagaría y qué obstáculos hay, antes de que inviertas en expandirte.",
+      "Mejor comprobarlo antes de gastar en expandirte. Te ayudo a averiguar quién la necesita y cuánto pagaría, y qué te puede complicar el camino.",
     projectCta: "Tengo un proyecto",
     innovationCta: "Tengo una innovación",
   },
